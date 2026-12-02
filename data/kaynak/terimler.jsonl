@@ -1,0 +1,356 @@
+{"terim":"Claude Code","tur":"urun","okunus":"klod kod","duyulan":["klod kod","kılod kod","clod kod","klot kot"]}
+{"terim":"Qwen 3.5 4B","tur":"urun","okunus":"kuen üç nokta beş dört be","duyulan":["QN 3.54b","kuen üç beş dört be","queen 3.5 4b","küen 3,5 4b"]}
+{"terim":"Gemini 4 Neon","tur":"urun","okunus":"cemini dört neon","duyulan":["cemini 4 neon","gemini dört neyon","cemini dört neyon","gemini 4 ne on"]}
+{"terim":"GPT 6.2 Sol","tur":"urun","okunus":"ce pe te altı nokta iki sol","duyulan":["gpt 6 2 sol","ce pe te altı iki sol","gipiti 6.2 sol"]}
+{"terim":"Google Colab","tur":"urun","okunus":"gugıl kolab","duyulan":["gugıl kolep","google kolap","gugıl kolab","gugıl kola"]}
+{"terim":"Unsloth","tur":"urun","okunus":"anslot","duyulan":["anslot","unslot","an slot","anslof"]}
+{"terim":"Obsidian","tur":"urun","okunus":"obsidiyın","duyulan":["obsidiyen","obsidiyan","obsidyen","opsidiyın"]}
+{"terim":"Visual Studio Code","tur":"urun","okunus":"vijual stüdyo kod","duyulan":["vizüel stüdyo kod","visual stüdyo kod","vijual studio kot"]}
+{"terim":"Photoshop","tur":"urun","okunus":"fotoşop","duyulan":["fotoşop","foto şop","fotoshop"]}
+{"terim":"Notion","tur":"urun","okunus":"noşın","duyulan":["noşın","nosyon","noşun"]}
+{"terim":"WhatsApp","tur":"urun","okunus":"vatsap","duyulan":["vatsap","vat sap","watsap"]}
+{"terim":"Excel","tur":"urun","okunus":"eksel","duyulan":["eksel","ek sel","ekzel"]}
+{"terim":"Gemini","tur":"urun","okunus":"cemini","duyulan":["cemini","ceminay","geminay"]}
+{"terim":"Qwen","tur":"urun","okunus":"kuen","duyulan":["kuen","küen","queen","kuvın"]}
+{"terim":"Blender","tur":"urun","okunus":"blendır","duyulan":["bilender","blendır","bılender"],"turkce_kelime":true}
+{"terim":"Figma","tur":"urun","okunus":"figma","duyulan":["fig ma","fikma","figema"]}
+{"terim":"ChatGPT","tur":"urun","okunus":"çet ci pi ti","duyulan":["çet ce pe te","çat gpt","chat gipiti","çet cipiti"]}
+{"terim":"GitHub Copilot","tur":"urun","okunus":"githab kopaylot","duyulan":["git hap kopilot","githab kopaylot","github ko pilot"]}
+{"terim":"Microsoft Copilot","tur":"urun","okunus":"maykrosoft kopaylot","duyulan":["maykrosoft kopaylot","mikrosoft kopilot","microsoft ko pilot"]}
+{"terim":"LibreOffice","tur":"urun","okunus":"libre ofis","duyulan":["libre ofis","libreofis","libra ofis"]}
+{"terim":"Microsoft Word","tur":"urun","okunus":"maykrosoft vörd","duyulan":["maykrosoft vörd","microsoft vört","mikrosoft word"]}
+{"terim":"PowerPoint","tur":"urun","okunus":"pavır poyint","duyulan":["pavır poyint","power poyint","pavır point"]}
+{"terim":"Microsoft Teams","tur":"urun","okunus":"maykrosoft tims","duyulan":["maykrosoft tims","mikrosoft timz","microsoft tim"]}
+{"terim":"Google Docs","tur":"urun","okunus":"gugıl doks","duyulan":["gugıl doks","google dokuz","gugıl dok"]}
+{"terim":"Google Sheets","tur":"urun","okunus":"gugıl şits","duyulan":["gugıl şits","google şit","gugıl şit"]}
+{"terim":"Google Drive","tur":"urun","okunus":"gugıl dırayv","duyulan":["gugıl dırayv","google drayv","gugıl dıray"]}
+{"terim":"Google Meet","tur":"urun","okunus":"gugıl mit","duyulan":["gugıl mit","google mit","gugıl mıt"]}
+{"terim":"Google Chrome","tur":"urun","okunus":"gugıl krom","duyulan":["gugıl krom","google krom","gugıl korom"]}
+{"terim":"Mozilla Firefox","tur":"urun","okunus":"mozila fayırfoks","duyulan":["mozila fayırfoks","mozilla fayr foks","mozila fire fox"]}
+{"terim":"Microsoft Edge","tur":"urun","okunus":"maykrosoft ec","duyulan":["maykrosoft ec","mikrosoft eç","microsoft eç"]}
+{"terim":"Safari","tur":"urun","okunus":"safari","duyulan":["sa fari","seferi","safar"],"turkce_kelime":true}
+{"terim":"Brave","tur":"urun","okunus":"breyv","duyulan":["breyv","bireyv","brey"]}
+{"terim":"Thunderbird","tur":"urun","okunus":"tandır börd","duyulan":["tandır börd","tandır bört","tander bird"]}
+{"terim":"Outlook","tur":"urun","okunus":"autluk","duyulan":["autluk","out luk","atlık"]}
+{"terim":"Gmail","tur":"urun","okunus":"ci meyl","duyulan":["ci meyl","g meyl","ci mail"]}
+{"terim":"Proton Mail","tur":"urun","okunus":"proton meyl","duyulan":["proton meyl","pro ton mail","proton mel"]}
+{"terim":"Telegram","tur":"urun","okunus":"telegram","duyulan":["tele gram","tel gram","telegıram"]}
+{"terim":"Discord","tur":"urun","okunus":"diskord","duyulan":["diskord","dis kort","diskort"]}
+{"terim":"Slack","tur":"urun","okunus":"silek","duyulan":["silek","slek","slak"]}
+{"terim":"Signal","tur":"urun","okunus":"signal","duyulan":["signel","sinyal","sig nal"],"turkce_kelime":true}
+{"terim":"Zoom","tur":"urun","okunus":"zum","duyulan":["zum","zım","zom"],"turkce_kelime":true}
+{"terim":"Jitsi Meet","tur":"urun","okunus":"citsi mit","duyulan":["citsi mit","jitsi mit","cisi meet"]}
+{"terim":"Dropbox","tur":"urun","okunus":"dropboks","duyulan":["dropboks","drop boks","dıropboks"]}
+{"terim":"OneDrive","tur":"urun","okunus":"van dırayv","duyulan":["van dırayv","on drayv","one dıray"]}
+{"terim":"iCloud","tur":"urun","okunus":"ayklaud","duyulan":["ayklaud","ay klaut","i klaud"]}
+{"terim":"Trello","tur":"urun","okunus":"trelo","duyulan":["trelo","tirelo","tre lo"]}
+{"terim":"Asana","tur":"urun","okunus":"asana","duyulan":["a sana","asena","hasana"]}
+{"terim":"ClickUp","tur":"urun","okunus":"klik ap","duyulan":["klik ap","kilikap","click ap"]}
+{"terim":"Todoist","tur":"urun","okunus":"tuduist","duyulan":["tuduist","todu ist","todo is"]}
+{"terim":"Evernote","tur":"urun","okunus":"evır not","duyulan":["evır not","ever not","evırnot"]}
+{"terim":"OneNote","tur":"urun","okunus":"van not","duyulan":["van not","on not","one not"]}
+{"terim":"Joplin","tur":"urun","okunus":"coplin","duyulan":["coplin","jop lin","copilin"]}
+{"terim":"Logseq","tur":"urun","okunus":"log sek","duyulan":["log sek","logsek","lok sek"]}
+{"terim":"Zotero","tur":"urun","okunus":"zotero","duyulan":["zo tero","zotera","zatero"]}
+{"terim":"Mendeley","tur":"urun","okunus":"mendeley","duyulan":["mendele","men deley","mendeli"]}
+{"terim":"Overleaf","tur":"urun","okunus":"ovır lif","duyulan":["ovır lif","over lif","ovırlif"]}
+{"terim":"Scrivener","tur":"urun","okunus":"skrivınır","duyulan":["sıkrivinır","skrivınır","skrivener"]}
+{"terim":"Grammarly","tur":"urun","okunus":"gıramırli","duyulan":["gıramırli","gramerli","gramer li"]}
+{"terim":"DeepL","tur":"urun","okunus":"dip el","duyulan":["dip el","dipel","deep el"]}
+{"terim":"Google Translate","tur":"urun","okunus":"gugıl transleyt","duyulan":["gugıl transleyt","google trans leyt","gugıl translate"]}
+{"terim":"Adobe Illustrator","tur":"urun","okunus":"adobi ilüstreytır","duyulan":["adobe ilüstratör","adobi ilustratır","adobi ilüstreytır"]}
+{"terim":"Adobe InDesign","tur":"urun","okunus":"adobi indizayn","duyulan":["adobi indizayn","adobe in dizayn","adobi endizayn"]}
+{"terim":"Adobe Lightroom","tur":"urun","okunus":"adobi laytrum","duyulan":["adobi laytrum","adobe light rum","adobi laytırım"]}
+{"terim":"Adobe Premiere Pro","tur":"urun","okunus":"adobi premiyer pro","duyulan":["adobe premiyer pro","adobi premier pro","adobi premiyer pıro"]}
+{"terim":"Adobe After Effects","tur":"urun","okunus":"adobi aftır efekts","duyulan":["adobi aftır efekts","adobe after efekt","adobi aftır efek"]}
+{"terim":"DaVinci Resolve","tur":"urun","okunus":"davinçi rizolv","duyulan":["davinçi rizolv","da vinçi rezolv","davinci rezol"]}
+{"terim":"Final Cut Pro","tur":"urun","okunus":"faynıl kat pro","duyulan":["faynıl kat pro","final kat pro","faynal cut pıro"]}
+{"terim":"CapCut","tur":"urun","okunus":"kepkat","duyulan":["kep kat","kap kat","cap kat"]}
+{"terim":"Clipchamp","tur":"urun","okunus":"klip çemp","duyulan":["klip çemp","clip çamp","klip şamp"]}
+{"terim":"Canva","tur":"urun","okunus":"kanva","duyulan":["kanva","kan va","kanya"]}
+{"terim":"Inkscape","tur":"urun","okunus":"ink skeyp","duyulan":["ink skeyp","inkskeyp","ink skey"]}
+{"terim":"GIMP","tur":"urun","okunus":"gimp","duyulan":["cimp","gim","gım"]}
+{"terim":"Krita","tur":"urun","okunus":"krita","duyulan":["kırita","kireta","kirita"]}
+{"terim":"Procreate","tur":"urun","okunus":"prokriyeyt","duyulan":["prokriyet","pro kriyeyt","pro kreat"]}
+{"terim":"SketchUp","tur":"urun","okunus":"skeç ap","duyulan":["skeç ap","skeçap","sketch ap"]}
+{"terim":"AutoCAD","tur":"urun","okunus":"otoked","duyulan":["otoket","oto ket","otoked","oto cad"]}
+{"terim":"SOLIDWORKS","tur":"urun","okunus":"solid vörks","duyulan":["solid vörks","solid works","solit vörk"]}
+{"terim":"Autodesk Fusion","tur":"urun","okunus":"otodesk füjın","duyulan":["autodesk füzyon","otodesk füjın","auto desk fujın"]}
+{"terim":"Unity","tur":"urun","okunus":"yuniti","duyulan":["yuniti","yüniti","yunit"]}
+{"terim":"Unreal Engine","tur":"urun","okunus":"anriıl encin","duyulan":["anriıl encin","unreal enjin","anril engine"]}
+{"terim":"Godot Engine","tur":"urun","okunus":"godo encin","duyulan":["godo encin","godot enjin","godo engine"]}
+{"terim":"Audacity","tur":"urun","okunus":"odasiti","duyulan":["odasiti","adasiti","odasit"]}
+{"terim":"FL Studio","tur":"urun","okunus":"ef el stüdyo","duyulan":["ef el stüdyo","fl stüdyo","efel studio"]}
+{"terim":"Ableton Live","tur":"urun","okunus":"eybıltın layv","duyulan":["eybıltın layv","ableton layf","eybılton live"]}
+{"terim":"Logic Pro","tur":"urun","okunus":"locik pro","duyulan":["locik pro","logic pıro","lojik pro"]}
+{"terim":"GarageBand","tur":"urun","okunus":"garaj bend","duyulan":["garaj bend","garage bent","garaj bant"]}
+{"terim":"REAPER","tur":"urun","okunus":"ripır","duyulan":["ripır","riper","ripir"]}
+{"terim":"Spotify","tur":"urun","okunus":"spotifay","duyulan":["spotifay","sipotifay","spotifey"]}
+{"terim":"Apple Music","tur":"urun","okunus":"epıl müzik","duyulan":["epıl müzik","apple müzik","epıl miyuzik"]}
+{"terim":"YouTube Music","tur":"urun","okunus":"yutub müzik","duyulan":["yutub müzik","youtube müzik","yu tüp müzik"]}
+{"terim":"Shazam","tur":"urun","okunus":"şazam","duyulan":["şazam","şazan","şazem"]}
+{"terim":"Netflix","tur":"urun","okunus":"netfliks","duyulan":["netfliks","net flix","netfiliks"]}
+{"terim":"Disney+","tur":"urun","okunus":"dizni plas","duyulan":["dizni plas","disney plus","dizni pılas"]}
+{"terim":"Prime Video","tur":"urun","okunus":"praym vidyo","duyulan":["praym video","prime vidyo","pıraym video"]}
+{"terim":"VLC media player","tur":"urun","okunus":"ve le ce medya pleyır","duyulan":["ve le ce medya pleyır","vlc medya player","velice medya pleyır"]}
+{"terim":"OBS Studio","tur":"urun","okunus":"o be se stüdyo","duyulan":["o be se stüdyo","obs stüdyo","obes studio"]}
+{"terim":"HandBrake","tur":"urun","okunus":"hend breyk","duyulan":["hend breyk","hand breyk","hen brek"]}
+{"terim":"FFmpeg","tur":"urun","okunus":"ef ef empeg","duyulan":["ef ef empeg","ff empeg","efef mpeg"]}
+{"terim":"Dart SDK","tur":"urun","okunus":"dart se de ke","duyulan":["dart se de ke","dart se de ka","dart es di key"]}
+{"terim":"Neovim","tur":"urun","okunus":"neo vim","duyulan":["neo vim","neovım","niyovim"]}
+{"terim":"Sublime Text","tur":"urun","okunus":"sıblaym tekst","duyulan":["sıblaym tekst","sublime teks","sıblaym text"]}
+{"terim":"Notepad++","tur":"urun","okunus":"notped plas plas","duyulan":["not ped plus plus","notped artı artı","notepad plas plas"]}
+{"terim":"IntelliJ IDEA","tur":"urun","okunus":"intelicey aydiya","duyulan":["intelli cey idea","intelicey aydiya","intelic ideya"]}
+{"terim":"PyCharm","tur":"urun","okunus":"pay çarm","duyulan":["pay çarm","payçarm","py çarm"]}
+{"terim":"WebStorm","tur":"urun","okunus":"veb storm","duyulan":["veb storm","web sıtorm","vebstorm"]}
+{"terim":"Android Studio","tur":"urun","okunus":"androyt stüdyo","duyulan":["android stüdyo","androyt studio","androit stüdyo"]}
+{"terim":"Xcode","tur":"urun","okunus":"iks kod","duyulan":["iks kod","x kod","ekskod"]}
+{"terim":"Eclipse IDE","tur":"urun","okunus":"iklips ay di i","duyulan":["eklips ide","iklips ay di i","eclipse i d e"]}
+{"terim":"JupyterLab","tur":"urun","okunus":"cupitır leb","duyulan":["cupitır leb","jüpiter lab","jupyter lep"]}
+{"terim":"Docker Desktop","tur":"urun","okunus":"dokır desktop","duyulan":["dokır desktap","docker desk top","doker desktop"]}
+{"terim":"Postman","tur":"urun","okunus":"postmen","duyulan":["postmen","post men","posman"]}
+{"terim":"DBeaver","tur":"urun","okunus":"di bivır","duyulan":["di bivır","d beaver","dibiver"]}
+{"terim":"pgAdmin","tur":"urun","okunus":"pe ge admin","duyulan":["pe ge admin","pg admin","pege edmin"]}
+{"terim":"Wireshark","tur":"urun","okunus":"vayır şark","duyulan":["vayır şark","wire şark","vayr şark"]}
+{"terim":"VirtualBox","tur":"urun","okunus":"virçuıl boks","duyulan":["virtüel boks","virtual box","virçuıl boks"]}
+{"terim":"Ollama","tur":"urun","okunus":"olama","duyulan":["olama","ola ma","oylama"]}
+{"terim":"LM Studio","tur":"urun","okunus":"el em stüdyo","duyulan":["el em stüdyo","elem studio","lm stüdyo"]}
+{"terim":"ComfyUI","tur":"urun","okunus":"kamfi yu ay","duyulan":["kamfi yu ay","comfy yu ay","komfi ui"]}
+{"terim":"Stable Diffusion","tur":"urun","okunus":"steybıl difüjın","duyulan":["steybıl difüjın","stable difüzyon","steybıl difizyon"]}
+{"terim":"Midjourney","tur":"urun","okunus":"mid cörni","duyulan":["mid cörni","mid corni","mid journey"]}
+{"terim":"Samsung","tur":"marka","okunus":"samsung","duyulan":["samsun","sam sung","samsunk"]}
+{"terim":"Adidas","tur":"marka","okunus":"adidas","duyulan":["adidaş","adi das","edidas"]}
+{"terim":"Trendyol","tur":"marka","okunus":"trendyol","duyulan":["trend yol","tırendyol","tren yol"]}
+{"terim":"Getir","tur":"marka","okunus":"getir","duyulan":["geter","ketir","gedir"],"turkce_kelime":true}
+{"terim":"NVIDIA","tur":"marka","okunus":"envidya","duyulan":["envidya","n vidya","envidia"]}
+{"terim":"Apple","tur":"marka","okunus":"epıl","duyulan":["epıl","apıl","epel"]}
+{"terim":"Microsoft","tur":"marka","okunus":"maykrosoft","duyulan":["maykrosoft","mikrosoft","mikro soft"]}
+{"terim":"Google","tur":"marka","okunus":"gugıl","duyulan":["gugıl","gugul","gogıl"]}
+{"terim":"Sony","tur":"marka","okunus":"soni","duyulan":["soni","sonay","sone"]}
+{"terim":"Lenovo","tur":"marka","okunus":"lenovo","duyulan":["lenova","le novo","lenov"]}
+{"terim":"Huawei","tur":"marka","okunus":"huaveyi","duyulan":["huavey","huvavey","huavi"]}
+{"terim":"Xiaomi","tur":"marka","okunus":"şaomi","duyulan":["şaomi","şayomi","şao mi"]}
+{"terim":"ASUS","tur":"marka","okunus":"asus","duyulan":["asuz","eysus","asos"]}
+{"terim":"Acer","tur":"marka","okunus":"eysır","duyulan":["eysır","eyser","aser"]}
+{"terim":"Dell","tur":"marka","okunus":"del","duyulan":["del","de el","tel"],"turkce_kelime":true}
+{"terim":"Intel","tur":"marka","okunus":"intel","duyulan":["in tel","entel","intal"]}
+{"terim":"AMD","tur":"marka","okunus":"a me de","duyulan":["a me de","amede","ey em di"]}
+{"terim":"Logitech","tur":"marka","okunus":"locitek","duyulan":["locitek","lojitek","logi tek"]}
+{"terim":"Kingston","tur":"marka","okunus":"kingston","duyulan":["kings ton","kingstın","kinkston"]}
+{"terim":"Corsair","tur":"marka","okunus":"korser","duyulan":["korser","korsar","korseyr"]}
+{"terim":"Canon","tur":"marka","okunus":"kanon","duyulan":["kenın","kanon","kenon"]}
+{"terim":"Nikon","tur":"marka","okunus":"nikon","duyulan":["naykon","nikom","nikın"]}
+{"terim":"Epson","tur":"marka","okunus":"epson","duyulan":["ep son","ebson","epsın"]}
+{"terim":"Philips","tur":"marka","okunus":"filips","duyulan":["filips","filipis","filip"]}
+{"terim":"Bosch","tur":"marka","okunus":"boş","duyulan":["boş","bos","poş"],"turkce_kelime":true}
+{"terim":"Siemens","tur":"marka","okunus":"simens","duyulan":["simens","si menz","simenz"]}
+{"terim":"Dyson","tur":"marka","okunus":"daysın","duyulan":["daysın","dayson","day sın"]}
+{"terim":"Arçelik","tur":"marka","okunus":"arçelik","duyulan":["ar çelik","akçelik","arcelik"]}
+{"terim":"Vestel","tur":"marka","okunus":"vestel","duyulan":["ves tel","vestil","bestel"]}
+{"terim":"Beko","tur":"marka","okunus":"beko","duyulan":["veko","peko","beka"]}
+{"terim":"Turkcell","tur":"marka","okunus":"türk sel","duyulan":["türk sel","türksel","türkcell"]}
+{"terim":"TurkNet","tur":"marka","okunus":"türk net","duyulan":["türk net","türknet","türkned"]}
+{"terim":"Türk Telekom","tur":"marka","okunus":"türk telekom","duyulan":["türk tele kom","türktelekom","türk telekon"]}
+{"terim":"Vodafone","tur":"marka","okunus":"vodafon","duyulan":["vodafon","voda fon","vodafun"]}
+{"terim":"Hepsiburada","tur":"marka","okunus":"hepsi burada","duyulan":["hepsi burada","hepsi burda","hepsiburda"],"turkce_kelime":true}
+{"terim":"Yemeksepeti","tur":"marka","okunus":"yemek sepeti","duyulan":["yemek sepeti","yemek sepet","yemeksebeti"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Migros","tur":"marka","okunus":"migros","duyulan":["mi gros","miğros","mikros"]}
+{"terim":"IKEA","tur":"marka","okunus":"ikea","duyulan":["ike ya","ikeya","aykiya"]}
+{"terim":"Decathlon","tur":"marka","okunus":"dekatlon","duyulan":["dekatlon","de kat lon","dekatılon"]}
+{"terim":"Nike","tur":"marka","okunus":"nayk","duyulan":["nayk","nayki","nayık"]}
+{"terim":"Puma","tur":"marka","okunus":"puma","duyulan":["poma","buma","puna"],"turkce_kelime":true}
+{"terim":"New Balance","tur":"marka","okunus":"niv balans","duyulan":["niv balans","new balans","niu balıns"]}
+{"terim":"Starbucks","tur":"marka","okunus":"starbaks","duyulan":["starbaks","star baks","sıtarbaks"]}
+{"terim":"Pepsi","tur":"marka","okunus":"pepsi","duyulan":["pepsı","pebsi","bebsi"]}
+{"terim":"Megazeka","tur":"marka","okunus":"mega zeka","duyulan":["mega zeka","mega zekâ","mega seka"]}
+{"terim":"Tuğçe Kandemir","tur":"kisi","okunus":"tuğçe kandemir","duyulan":["tuçe kan demir","tuğçe kan demir","tugce kandemir"]}
+{"terim":"Çağrı Mert Bakırcı","tur":"kisi","okunus":"çağrı mert bakırcı","duyulan":["çağrı mert bakır cı","çağri mert bakırcı","çağrı mert bakırçı","çağrı mert bakırca"]}
+{"terim":"Aziz Sancar","tur":"kisi","okunus":"aziz sancar","duyulan":["aziz sancır","aziz sancak","aziz sançar"]}
+{"terim":"Cahit Arf","tur":"kisi","okunus":"cahit arf","duyulan":["cahit arif","cahid arf","cahit harf"]}
+{"terim":"Canan Dağdeviren","tur":"kisi","okunus":"canan dağdeviren","duyulan":["canan dağ deviren","canan dadeviren","canan dagdeviren"]}
+{"terim":"Feza Gürsey","tur":"kisi","okunus":"feza gürsey","duyulan":["feza gür şey","feyza gürsey","feza gürse"]}
+{"terim":"Gazi Yaşargil","tur":"kisi","okunus":"gazi yaşargil","duyulan":["gazi yaşar gil","gazi yaşargül","kazi yaşargil"]}
+{"terim":"Barış Manço","tur":"kisi","okunus":"barış manço","duyulan":["barış manco","barış man ço","barış man şo"]}
+{"terim":"Cem Karaca","tur":"kisi","okunus":"cem karaca","duyulan":["cem karacan","cam karaca","cem karaça"]}
+{"terim":"Sezen Aksu","tur":"kisi","okunus":"sezen aksu","duyulan":["sezen ak su","sezin aksu","sezer aksu"]}
+{"terim":"Ajda Pekkan","tur":"kisi","okunus":"ajda pekkan","duyulan":["ajda pekan","acda pekkan","ayda pekkan"]}
+{"terim":"Şener Şen","tur":"kisi","okunus":"şener şen","duyulan":["şenel şen","şener sen","çener şen"]}
+{"terim":"Türkan Şoray","tur":"kisi","okunus":"türkan şoray","duyulan":["türkan şuray","türkan çoray","türkan soray"]}
+{"terim":"Haluk Bilginer","tur":"kisi","okunus":"haluk bilginer","duyulan":["haluk bilginler","haluk bilginal","haluk belginer"]}
+{"terim":"Tuba Büyüküstün","tur":"kisi","okunus":"tuba büyüküstün","duyulan":["tuğba büyüküstün","tuba büyük üstün","tuğba büyük üstün"]}
+{"terim":"Orhan Pamuk","tur":"kisi","okunus":"orhan pamuk","duyulan":["orhan bamuk","orhan pamık","orğan pamuk"]}
+{"terim":"Yaşar Kemal","tur":"kisi","okunus":"yaşar kemal","duyulan":["yaşar kamal","yaşer kemal","yaşar gemal"]}
+{"terim":"Sait Faik Abasıyanık","tur":"kisi","okunus":"sait faik abasıyanık","duyulan":["said faik abasıyanık","sait faik abası yanık","sait fayık abasıyanık"]}
+{"terim":"Ahmet Hamdi Tanpınar","tur":"kisi","okunus":"ahmet hamdi tanpınar","duyulan":["ahmet hamdi tan pınar","ahmet hamdi tampınar","ahmed hamdi tanpınar"]}
+{"terim":"Arda Güler","tur":"kisi","okunus":"arda güler","duyulan":["arda güller","arda küler","arta güler"]}
+{"terim":"Hakan Çalhanoğlu","tur":"kisi","okunus":"hakan çalhanoğlu","duyulan":["hakan çalhan oğlu","hakan çalhaoğlu","hakan çalhanolu"],"iyelik":true}
+{"terim":"Naim Süleymanoğlu","tur":"kisi","okunus":"naim süleymanoğlu","duyulan":["naim süleyman oğlu","nayim süleymanoğlu","naim süleymanolu"],"iyelik":true}
+{"terim":"Mete Gazoz","tur":"kisi","okunus":"mete gazoz","duyulan":["meta gazoz","mete gazos","mete kazoz"]}
+{"terim":"Buse Naz Çakıroğlu","tur":"kisi","okunus":"buse naz çakıroğlu","duyulan":["busenaz çakıroğlu","buse naz çakır oğlu","buse nas çakıroğlu"],"iyelik":true}
+{"terim":"Ebrar Karakurt","tur":"kisi","okunus":"ebrar karakurt","duyulan":["ebrar kara kurt","ebrar karakut","ebral karakurt"]}
+{"terim":"Albert Einstein","tur":"kisi","okunus":"albert aynştayn","duyulan":["albert aynştayn","albert ayınştayn","albert einştayn"]}
+{"terim":"Marie Curie","tur":"kisi","okunus":"mari küri","duyulan":["mari küri","mari kuri","marie küri"]}
+{"terim":"Nikola Tesla","tur":"kisi","okunus":"nikola tesla","duyulan":["nikolay tesla","nikola tesıla","nikola tesle"]}
+{"terim":"Isaac Newton","tur":"kisi","okunus":"ayzek nivton","duyulan":["ayzek nivtın","aysak nyutın","isak nivton"]}
+{"terim":"Charles Darwin","tur":"kisi","okunus":"çarls darvin","duyulan":["çarls darvin","çarılz darwin","çarls dervin"]}
+{"terim":"Stephen Hawking","tur":"kisi","okunus":"stivın hoking","duyulan":["stivın hoking","stefın havking","stiven hokin"]}
+{"terim":"Richard Feynman","tur":"kisi","okunus":"riçırd faynman","duyulan":["riçırd faynman","riçard feynmen","richard fayn men"]}
+{"terim":"Ada Lovelace","tur":"kisi","okunus":"eyda lavleys","duyulan":["eyda lavleys","ada lavleys","ada lav leys"]}
+{"terim":"Alan Turing","tur":"kisi","okunus":"alan türing","duyulan":["alan türing","alen turing","alan türin"]}
+{"terim":"Grace Hopper","tur":"kisi","okunus":"greys hopır","duyulan":["greys hapır","greys hopır","gres hoper"]}
+{"terim":"Yann LeCun","tur":"kisi","okunus":"yan lökün","duyulan":["yan löken","yan lekun","yann le cun","yan lökün"]}
+{"terim":"Geoffrey Hinton","tur":"kisi","okunus":"cefri hinton","duyulan":["cefri hintın","cefri hinton","jefri hintın"]}
+{"terim":"Fei-Fei Li","tur":"kisi","okunus":"fey fey li","duyulan":["fey fey li","fei fei li","feyfeyli"]}
+{"terim":"Lionel Messi","tur":"kisi","okunus":"liyonel mesi","duyulan":["lionel mesi","liyonel messi","lionel messy"]}
+{"terim":"Cristiano Ronaldo","tur":"kisi","okunus":"kristiyano ronaldo","duyulan":["kristiyano ronaldo","kristiano ronaldo","cristiano ronaldu"]}
+{"terim":"Serena Williams","tur":"kisi","okunus":"serena vilyıms","duyulan":["serena vilyıms","serina vilyams","serena vilyamz"]}
+{"terim":"Roger Federer","tur":"kisi","okunus":"rocer federer","duyulan":["rocer federer","rojer federer","roger feder"]}
+{"terim":"Novak Djokovic","tur":"kisi","okunus":"novak cokoviç","duyulan":["novak cokoviç","novak jokoviç","novak cokovic"]}
+{"terim":"Taylor Swift","tur":"kisi","okunus":"teylır svift","duyulan":["teylır svift","teyler swift","taylır sivift"]}
+{"terim":"Beyoncé","tur":"kisi","okunus":"beyonse","duyulan":["beyonse","beyons","biyonse"]}
+{"terim":"Kadıköy","tur":"yer","okunus":"kadıköy","duyulan":["kadı köy","kadiköy","kadı koy"],"turkce_kelime":true}
+{"terim":"Beşiktaş","tur":"yer","okunus":"beşiktaş","duyulan":["beşik taş","beşıktaş","beşik daş"],"turkce_kelime":true}
+{"terim":"Üsküdar","tur":"yer","okunus":"üsküdar","duyulan":["üsküder","isküdar","üskidar"],"turkce_kelime":true}
+{"terim":"Kuzguncuk","tur":"yer","okunus":"kuzguncuk","duyulan":["kusguncuk","kuzguncu","kuzgunçuk"],"turkce_kelime":true}
+{"terim":"Karaköy","tur":"yer","okunus":"karaköy","duyulan":["kara köy","karakoy","karagöy"],"turkce_kelime":true}
+{"terim":"Eminönü","tur":"yer","okunus":"eminönü","duyulan":["emin önü","emönü","emin onü"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Beyoğlu","tur":"yer","okunus":"beyoğlu","duyulan":["bey oğlu","beyolu","beoğlu"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Teşvikiye","tur":"yer","okunus":"teşvikiye","duyulan":["teşfikiye","teşviki","teşvikliye"],"turkce_kelime":true}
+{"terim":"Bakırköy","tur":"yer","okunus":"bakırköy","duyulan":["bakır köy","bakirköy","bakır koy"],"turkce_kelime":true}
+{"terim":"Şişli","tur":"yer","okunus":"şişli","duyulan":["şisli","şişili","sisli"],"turkce_kelime":true}
+{"terim":"Eskişehir","tur":"yer","okunus":"eskişehir","duyulan":["eski şehir","eskişeer","eskişeir"],"turkce_kelime":true}
+{"terim":"Çanakkale","tur":"yer","okunus":"çanakkale","duyulan":["çanak kale","çanakale","çanakkala"],"turkce_kelime":true}
+{"terim":"Şanlıurfa","tur":"yer","okunus":"şanlıurfa","duyulan":["şanlı urfa","şanlı orfa","şanlurfa"],"turkce_kelime":true}
+{"terim":"Diyarbakır","tur":"yer","okunus":"diyarbakır","duyulan":["diyar bakır","diyarbakir","diyarbekir"],"turkce_kelime":true}
+{"terim":"Nevşehir","tur":"yer","okunus":"nevşehir","duyulan":["nev şehir","nefşehir","nevşeir"],"turkce_kelime":true}
+{"terim":"Seattle","tur":"yer","okunus":"sietıl","duyulan":["sietıl","siyatıl","siatıl"]}
+{"terim":"San Francisco","tur":"yer","okunus":"san fransisko","duyulan":["sen fransisko","san fransisko","san fransiko"]}
+{"terim":"Los Angeles","tur":"yer","okunus":"los encılıs","duyulan":["los encılıs","los anceles","los angelıs"]}
+{"terim":"New York","tur":"yer","okunus":"niv york","duyulan":["niyork","nev york","newyork"]}
+{"terim":"Edinburgh","tur":"yer","okunus":"edinburg","duyulan":["edinbıra","edinburg","edinboro"]}
+{"terim":"Manchester","tur":"yer","okunus":"mençestır","duyulan":["mençestır","mançester","mençester"]}
+{"terim":"Kopenhag","tur":"yer","okunus":"kopenhag","duyulan":["kopenhak","kopanhag","kopenak"],"turkce_kelime":true}
+{"terim":"Zürih","tur":"yer","okunus":"zürih","duyulan":["züri","zürich","zürik"],"turkce_kelime":true}
+{"terim":"Cenevre","tur":"yer","okunus":"cenevre","duyulan":["cenevire","cenevra","cenebre"],"turkce_kelime":true}
+{"terim":"Ljubljana","tur":"yer","okunus":"lubyana","duyulan":["lubyana","lübyana","lubiyana"]}
+{"terim":"São Paulo","tur":"yer","okunus":"sao paulo","duyulan":["sao paulo","san paolo","sao paolo"]}
+{"terim":"Buenos Aires","tur":"yer","okunus":"buenos ayres","duyulan":["buenos ayres","buynos aires","buenos ayrez"]}
+{"terim":"Melbourne","tur":"yer","okunus":"melbörn","duyulan":["melbörn","melbırn","melburn"]}
+{"terim":"Singapur","tur":"yer","okunus":"singapur","duyulan":["singapor","sengapur","singabur"],"turkce_kelime":true}
+{"terim":"Şanghay","tur":"yer","okunus":"şanghay","duyulan":["şangay","şan gay","şanhay"],"turkce_kelime":true}
+{"terim":"Yeni Zelanda","tur":"yer","okunus":"yeni zelanda","duyulan":["yeni zelenda","yeni zellanda","yenizelanda"],"turkce_kelime":true}
+{"terim":"Hollanda","tur":"yer","okunus":"hollanda","duyulan":["holanda","ollanda","holonda"],"turkce_kelime":true}
+{"terim":"Lüksemburg","tur":"yer","okunus":"lüksemburg","duyulan":["lüksemburk","luksemburg","lüksembürg"],"turkce_kelime":true}
+{"terim":"Lihtenştayn","tur":"yer","okunus":"lihtenştayn","duyulan":["lihten ştayn","lihtenştain","liktenştayn"],"turkce_kelime":true}
+{"terim":"Kırgızistan","tur":"yer","okunus":"kırgızistan","duyulan":["kırgız istan","kırgıztan","kırgızstan"],"turkce_kelime":true}
+{"terim":"Hugging Face","tur":"kurum","okunus":"haging feys","duyulan":["hagging feys","hug in face","haging feys","hagin feys"]}
+{"terim":"OpenAI","tur":"kurum","okunus":"opın ey ay","duyulan":["open ay","opın ey ay","open a i","opınay"]}
+{"terim":"TÜBİTAK","tur":"kurum","okunus":"tübitak","duyulan":["tübi tak","tubitak","tüpitak"]}
+{"terim":"ODTÜ","tur":"kurum","okunus":"odtü","duyulan":["od tü","odtu","o de tü"]}
+{"terim":"MEB","tur":"kurum","okunus":"meb","duyulan":["me e be","mep","me be"]}
+{"terim":"YÖK","tur":"kurum","okunus":"yök","duyulan":["yok","ye ö ke"],"turkce_kelime":true}
+{"terim":"AFAD","tur":"kurum","okunus":"afad","duyulan":["afat","af at","a fat"]}
+{"terim":"TÜİK","tur":"kurum","okunus":"tüik","duyulan":["tüyik","tü ik","tü ilk"]}
+{"terim":"ÖSYM","tur":"kurum","okunus":"ö se ye me","duyulan":["ö se ye me","öseyeme","öseye me"]}
+{"terim":"Türk Dil Kurumu","tur":"kurum","okunus":"türk dil kurumu","duyulan":["türkdil kurumu","türk dili kurumu","türk dil kurmu"],"turkce_kelime":true,"iyelik":true}
+{"terim":"İstanbul Teknik Üniversitesi","tur":"kurum","okunus":"istanbul teknik üniversitesi","duyulan":["istanbul teknik üniverstesi","istanbul teknik ünüversitesi","istanbul teknik ünversitesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Boğaziçi Üniversitesi","tur":"kurum","okunus":"boğaziçi üniversitesi","duyulan":["boğaz içi üniversitesi","boğaziçi üniverstesi","boğazıçı üniversitesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Hacettepe Üniversitesi","tur":"kurum","okunus":"hacettepe üniversitesi","duyulan":["hacet tepe üniversitesi","hacetepe üniversitesi","hacet tepe üniverstesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Bilkent Üniversitesi","tur":"kurum","okunus":"bilkent üniversitesi","duyulan":["bil kent üniversitesi","bilkent üniverstesi","bilken üniversitesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Koç Üniversitesi","tur":"kurum","okunus":"koç üniversitesi","duyulan":["koş üniversitesi","koç ünüversitesi","koç üniverstesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Sabancı Üniversitesi","tur":"kurum","okunus":"sabancı üniversitesi","duyulan":["sapancı üniversitesi","sabancı üniverstesi","sabancı ünüversitesi"],"turkce_kelime":true,"iyelik":true}
+{"terim":"NASA","tur":"kurum","okunus":"nasa","duyulan":["naza","nassa"]}
+{"terim":"CERN","tur":"kurum","okunus":"sörn","duyulan":["sörn","sern","sörin"]}
+{"terim":"UNESCO","tur":"kurum","okunus":"yunesko","duyulan":["yunesko","ünesko","unes ko"]}
+{"terim":"UNICEF","tur":"kurum","okunus":"yunisef","duyulan":["yunisef","ünisef","yun sef"]}
+{"terim":"INTERPOL","tur":"kurum","okunus":"interpol","duyulan":["inter pol","intırpol","interbol"]}
+{"terim":"Avrupa Birliği","tur":"kurum","okunus":"avrupa birliği","duyulan":["avrupa birli","avrupa birlii","avurpa birliği"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Birleşmiş Milletler","tur":"kurum","okunus":"birleşmiş milletler","duyulan":["birleşmiş miletler","birleşmiş millet ler","birlesmis milletler"],"turkce_kelime":true}
+{"terim":"Dünya Sağlık Örgütü","tur":"kurum","okunus":"dünya sağlık örgütü","duyulan":["dünya sağlı örgütü","dünya salık örgütü","dünya sağlık örgüt"],"turkce_kelime":true,"iyelik":true}
+{"terim":"Stanford University","tur":"kurum","okunus":"stenfırd yunivörsıti","duyulan":["stenfırd yunivörsıti","stanfort university","stanford ünivörsiti"]}
+{"terim":"Harvard University","tur":"kurum","okunus":"harvırd yunivörsıti","duyulan":["harvırd yunivörsıti","harvard ünivörsiti","harvart university"]}
+{"terim":"Linux Foundation","tur":"kurum","okunus":"linuks faundeyşın","duyulan":["linuks faundeyşın","linux foundeyşın","linuks fondeyşın"]}
+{"terim":"Apache Software Foundation","tur":"kurum","okunus":"apaçi softver faundeyşın","duyulan":["apaçi softver faundeyşın","apache softver fondeyşın","apaçi software foundeyşın"]}
+{"terim":"Anthropic","tur":"kurum","okunus":"antropik","duyulan":["antropik","antro pik","entropik"]}
+{"terim":"Google DeepMind","tur":"kurum","okunus":"gugıl dip maynd","duyulan":["gugıl dip maynd","google deep maynt","google dip mind"]}
+{"terim":"LoRA","tur":"kavram","okunus":"lora","duyulan":["lo ra","loora","lura"]}
+{"terim":"fine-tune","tur":"kavram","okunus":"fayn tyun","duyulan":["fine tune","fayn tün","fayntun","fayn tyun"]}
+{"terim":"deploy","tur":"kavram","okunus":"diploy","duyulan":["diploy","de ploy","depoloy"]}
+{"terim":"commit","tur":"kavram","okunus":"komit","duyulan":["komit","ko mit","komid"]}
+{"terim":"pull request","tur":"kavram","okunus":"pul rikvest","duyulan":["pul rikvest","pool request","pul reküest"]}
+{"terim":"GPU","tur":"kavram","okunus":"ce pe u","duyulan":["ce pe u","cep u","ci pi yu","cipiyu"]}
+{"terim":"API","tur":"kavram","okunus":"a pe i","duyulan":["a pe i","ey pi ay","ape i","epi ay"]}
+{"terim":"prompt","tur":"kavram","okunus":"pırompt","duyulan":["pırompt","promt","pıromt","promut"]}
+{"terim":"token","tur":"kavram","okunus":"tokın","duyulan":["tokın","to ken","tokan"]}
+{"terim":"backend","tur":"kavram","okunus":"bekend","duyulan":["bekend","back end","bek ent"]}
+{"terim":"frontend","tur":"kavram","okunus":"front end","duyulan":["front end","firontend","front ent"]}
+{"terim":"full stack","tur":"kavram","okunus":"ful stek","duyulan":["ful stek","full stak","fullstack"]}
+{"terim":"framework","tur":"kavram","okunus":"freymvörk","duyulan":["freymvörk","frame work","fıreymvork"]}
+{"terim":"debug","tur":"kavram","okunus":"dibag","duyulan":["dibag","di bag","debuk"]}
+{"terim":"breakpoint","tur":"kavram","okunus":"breyk poyint","duyulan":["breyk poyint","break point","brek point"]}
+{"terim":"stack trace","tur":"kavram","okunus":"stek treys","duyulan":["stek treys","stack treys","stek tres"]}
+{"terim":"code review","tur":"kavram","okunus":"kod rivyuv","duyulan":["kod rivyu","code revü","kod reviyu"]}
+{"terim":"unit test","tur":"kavram","okunus":"yunit test","duyulan":["yunit test","ünit test","unitest"]}
+{"terim":"integration test","tur":"kavram","okunus":"integreyşın test","duyulan":["integreyşın test","integrasyon test","integration tes"]}
+{"terim":"refactor","tur":"kavram","okunus":"rifektır","duyulan":["rifaktör","re faktör","refektır"]}
+{"terim":"repository","tur":"kavram","okunus":"ripozitori","duyulan":["ripozitori","repozitöri","repositöri"]}
+{"terim":"hotfix","tur":"kavram","okunus":"hotfiks","duyulan":["hot fiks","hatfiks","hotfiks"]}
+{"terim":"rollback","tur":"kavram","okunus":"rolbek","duyulan":["rolbek","roll back","rol bak"]}
+{"terim":"webhook","tur":"kavram","okunus":"vebhuk","duyulan":["veb huk","web hook","web huk"]}
+{"terim":"endpoint","tur":"kavram","okunus":"endpoyint","duyulan":["endpoyint","end point","entpoyint"]}
+{"terim":"load balancer","tur":"kavram","okunus":"lod balansır","duyulan":["lod balansır","load balansır","lot balanser"]}
+{"terim":"reverse proxy","tur":"kavram","okunus":"rivörs proksi","duyulan":["rivörs proksi","reverse proksi","revers proxy"]}
+{"terim":"latency","tur":"kavram","okunus":"leytınsi","duyulan":["leytınsi","leytensi","latensi"]}
+{"terim":"throughput","tur":"kavram","okunus":"turuput","duyulan":["turuput","tru put","thru put"]}
+{"terim":"pipeline","tur":"kavram","okunus":"payplayn","duyulan":["payplayn","pipe line","payp layn"]}
+{"terim":"runtime","tur":"kavram","okunus":"rantaym","duyulan":["rantaym","run time","rantaim"]}
+{"terim":"checksum","tur":"kavram","okunus":"çek sam","duyulan":["çek sam","check sum","çeksam"]}
+{"terim":"feature flag","tur":"kavram","okunus":"fiçır fleg","duyulan":["fiçır fleg","feature fleg","fiçır flag"]}
+{"terim":"rate limit","tur":"kavram","okunus":"reyt limit","duyulan":["reyt limit","ret limit","reyit limit"]}
+{"terim":"RAG","tur":"kavram","okunus":"rag","duyulan":["reg","ar ey ci","re a ge"]}
+{"terim":"embedding","tur":"kavram","okunus":"embeding","duyulan":["embeding","em beding","embedink"]}
+{"terim":"inference","tur":"kavram","okunus":"inferıns","duyulan":["inferıns","inferans","in ferens"]}
+{"terim":"quantization","tur":"kavram","okunus":"kuantizeyşın","duyulan":["kuantizeyşın","kuantizasyon","quantizeyşın"]}
+{"terim":"gradient descent","tur":"kavram","okunus":"greydiyınt disent","duyulan":["greydiyınt disent","gradient disent","gradyan desent"]}
+{"terim":"batch size","tur":"kavram","okunus":"beç sayz","duyulan":["beç sayz","batch sayz","beç says"]}
+{"terim":"learning rate","tur":"kavram","okunus":"lörning reyt","duyulan":["lörning reyt","learning reyt","lörnin reyt"]}
+{"terim":"context window","tur":"kavram","okunus":"kontekst vindov","duyulan":["kontekst vindov","context vindo","konteks vindou"]}
+{"terim":"temperature","tur":"kavram","okunus":"tempırıçır","duyulan":["tempırıçır","temperatür","temprıçır"]}
+{"terim":"overfitting","tur":"kavram","okunus":"ovır fiting","duyulan":["ovır fiting","over fitting","ovırfiting"]}
+{"terim":"hallucination","tur":"kavram","okunus":"halusineyşın","duyulan":["halusineyşın","hallusinasyon","halüsineyşın"]}
+{"terim":"Joey","tur":"kisi","okunus":"coey","duyulan":["coyi","coi","coey","joyi"]}
+{"terim":"Chloe","tur":"kisi","okunus":"klo-i","duyulan":["kloi","klo i","kloye","çloe"]}
+{"terim":"Zoe","tur":"kisi","okunus":"zo-i","duyulan":["zoi","zo i","zoyi","zoye"]}
+{"terim":"Phoebe","tur":"kisi","okunus":"fibi","duyulan":["fibi","febe","fobi","pibi"]}
+{"terim":"Kanye","tur":"kisi","okunus":"kanye","duyulan":["kanyı","kan ye","kanya","kenye"]}
+{"terim":"Claude Monet","tur":"kisi","okunus":"klod mone","duyulan":["klod mone","klot mone","claude monet","klod monay"]}
+{"terim":"Albert Camus","tur":"kisi","okunus":"albert kamü","duyulan":["albert kamü","albert kamu","albert kamüs","albert kamus"]}
+{"terim":"Michel Foucault","tur":"kisi","okunus":"mişel fuko","duyulan":["mişel fuko","mihel fuko","mişel fukolt","mikel fuko"]}
+{"terim":"Jean-Jacques Rousseau","tur":"kisi","okunus":"jan jak ruso","duyulan":["jan jak ruso","jan jak roso","jean jacques ruso","jan jak rusoy"]}
+{"terim":"Edgar Degas","tur":"kisi","okunus":"edgar döga","duyulan":["edgar döga","edgar dega","edgar degas","etgar döga"]}
+{"terim":"Timothée Chalamet","tur":"kisi","okunus":"timote şalame","duyulan":["timote şalame","timoti şalame","timote çalame","timoti şalamet"]}
+{"terim":"David Bowie","tur":"kisi","okunus":"deyvid bovi","duyulan":["deyvid bovi","david bovi","deyvit bovi","devid bovi"]}
+{"terim":"Margot Robbie","tur":"kisi","okunus":"margo robi","duyulan":["margo robi","margot robi","margo robbi","margo roby"]}
+{"terim":"Kylian Mbappé","tur":"kisi","okunus":"kilyan embape","duyulan":["kilyan embape","kilyan mbape","kiliyan embape","kilyan bape"]}
+{"terim":"Freddie Mercury","tur":"kisi","okunus":"fredi mörküri","duyulan":["fredi mörküri","fredi merküri","freddi merkuri","fıredi mörküri"]}
+{"terim":"Thierry Henry","tur":"kisi","okunus":"tiyeri anri","duyulan":["tiyeri anri","tiyeri henri","teri anri","tiyeri hanri"]}
+{"terim":"Renault","tur":"marka","okunus":"reno","duyulan":["reno","renolt","re no","renault"]}
+{"terim":"Peugeot","tur":"marka","okunus":"pejo","duyulan":["pejo","pejot","pejoo","pöjo"]}
+{"terim":"Chevrolet","tur":"marka","okunus":"şevrole","duyulan":["şevrole","şevrolet","çevrole","şevro le"]}
+{"terim":"Porsche","tur":"marka","okunus":"porşe","duyulan":["porşe","porş","porshe","porşa"]}
+{"terim":"Givenchy","tur":"marka","okunus":"jivanşi","duyulan":["jivanşi","civanşi","givençi","givanşi"]}
+{"terim":"Burberry","tur":"marka","okunus":"bürberi","duyulan":["bürberi","börberi","burberi","bırberi"]}
+{"terim":"Cartier","tur":"marka","okunus":"kartye","duyulan":["kartye","kartiyer","kartiye","kartyer"]}
+{"terim":"Disney","tur":"marka","okunus":"dizni","duyulan":["dizni","disney","disni","dizney"]}
+{"terim":"Bentley","tur":"marka","okunus":"bentli","duyulan":["bentli","bentley","benli","bentliy"]}
+{"terim":"Gucci","tur":"marka","okunus":"guçi","duyulan":["guçi","guççi","guci","kuçi"]}
+{"terim":"Versace","tur":"marka","okunus":"versaçe","duyulan":["versaçe","versace","versase","versaci"]}
+{"terim":"Lamborghini","tur":"marka","okunus":"lamborgini","duyulan":["lamborgini","lamborcini","lamborjini","lambo gini"]}
+{"terim":"Moschino","tur":"marka","okunus":"moskino","duyulan":["moskino","moşino","mosçino","moskin"]}
+{"terim":"Tiffany","tur":"marka","okunus":"tifani","duyulan":["tifani","tiffani","tifeni","tifany"]}
+{"terim":"Perrier","tur":"marka","okunus":"perye","duyulan":["perye","periyer","periye","peryer"]}
+{"terim":"Piaget","tur":"marka","okunus":"pyaje","duyulan":["pyaje","piyaje","pyajet","piaje"]}
+{"terim":"Bordeaux","tur":"yer","okunus":"bordo","duyulan":["bordo","bordoks","bordeau","bordu"]}
+{"terim":"Calais","tur":"yer","okunus":"kale","duyulan":["kale","kaleys","kalay","kales"]}
+{"terim":"Montpellier","tur":"yer","okunus":"monpölye","duyulan":["monpölye","montpelye","monpelye","montpölyer"]}
+{"terim":"Saint-Tropez","tur":"yer","okunus":"sen trope","duyulan":["sen trope","saint trope","sen tropez","sent trope"]}

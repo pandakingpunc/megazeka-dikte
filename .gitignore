@@ -1,0 +1,6 @@
+degerlendirme/ozel/
+models/
+.cache/
+__pycache__/
+reports/ajan/
+colab/*.ipynb

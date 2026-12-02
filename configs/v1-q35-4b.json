@@ -1,0 +1,22 @@
+{
+  "taban": "unsloth/Qwen3.5-4B",
+  "train": "data/v1/train.jsonl",
+  "val": "data/v1/val.jsonl",
+  "max_seq_length": 1024,
+  "epochs": 2,
+  "batch_size": 8,
+  "gradient_accumulation": 2,
+  "learning_rate": 0.0002,
+  "warmup_steps": 50,
+  "scheduler": "linear",
+  "weight_decay": 0.001,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "eval_steps": 250,
+  "save_steps": 125,
+  "seed": 42,
+  "trl_surumu": null,
+  "response_part": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "not": "Megazeka-Kesir v2.0 (Qwen3.5-4B, Colab L4 bf16) ayarlari; yalniz veri ve max_seq degisir. Cikarimda enable_thinking=False."
+}

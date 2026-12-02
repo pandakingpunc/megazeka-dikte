@@ -1,0 +1,184 @@
+{
+ "surum": "v1.3",
+ "tohum": 42,
+ "kaynak_dosyalar": [
+  "temiz_p01.jsonl",
+  "temiz_p02.jsonl",
+  "temiz_p03.jsonl",
+  "temiz_p04.jsonl",
+  "temiz_p05.jsonl",
+  "temiz_p06.jsonl",
+  "temiz_p07.jsonl",
+  "temiz_p08.jsonl",
+  "temiz_p09.jsonl",
+  "temiz_p10.jsonl",
+  "temiz_p11.jsonl",
+  "temiz_p12.jsonl",
+  "temiz_p13.jsonl",
+  "temiz_p14.jsonl",
+  "temiz_p15.jsonl",
+  "temiz_p16.jsonl"
+ ],
+ "terim_test_havuzu": [
+  "AFAD",
+  "ASUS",
+  "Ada Lovelace",
+  "Adobe After Effects",
+  "Adobe Premiere Pro",
+  "Ahmet Hamdi Tanpınar",
+  "Autodesk Fusion",
+  "Beko",
+  "Beşiktaş",
+  "Charles Darwin",
+  "ClickUp",
+  "Clipchamp",
+  "DeepL",
+  "Dyson",
+  "Feza Gürsey",
+  "Final Cut Pro",
+  "GarageBand",
+  "Google",
+  "Google Chrome",
+  "Google DeepMind",
+  "Google Translate",
+  "Haluk Bilginer",
+  "HandBrake",
+  "IKEA",
+  "Intel",
+  "Koç Üniversitesi",
+  "Krita",
+  "LM Studio",
+  "Ljubljana",
+  "Logic Pro",
+  "Manchester",
+  "Melbourne",
+  "Nikola Tesla",
+  "Outlook",
+  "Procreate",
+  "Proton Mail",
+  "PyCharm",
+  "Qwen",
+  "Richard Feynman",
+  "SOLIDWORKS",
+  "Samsung",
+  "Signal",
+  "Spotify",
+  "Stanford University",
+  "Stephen Hawking",
+  "Turkcell",
+  "TÜBİTAK",
+  "VirtualBox",
+  "Vodafone",
+  "Yaşar Kemal",
+  "Yeni Zelanda",
+  "YÖK",
+  "commit",
+  "context window",
+  "deploy",
+  "frontend",
+  "hallucination",
+  "iCloud",
+  "inference",
+  "overfitting",
+  "quantization",
+  "reverse proxy",
+  "Üsküdar",
+  "Şanghay"
+ ],
+ "bolumler": {
+  "test": {
+   "paragraf": 200,
+   "ornek": 600,
+   "sistem": {
+    "sistem_yok": 119,
+    "not_var": 354,
+    "yalniz_yonerge": 127
+   },
+   "kelime_sayisi_dagilimi": {
+    "min": 6,
+    "max": 156,
+    "ortalama": 64.25,
+    "medyan": 55.5,
+    "p90": 129,
+    "uzun_100_plus": 121,
+    "araliklar": {
+     "0_29": 131,
+     "30_59": 199,
+     "60_99": 149,
+     "100_149": 110,
+     "150_plus": 11
+    }
+   },
+   "tekrarli_terimli_ornek": 51,
+   "sha256": "cb7b2e653ba1cfa7d813c49f20a0523db7b5538690eaeebf7358a81ed0784541"
+  },
+  "val": {
+   "paragraf": 200,
+   "ornek": 600,
+   "sistem": {
+    "yalniz_yonerge": 136,
+    "not_var": 338,
+    "sistem_yok": 126
+   },
+   "kelime_sayisi_dagilimi": {
+    "min": 6,
+    "max": 158,
+    "ortalama": 63.87,
+    "medyan": 50.0,
+    "p90": 125,
+    "uzun_100_plus": 136,
+    "araliklar": {
+     "0_29": 123,
+     "30_59": 247,
+     "60_99": 94,
+     "100_149": 114,
+     "150_plus": 22
+    }
+   },
+   "tekrarli_terimli_ornek": 48,
+   "sha256": "2e88cc7ff58200296a96ea934d57f3c2d6fc9be680935ea8c2da0b4d3818cd04"
+  },
+  "train": {
+   "paragraf": 3400,
+   "ornek": 14668,
+   "sistem": {
+    "yalniz_yonerge": 3121,
+    "not_var": 9084,
+    "sistem_yok": 2463
+   },
+   "kelime_sayisi_dagilimi": {
+    "min": 5,
+    "max": 170,
+    "ortalama": 68.75,
+    "medyan": 55.0,
+    "p90": 142,
+    "uzun_100_plus": 3906,
+    "araliklar": {
+     "0_29": 2947,
+     "30_59": 5123,
+     "60_99": 2692,
+     "100_149": 3424,
+     "150_plus": 482
+    }
+   },
+   "tekrarli_terimli_ornek": 2136,
+   "sha256": "64c7807da1435ba67800231fd7d4a67a1c815eb600e24967a1cba3343449b7bb"
+  }
+ },
+ "kelime_sayisi_dagilimi": {
+  "min": 5,
+  "max": 170,
+  "ortalama": 68.39,
+  "medyan": 55.0,
+  "p90": 141,
+  "uzun_100_plus": 4163,
+  "araliklar": {
+   "0_29": 3201,
+   "30_59": 5569,
+   "60_99": 2935,
+   "100_149": 3648,
+   "150_plus": 515
+  }
+ },
+ "tekrarli_terimli_ornek": 2235
+}

@@ -1,0 +1,22 @@
+{
+  "taban": "unsloth/Qwen3.5-4B",
+  "train": "data/v1.3/train.jsonl",
+  "val": "data/v1.3/val.jsonl",
+  "max_seq_length": 1280,
+  "epochs": 2,
+  "batch_size": 8,
+  "gradient_accumulation": 2,
+  "learning_rate": 0.0002,
+  "warmup_steps": 50,
+  "scheduler": "linear",
+  "weight_decay": 0.001,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "eval_steps": 125,
+  "save_steps": 125,
+  "seed": 42,
+  "trl_surumu": null,
+  "response_part": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "not": "v1.3: v1.2 ayarlari; veri data/v1.3 (uzun tekrarli-terim paragraflari p15/p16 egitimde 2 kat, tum gecislerde duyulma, dikkat dagitici not, duzeltme ~%46 + koruma ~%16). max_seq 1280 (en uzun ornek 1127 token). eval 125 adimda bir, en iyi val secilir."
+}

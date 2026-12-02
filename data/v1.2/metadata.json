@@ -1,0 +1,102 @@
+{
+ "surum": "v1.2",
+ "tohum": 42,
+ "terim_test_havuzu": [
+  "AFAD",
+  "ASUS",
+  "Ada Lovelace",
+  "Adobe After Effects",
+  "Adobe Premiere Pro",
+  "Ahmet Hamdi Tanpınar",
+  "Autodesk Fusion",
+  "Beko",
+  "Beşiktaş",
+  "Charles Darwin",
+  "ClickUp",
+  "Clipchamp",
+  "DeepL",
+  "Dyson",
+  "Feza Gürsey",
+  "Final Cut Pro",
+  "GarageBand",
+  "Google",
+  "Google Chrome",
+  "Google DeepMind",
+  "Google Translate",
+  "Haluk Bilginer",
+  "HandBrake",
+  "IKEA",
+  "Intel",
+  "Koç Üniversitesi",
+  "Krita",
+  "LM Studio",
+  "Ljubljana",
+  "Logic Pro",
+  "Manchester",
+  "Melbourne",
+  "Nikola Tesla",
+  "Outlook",
+  "Procreate",
+  "Proton Mail",
+  "PyCharm",
+  "Qwen",
+  "Richard Feynman",
+  "SOLIDWORKS",
+  "Samsung",
+  "Signal",
+  "Spotify",
+  "Stanford University",
+  "Stephen Hawking",
+  "Turkcell",
+  "TÜBİTAK",
+  "VirtualBox",
+  "Vodafone",
+  "Yaşar Kemal",
+  "Yeni Zelanda",
+  "YÖK",
+  "commit",
+  "context window",
+  "deploy",
+  "frontend",
+  "hallucination",
+  "iCloud",
+  "inference",
+  "overfitting",
+  "quantization",
+  "reverse proxy",
+  "Üsküdar",
+  "Şanghay"
+ ],
+ "bolumler": {
+  "test": {
+   "paragraf": 200,
+   "ornek": 600,
+   "sistem": {
+    "sistem_yok": 132,
+    "yalniz_yonerge": 142,
+    "not_var": 326
+   },
+   "sha256": "abb12eee05da7231cebd9e266e6081e996833418b9bcb5d45d44adbaf1de4788"
+  },
+  "val": {
+   "paragraf": 200,
+   "ornek": 600,
+   "sistem": {
+    "not_var": 323,
+    "yalniz_yonerge": 158,
+    "sistem_yok": 119
+   },
+   "sha256": "7ed2b069b7585838a6b8df7a8718a11bd273ac70fe52e76176d0d8c50fcadbcd"
+  },
+  "train": {
+   "paragraf": 3100,
+   "ornek": 12400,
+   "sistem": {
+    "sistem_yok": 2471,
+    "yalniz_yonerge": 3081,
+    "not_var": 6848
+   },
+   "sha256": "2ea06eaa7cbe681a8eb7bba7555fbb92ddf0e25e970a575212276dbe5aa72348"
+  }
+ }
+}
