@@ -2,6 +2,7 @@
 license: mit
 language: [tr]
 base_model: unsloth/Qwen3.5-4B
+datasets: [pandakingpunc/megazeka-dikte-tr-pairs]
 library_name: peft
 pipeline_tag: text-generation
 tags: [turkish, dictation, asr-post-processing, lora, qlora]
@@ -11,7 +12,7 @@ tags: [turkish, dictation, asr-post-processing, lora, qlora]
 
 Megazeka-Dikte, Whisper veya Windows dikte gibi araçların yazıya döktüğü Türkçe konuşmayı temizler. Dolguları, gereksiz tekrarları, takılmaları ve yarım kelimeleri çıkarır. Bir karardan vazgeçtiğinizde son söylediğinizi tutmaya çalışır. Yazımı ve noktalamayı düzeltirken anlamı, tonu ve bilgiyi korumak üzere eğitildi. Sistem mesajına “Klod Kod dersem Claude Code” gibi bir not eklerseniz model yanlış duyulan adları nottaki yazımla düzeltebilir.
 
-**v1.4 ilk açık sürümdür.** Bu depodaki LoRA adaptörü `unsloth/Qwen3.5-4B` tabanıyla yüklenir. [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [GGUF](https://huggingface.co/pandakingpunc/megazeka-dikte-tr-GGUF) · [Windows uygulaması](https://github.com/pandakingpunc/megazeka-dikte-app)
+**v1.4 ilk açık sürümdür.** Bu depodaki LoRA adaptörü `unsloth/Qwen3.5-4B` tabanıyla yüklenir. [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [GGUF](https://huggingface.co/pandakingpunc/megazeka-dikte-tr-GGUF) · [Veri kümesi](https://huggingface.co/datasets/pandakingpunc/megazeka-dikte-tr-pairs) · [Windows uygulaması](https://github.com/pandakingpunc/megazeka-dikte-app)
 
 ## Python ile kullanım
 

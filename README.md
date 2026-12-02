@@ -4,7 +4,7 @@ Whisper, Windows dikte veya başka bir konuşma tanıma aracıyla yazıya dökt�
 
 “Klod Kod dersem Claude Code” gibi bir kullanıcı notu ekleyerek yanlış duyulan adların nasıl yazılacağını söyleyebilirsiniz. Not, ham dikteye eşlik eden sistem mesajına yazılır.
 
-**v1.4 ilk açık sürümdür.** [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [LoRA adaptörü](https://huggingface.co/pandakingpunc/megazeka-dikte-tr) · [GGUF](https://huggingface.co/pandakingpunc/megazeka-dikte-tr-GGUF) · [Windows uygulaması](https://github.com/pandakingpunc/megazeka-dikte-app)
+**v1.4 ilk açık sürümdür.** [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [LoRA adaptörü](https://huggingface.co/pandakingpunc/megazeka-dikte-tr) · [GGUF](https://huggingface.co/pandakingpunc/megazeka-dikte-tr-GGUF) · [Veri kümesi](https://huggingface.co/datasets/pandakingpunc/megazeka-dikte-tr-pairs) · [Windows uygulaması](https://github.com/pandakingpunc/megazeka-dikte-app)
 
 ## Model nasıl cevap veriyor?
 
@@ -104,7 +104,7 @@ with urlopen(request) as response:
 
 ## Eğitim
 
-Qwen3.5-4B tabanı QLoRA ile eğitildi (r = 16, alfa = 32). 14.632 sentetik eğitim örneğindeki temiz paragrafları yapay zekâ yazdı. `src/kirlet.py`, dikte hatalarına benzeyen bozulmaları kurallarla ekledi. Eğitim Colab L4’te 1.830 adım sürdü ve 2 saat 22 dakikada tamamlandı. Eğitim verisi `data/v1.4/` dizininde MIT lisansıyla sunulur. [Veri](data/v1.4/) · [Kirletici](src/kirlet.py) · [Eğitim ayarları](configs/v14-q35-4b.json)
+Qwen3.5-4B tabanı QLoRA ile eğitildi (r = 16, alfa = 32). 14.632 sentetik eğitim örneğindeki temiz paragrafları yapay zekâ yazdı. `src/kirlet.py`, dikte hatalarına benzeyen bozulmaları kurallarla ekledi. Eğitim Colab L4’te 1.830 adım sürdü ve 2 saat 22 dakikada tamamlandı. Eğitim verisi `data/v1.4/` dizininde ve Hugging Face'te ([Veri kümesi](https://huggingface.co/datasets/pandakingpunc/megazeka-dikte-tr-pairs); kör test kümeleriyle birlikte) MIT lisansıyla sunulur. [Veri](data/v1.4/) · [Kirletici](src/kirlet.py) · [Eğitim ayarları](configs/v14-q35-4b.json)
 
 ## Ölçüm sonuçları
 

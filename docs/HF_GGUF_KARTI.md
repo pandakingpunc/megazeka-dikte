@@ -2,6 +2,7 @@
 license: mit
 language: [tr]
 base_model: unsloth/Qwen3.5-4B
+datasets: [pandakingpunc/megazeka-dikte-tr-pairs]
 pipeline_tag: text-generation
 tags: [turkish, dictation, asr-post-processing, gguf]
 ---
@@ -44,4 +45,4 @@ Aşağıdaki JSON’u `http://127.0.0.1:8080/v1/chat/completions` adresine OpenA
 
 Megazeka-Dikte v1.4 MIT lisanslıdır. Birleştirilmiş modeldeki Qwen3.5-4B tabanı Apache-2.0 lisansını korur. [MIT lisansı](https://github.com/pandakingpunc/megazeka-dikte/blob/main/LICENSE) · [Taban model lisansı](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE)
 
-Eğitim, örnek çıktılar ve sınırlamalar proje belgelerinde yer alır. [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [LoRA model kartı](https://huggingface.co/pandakingpunc/megazeka-dikte-tr)
+Eğitim, örnek çıktılar ve sınırlamalar proje belgelerinde yer alır. [GitHub](https://github.com/pandakingpunc/megazeka-dikte) · [LoRA model kartı](https://huggingface.co/pandakingpunc/megazeka-dikte-tr) · [Veri kümesi](https://huggingface.co/datasets/pandakingpunc/megazeka-dikte-tr-pairs)
