@@ -53,7 +53,7 @@ def main():
     hatalar, uyarilar = defaultdict(list), defaultdict(list)
     bolum_kaynak, bolum_cevap = defaultdict(set), defaultdict(set)
     disari = set()
-    for y in ["degerlendirme/kor1.jsonl", "degerlendirme/kor2.jsonl", "degerlendirme/ozel/gercek.jsonl", "degerlendirme/ozel/gercek2.jsonl", "degerlendirme/ozel/gercek3.jsonl", "degerlendirme/ozel/agnogad.jsonl"]:
+    for y in ["degerlendirme/kor1.jsonl", "degerlendirme/kor2.jsonl", "degerlendirme/ozel/gercek.jsonl", "degerlendirme/ozel/gercek2.jsonl", "degerlendirme/ozel/gercek3.jsonl", "degerlendirme/ozel/gercek4.jsonl", "degerlendirme/ozel/agnogad.jsonl"]:
         p = KOK / y
         if p.exists():
             for s in open(p, encoding="utf-8"):

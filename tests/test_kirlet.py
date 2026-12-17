@@ -2583,5 +2583,1168 @@ class TestKirleticiV14(unittest.TestCase):
             self.assertEqual(disk_meta["islem_turleri"], meta["islem_turleri"])
 
 
+V15_AILE_HAVUZ = [
+    {
+        "terim": "Notion",
+        "tur": "urun",
+        "okunus": "noşın",
+        "duyulan": ["noşın", "nosyon", "noşun"],
+        "aile": "notion",
+        "duyulan_whisper": ["Notiın", "Noshin", "Notin"],
+    },
+    {
+        "terim": "Notion AI",
+        "tur": "urun",
+        "okunus": "noşın ey ay",
+        "duyulan": ["noşın ey ay", "nosyon ey ay", "noşun ey ay"],
+        "aile": "notion",
+        "duyulan_whisper": ["Notiın AI", "Noshin AI", "Notin ey ay"],
+    },
+    {
+        "terim": "Notion Calendar",
+        "tur": "urun",
+        "okunus": "noşın kelındır",
+        "duyulan": ["noşın kelındır", "nosyon kelındır"],
+        "aile": "notion",
+        "duyulan_whisper": ["Notiın Calendar", "Noshin Kalendar"],
+    },
+    {
+        "terim": "Figma",
+        "tur": "urun",
+        "okunus": "figma",
+        "duyulan": ["fikma", "fig ma"],
+        "aile": "figma",
+        "duyulan_whisper": ["Fıgma", "Fighma"],
+    },
+    {
+        "terim": "Figma Slides",
+        "tur": "urun",
+        "okunus": "figma slayts",
+        "duyulan": ["fikma slayts", "fig ma slayts"],
+        "aile": "figma",
+        "duyulan_whisper": ["Fıgma Slides", "Fighma Slayts"],
+    },
+    {
+        "terim": "Gemini",
+        "tur": "urun",
+        "okunus": "cemini",
+        "duyulan": ["cemini", "ceminay"],
+        "aile": "gemini",
+        "duyulan_whisper": ["Jemini", "Geminay"],
+    },
+    {
+        "terim": "Gemini 4 Neon",
+        "tur": "urun",
+        "okunus": "cemini dört neon",
+        "duyulan": ["cemini 4 neon", "gemini dört neyon"],
+        "aile": "gemini",
+        "duyulan_whisper": ["Jemini 4 Neon", "Geminay 4 Neon"],
+    },
+    {
+        "terim": "Selin",
+        "tur": "kisi",
+        "okunus": "selin",
+        "duyulan": ["selen", "selim"],
+        "aile": "selin",
+        "duyulan_whisper": ["Seliin", "Selen"],
+    },
+    {
+        "terim": "Selin Aydın",
+        "tur": "kisi",
+        "okunus": "selin aydın",
+        "duyulan": ["selen aydın", "selim aydın"],
+        "aile": "selin",
+        "duyulan_whisper": ["Seliin Aydin", "Selen Aydin"],
+    },
+    {
+        "terim": "Google",
+        "tur": "marka",
+        "okunus": "gugıl",
+        "duyulan": ["gugıl", "gugul"],
+        "aile": "google",
+        "duyulan_whisper": ["Gugle", "Gogle"],
+    },
+    {
+        "terim": "Google Drive",
+        "tur": "urun",
+        "okunus": "gugıl dırayv",
+        "duyulan": ["gugıl dırayv", "google drayv"],
+        "aile": "google",
+        "duyulan_whisper": ["Gugle Drive", "Gogle Dırayv"],
+    },
+    {
+        "terim": "Claude Code",
+        "tur": "urun",
+        "okunus": "klod kod",
+        "duyulan": ["klod kod", "kılod kod", "klot kot"],
+    },
+    {
+        "terim": "Chrome",
+        "tur": "urun",
+        "okunus": "krom",
+        "duyulan": ["krom", "korom"],
+        "aile": "chrome",
+        "duyulan_whisper": ["Chorme", "Crome"],
+    },
+    {
+        "terim": "Chrome OS",
+        "tur": "urun",
+        "okunus": "krom o es",
+        "duyulan": ["krom o es", "korom o es"],
+        "aile": "chrome",
+        "duyulan_whisper": ["Chorme OS", "Crome OS"],
+    },
+    {
+        "terim": "Steam",
+        "tur": "urun",
+        "okunus": "stim",
+        "duyulan": ["stim", "sitim"],
+        "aile": "steam",
+        "duyulan_whisper": ["Steem", "Stiim"],
+    },
+    {
+        "terim": "Steam Deck",
+        "tur": "urun",
+        "okunus": "stim dek",
+        "duyulan": ["stim dek", "sitim dek"],
+        "aile": "steam",
+        "duyulan_whisper": ["Steem Deck", "Stiim Dek"],
+    },
+    {
+        "terim": "YouTube",
+        "tur": "urun",
+        "okunus": "yutub",
+        "duyulan": ["yutub", "yutup"],
+        "aile": "youtube",
+        "duyulan_whisper": ["Youtub", "Yutube"],
+    },
+    {
+        "terim": "YouTube Studio",
+        "tur": "urun",
+        "okunus": "yutub stüdyo",
+        "duyulan": ["yutub stüdyo", "yutup stüdyo"],
+        "aile": "youtube",
+        "duyulan_whisper": ["Youtub Studio", "Yutube Stüdyo"],
+    },
+    {
+        "terim": "Adobe",
+        "tur": "marka",
+        "okunus": "ıdobi",
+        "duyulan": ["ıdobi", "adobi"],
+        "aile": "adobe",
+        "duyulan_whisper": ["Adobie", "Adobee"],
+    },
+    {
+        "terim": "Apple",
+        "tur": "marka",
+        "okunus": "epıl",
+        "duyulan": ["epıl", "apıl"],
+        "aile": "apple",
+        "duyulan_whisper": ["Aple", "Epple"],
+    },
+    {
+        "terim": "Apple Watch",
+        "tur": "urun",
+        "okunus": "epıl voç",
+        "duyulan": ["epıl voç", "apıl voç"],
+        "aile": "apple",
+        "duyulan_whisper": ["Aple Watch", "Epple Voç"],
+    },
+    {
+        "terim": "Kadıköy",
+        "tur": "yer",
+        "okunus": "kadıköy",
+        "duyulan": ["kadı köy", "kadiköy"],
+        "aile": "kadikoy",
+        "duyulan_whisper": ["Kadikoy", "Kadiköy"],
+    },
+    {
+        "terim": "Kadıköy Rıhtım",
+        "tur": "yer",
+        "okunus": "kadıköy rıhtım",
+        "duyulan": ["kadı köy rıhtım", "kadiköy rıhtım"],
+        "aile": "kadikoy",
+        "duyulan_whisper": ["Kadikoy Rihtim", "Kadiköy Rıhtım"],
+    },
+    {
+        "terim": "TÜBİTAK",
+        "tur": "kurum",
+        "okunus": "tübitak",
+        "duyulan": ["tübi tak", "tubitak"],
+        "aile": "tubitak",
+        "duyulan_whisper": ["Tubitak", "Tüpitak"],
+    },
+    {
+        "terim": "TÜBİTAK BİLGEM",
+        "tur": "kurum",
+        "okunus": "tübitak bilgem",
+        "duyulan": ["tübi tak bilgem", "tubitak bilgem"],
+        "aile": "tubitak",
+        "duyulan_whisper": ["Tubitak Bilgem", "Tüpitak Bilgem"],
+    },
+    {
+        "terim": "API",
+        "tur": "kavram",
+        "okunus": "a pe i",
+        "duyulan": ["a pe i", "ey pi ay"],
+        "aile": "api",
+        "duyulan_whisper": ["Eypiay", "Apeyi"],
+    },
+    {
+        "terim": "API Key",
+        "tur": "kavram",
+        "okunus": "a pe i kiy",
+        "duyulan": ["a pe i ki", "ey pi ay ki"],
+        "aile": "api",
+        "duyulan_whisper": ["Eypiay Key", "Api Kiy"],
+    },
+]
+
+
+class TestKirleticiV15(unittest.TestCase):
+    def test_ic_ice_not_en_uzun_eslesme_ve_her_gecis(self):
+        """v1.5 iç içe not: aynı aileden 2–3 terim, karışık not sırası, en uzun eşleşme önce, tüm 2–4 geçiş düzeltilir."""
+        notion_havuz = [t for t in V15_AILE_HAVUZ if t.get("aile") == "notion"]
+        p = {
+            "id": "v15-n1",
+            "tur": "yapay_zekaya_mesaj",
+            "konu": "not düzeni",
+            "metin": (
+                "Dün {urun#1:i} denedim, sonra {urun#1:de} yeni bir sayfa açtım. "
+                "Yarın {urun#1:e} eski kayıtları da taşıyacağız."
+            ),
+        }
+        kisa_once_goruldu = False
+        uzun_once_goruldu = False
+        ikisi_birlikte_goruldu = False
+        yalniz_biri_goruldu = False
+
+        for seed in range(60):
+            o = kirlet.ornek_uret(
+                p,
+                notion_havuz,
+                random.Random(15100 + seed),
+                ayar={
+                    "surum": "v1.5",
+                    "temiz_birak": False,
+                    "koruma": False,
+                    "kendini_duzeltme": False,
+                    "ic_ice_not": True,
+                    "sistem_modu": "yonerge_ve_not",
+                    "whisper_parca": False,
+                    "buyuk_harf": False,
+                },
+            )
+            meta = o["meta"]
+            self.assertTrue(meta["ic_ice_not"])
+            self.assertEqual(meta["ic_ice_aile"], "notion")
+            sys_not = o["messages"][0]["content"].split("Kullanıcının notları:\n", 1)[1]
+            ham = o["messages"][1]["content"]
+            hedef = o["messages"][2]["content"]
+
+            # Notta aynı aileden 2 veya 3 terim var
+            nottaki_notion = [t for t in meta["nottaki_terimler"] if t.startswith("Notion")]
+            self.assertTrue(2 <= len(nottaki_notion) <= 3)
+
+            # Not satırlarının sırası karışık (kısa bazen önce, uzun bazen önce)
+            satirlar = [s for s in sys_not.splitlines() if s.strip()]
+            if len(satirlar) >= 2:
+                kisa_idx = next((i for i, s in enumerate(satirlar) if "Notion" in s and "Notion AI" not in s and "Notion Calendar" not in s), None)
+                uzun_idx = next((i for i, s in enumerate(satirlar) if "Notion AI" in s or "Notion Calendar" in s), None)
+                if kisa_idx is not None and uzun_idx is not None:
+                    if kisa_idx < uzun_idx:
+                        kisa_once_goruldu = True
+                    else:
+                        uzun_once_goruldu = True
+
+            # En uzun eşleşme önce: hedefte temiz referans birebir korunur (kısa not uzun terimi bozmaz)
+            self.assertEqual(hedef, meta["temiz_referans"])
+            duyulmalar = [i for i in meta["islemler"] if i["tur"] == "terim_duyulma"]
+            self.assertGreaterEqual(len(duyulmalar), 1)
+            for d in duyulmalar:
+                # Her geçiş hamda bozuldu ve hedefte doğru terimle yer aldı
+                self.assertTrue(all(g["bozuldu"] for g in d["gecisler"]))
+                for g in d["gecisler"]:
+                    self.assertIn(g["temiz_bicim"], hedef)
+                # Hedefte uzun terimin parçalanmış yanlış biçimi ("Notion ey ay") asla olmaz
+                self.assertNotIn("Notion ey ay", hedef)
+                self.assertNotIn("Notion kelındır", hedef)
+
+            terim_adlari = {t["terim"] for t in meta["terimler"]}
+            if "Notion" in terim_adlari and len(terim_adlari) >= 2:
+                ikisi_birlikte_goruldu = True
+            else:
+                yalniz_biri_goruldu = True
+
+            # En az bir terim 2–4 kez (farklı eklerle) geçmiş ve tamamı düzeltilmiş olmalı
+            max_gecis = max(len(t["yuzeyler"]) for t in meta["terimler"])
+            self.assertGreaterEqual(max_gecis, 2)
+            self.assertNotIn("noşın ey ay", kirlet.tr_lower(hedef))
+            self.assertNotIn("notiın", kirlet.tr_lower(hedef))
+
+        self.assertTrue(kisa_once_goruldu, "Kısa notun önce yazıldığı örnek görülmedi")
+        self.assertTrue(uzun_once_goruldu, "Uzun notun önce yazıldığı örnek görülmedi")
+        self.assertTrue(ikisi_birlikte_goruldu, "Hem kısa hem uzun terimin birlikte geçtiği örnek görülmedi")
+        self.assertTrue(yalniz_biri_goruldu, "Yalnız bir aile üyesinin geçtiği örnek görülmedi")
+
+        # not_yok_kuralini_uygula önek koruması: Notion AI notta varken Notion notta yoksa Notion AI bozulmamalı
+        temiz_k = "Notion AI'ı denedim, sonra Notion'a geçtim."
+        islemler_k = [
+            {
+                "tur": "terim_duyulma",
+                "terim": "Notion AI",
+                "ek": "i",
+                "temiz_bicim": "Notion AI'ı",
+                "duyulan": "noşın ey ay",
+                "duyulan_bicim": "noşın ey ayı",
+                "gecisler": [{"temiz_bicim": "Notion AI'ı", "ek": "i", "bozuldu": True, "duyulan": "noşın ey ay", "duyulan_bicim": "noşın ey ayı", "duyulan_bicim_temel": "noşın ey ayı"}],
+            },
+            {
+                "tur": "terim_duyulma",
+                "terim": "Notion",
+                "ek": "e",
+                "temiz_bicim": "Notion'a",
+                "duyulan": "noşın",
+                "duyulan_bicim": "noşına",
+                "gecisler": [{"temiz_bicim": "Notion'a", "ek": "e", "bozuldu": True, "duyulan": "noşın", "duyulan_bicim": "noşına", "duyulan_bicim_temel": "noşına"}],
+            },
+        ]
+        sys_sadece_ai = f"{kirlet.SABIT_YONERGE}\n\nKullanıcının notları:\nnoşın ey ay dersem Notion AI"
+        hedef_k, _ = kirlet.not_yok_kuralini_uygula(temiz_k, sys_sadece_ai, islemler_k, nottaki_terimler={"Notion AI"})
+        self.assertEqual(hedef_k, "Notion AI'ı denedim, sonra noşına geçtim.")
+
+    def test_okunusa_gore_ek_v15_ve_tum_yeni_terimler(self):
+        """v1.5 okunuşa göre ek: 10 odak terim + tüm yeni terimler (6 ek), aile sayısı >=20 ve sızıntı yasağı."""
+        import json
+        from pathlib import Path
+
+        terim_yol = Path(PROJE_KOKU) / "data" / "kaynak" / "terimler.jsonl"
+        terimler = [json.loads(s) for s in terim_yol.read_text(encoding="utf-8").splitlines() if s.strip()]
+        terim_harita = {t["terim"]: t for t in terimler}
+        self.assertEqual(len(terim_harita), len(terimler))
+
+        # En az 20 önek paylaşan aile (her birinde >=2 üye)
+        aileler = kirlet._aile_gruplari(terimler)
+        self.assertGreaterEqual(len(aileler), 20)
+        for aile_adi, uyeler in aileler.items():
+            self.assertGreaterEqual(len(uyeler), 2, f"Aile 2'den az üyeli: {aile_adi}")
+            en_kisa = uyeler[0]["terim"]
+            for u in uyeler[1:]:
+                self.assertTrue(u["terim"].startswith(en_kisa), f"Önek paylaşımı bozuk: {aile_adi}")
+
+        # Sızıntı yasağı kontrolü (yeni eklenen terimlerde ve duyulan_whisper'larda yasaklı adlar yok)
+        yasak_adlar = {"Megazeka-Sayı", "Megazeka-Dikte", "Claude", "Claude Opus", "Grok", "Gemma", "Riemann", "Cloud"}
+        for y in yasak_adlar:
+            self.assertNotIn(y, terim_harita, f"Sızıntı yasağı ihlali: {y}")
+        yasak_re = re.compile(r"(megazeka|claude|grok|gemma|riemann|cloud)", re.IGNORECASE)
+        for r in terimler:
+            for dw in r.get("duyulan_whisper", []):
+                self.assertIsNone(yasak_re.search(dw), f"duyulan_whisper sızıntı yasağı ihlali: {r['terim']} -> {dw}")
+
+        # 10 odak terim + önemli yeni aile terimleri için 6 ek (yönelme, belirtme, bulunma, ayrılma, iyelik/tamlayan, -la)
+        beklenen_tablo = [
+            ("Claude Code", {"i": "Claude Code'u", "e": "Claude Code'a", "de": "Claude Code'da", "den": "Claude Code'dan", "in": "Claude Code'un", "le": "Claude Code'la"}),
+            ("Google", {"i": "Google'ı", "e": "Google'a", "de": "Google'da", "den": "Google'dan", "in": "Google'ın", "le": "Google'la"}),
+            ("Apple", {"i": "Apple'ı", "e": "Apple'a", "de": "Apple'da", "den": "Apple'dan", "in": "Apple'ın", "le": "Apple'la"}),
+            ("Chrome", {"i": "Chrome'u", "e": "Chrome'a", "de": "Chrome'da", "den": "Chrome'dan", "in": "Chrome'un", "le": "Chrome'la"}),
+            ("Adobe", {"i": "Adobe'yi", "e": "Adobe'ye", "de": "Adobe'de", "den": "Adobe'den", "in": "Adobe'nin", "le": "Adobe'yle"}),
+            ("Steam", {"i": "Steam'i", "e": "Steam'e", "de": "Steam'de", "den": "Steam'den", "in": "Steam'in", "le": "Steam'le"}),
+            ("Joey", {"i": "Joey'i", "e": "Joey'e", "de": "Joey'de", "den": "Joey'den", "in": "Joey'in", "le": "Joey'le"}),
+            ("Renault", {"i": "Renault'yu", "e": "Renault'ya", "de": "Renault'da", "den": "Renault'dan", "in": "Renault'nun", "le": "Renault'yla"}),
+            ("YouTube", {"i": "YouTube'u", "e": "YouTube'a", "de": "YouTube'da", "den": "YouTube'dan", "in": "YouTube'un", "le": "YouTube'la"}),
+            ("Notion", {"i": "Notion'ı", "e": "Notion'a", "de": "Notion'da", "den": "Notion'dan", "in": "Notion'ın", "le": "Notion'la"}),
+            ("Notion AI", {"i": "Notion AI'ı", "e": "Notion AI'a", "de": "Notion AI'da", "den": "Notion AI'dan", "in": "Notion AI'ın", "le": "Notion AI'la"}),
+            ("Figma Slides", {"i": "Figma Slides'ı", "e": "Figma Slides'a", "de": "Figma Slides'ta", "den": "Figma Slides'tan", "in": "Figma Slides'ın", "le": "Figma Slides'la"}),
+            ("Apple Watch", {"i": "Apple Watch'u", "e": "Apple Watch'a", "de": "Apple Watch'ta", "den": "Apple Watch'tan", "in": "Apple Watch'un", "le": "Apple Watch'la"}),
+            ("Chrome OS", {"i": "Chrome OS'i", "e": "Chrome OS'e", "de": "Chrome OS'te", "den": "Chrome OS'ten", "in": "Chrome OS'in", "le": "Chrome OS'le"}),
+            ("Steam Deck", {"i": "Steam Deck'i", "e": "Steam Deck'e", "de": "Steam Deck'te", "den": "Steam Deck'ten", "in": "Steam Deck'in", "le": "Steam Deck'le"}),
+            ("Türk Telekom Arena", {"i": "Türk Telekom Arena'yı", "e": "Türk Telekom Arena'ya", "de": "Türk Telekom Arena'da", "den": "Türk Telekom Arena'dan", "in": "Türk Telekom Arena'nın", "le": "Türk Telekom Arena'yla"}),
+            ("Selin Aydın", {"i": "Selin Aydın'ı", "e": "Selin Aydın'a", "de": "Selin Aydın'da", "den": "Selin Aydın'dan", "in": "Selin Aydın'ın", "le": "Selin Aydın'la"}),
+            ("API Key", {"i": "API Key'i", "e": "API Key'e", "de": "API Key'de", "den": "API Key'den", "in": "API Key'in", "le": "API Key'le"}),
+        ]
+        for ad, ek_tablo in beklenen_tablo:
+            self.assertIn(ad, terim_harita, f"Terim eksik: {ad}")
+            ok = terim_harita[ad]["okunus"]
+            iy = bool(terim_harita[ad].get("iyelik", False))
+            for ek, beklenen in ek_tablo.items():
+                with self.subTest(terim=ad, ek=ek):
+                    self.assertEqual(kirlet.ek_ekle(ad, ok, ek, kesme=True, iyelik=iy), beklenen)
+
+        # Yeni eklenen TÜM terimlerde (357..son) 6 ek okunuş kuralıyla hatasız üretilir
+        for r in terimler[356:]:
+            for ek in ("i", "e", "de", "den", "in", "le"):
+                yuzey = kirlet.ek_ekle(r["terim"], r["okunus"], ek, kesme=True, iyelik=bool(r.get("iyelik", False)))
+                beklenen_ek = kirlet.ek_olustur(r["okunus"], ek, iyelik=bool(r.get("iyelik", False)))
+                self.assertEqual(yuzey, f"{r['terim']}'{beklenen_ek}")
+
+        # Duyulan Türkçe okunuşla ek alır ("klod koda" -> hedef "Claude Code'a")
+        t_cc = [terim_harita["Claude Code"]]
+        o_cc = kirlet.ornek_uret(
+            "Dün {urun:e} geçtik.",
+            t_cc,
+            random.Random(7),
+            ayar={
+                "surum": "v1.5",
+                "temiz_birak": False,
+                "koruma": False,
+                "kendini_duzeltme": False,
+                "ic_ice_not": False,
+                "terim_duyulma_olasiligi": 1.0,
+                "whisper_duyulma": False,
+                "whisper_parca": False,
+                "sistem_modu": "yonerge_ve_not",
+                "buyuk_harf": False,
+            },
+        )
+        if "Claude Code" in o_cc["meta"]["nottaki_terimler"]:
+            self.assertEqual(o_cc["messages"][-1]["content"], "Dün Claude Code'a geçtik.")
+            duy = [i for i in o_cc["meta"]["islemler"] if i["tur"] == "terim_duyulma"][0]
+            self.assertTrue(duy["duyulan_bicim"].endswith("a"), f"Duyulan yönelme eki yanlış: {duy['duyulan_bicim']}")
+
+    def test_whisper_parca_hedef_esit_ve_soru_koruma(self):
+        """v1.5 whisper_parca: 2–8 kelimelik parçalama + cümle ortası '. Büyük' + dolgu parçası; hedef temiz referansa eşit; ? korunur."""
+        cumleler = [
+            "Benim test verisini aldığım kişi söyledi bu arada.",
+            "Bizim model bu konuda gerçekten iyi bence.",
+            "Dün toplantıda sordum, sence bu ayar daha mı hızlı çalışır? Yarın tekrar ölçeriz.",
+            "Eğer dosya hazırsa hemen gönderir misin? Ben de kontrol edip onay vereyim.",
+        ]
+        dolgu_goruldu = False
+        for idx, metin in enumerate(cumleler):
+            for s in range(15):
+                o = kirlet.ornek_uret(
+                    metin,
+                    V15_AILE_HAVUZ,
+                    random.Random(15300 + idx * 30 + s),
+                    ayar={
+                        "surum": "v1.5",
+                        "temiz_birak": False,
+                        "koruma": False,
+                        "kendini_duzeltme": False,
+                        "ic_ice_not": False,
+                        "whisper_parca": True,
+                        "buyuk_harf": False,
+                    },
+                )
+                ham = o["messages"][-2]["content"]
+                hedef = o["messages"][-1]["content"]
+                self.assertEqual(hedef, o["meta"]["temiz_referans"])
+                self.assertEqual(hedef, metin)
+
+                wp_list = [i for i in o["meta"]["islemler"] if i["tur"] == "whisper_parca"]
+                self.assertEqual(len(wp_list), 1)
+                wp = wp_list[0]
+                self.assertGreaterEqual(wp["bolunen_sinir"], 1)
+                if wp["dolgu_parca"]:
+                    dolgu_goruldu = True
+                    for d in wp["dolgu_parca"]:
+                        self.assertIn(d, kirlet.WHISPER_DOLGU_PARCALARI)
+                        self.assertIn(d, ham)
+                # Soru işaretleri bozulmadan korunur
+                self.assertEqual(ham.count("?"), metin.count("?"), f"Soru işareti bozuldu:\nHAM: {ham}\nREF: {metin}")
+                # Cümle ortası nokta + büyük harf oluşmuş olmalı
+                self.assertRegex(ham, r"\.\s+[A-ZÇĞİÖŞÜ]")
+        self.assertTrue(dolgu_goruldu, "whisper_parca tek kelimelik dolgu parçası üretmedi")
+
+    def test_duyulan_whisper_hedefte_kalmaz_ve_oran(self):
+        """v1.5 duyulan_whisper: not varken hedefte hiç kalmaz; normal akışta ~%40 duyulan_whisper seçilir."""
+        mini_havuz = [
+            t for t in V15_AILE_HAVUZ if t["terim"] in {"Gemini", "Notion", "Figma"}
+        ]
+        p = {"id": "v15-w1", "tur": "yapay_zekaya_mesaj", "konu": "test", "metin": "Dün {urun:e} sordum ve çok beğendim."}
+
+        whisper_uygulandi = 0
+        for seed in range(60):
+            o = kirlet.ornek_uret(
+                p,
+                mini_havuz,
+                random.Random(15600 + seed),
+                ayar={
+                    "surum": "v1.5",
+                    "temiz_birak": False,
+                    "koruma": False,
+                    "kendini_duzeltme": False,
+                    "ic_ice_not": False,
+                    "terim_duyulma_olasiligi": 1.0,
+                    "whisper_duyulma": True,
+                    "whisper_parca": False,
+                    "sistem_modu": "yonerge_ve_not",
+                    "buyuk_harf": False,
+                },
+            )
+            meta = o["meta"]
+            ham = o["messages"][-2]["content"]
+            hedef = o["messages"][-1]["content"]
+            duy_list = [i for i in meta["islemler"] if i["tur"] == "terim_duyulma"]
+            self.assertEqual(len(duy_list), 1)
+            d = duy_list[0]
+            self.assertEqual(d["duyulma_kaynagi"], "whisper")
+            if d["terim"] in meta["nottaki_terimler"]:
+                whisper_uygulandi += 1
+                self.assertEqual(hedef, meta["temiz_referans"])
+                self.assertIn(d["terim"], hedef)
+                # duyulan_whisper biçimi hedefte kesinlikle kalmaz
+                self.assertNotIn(kirlet.tr_lower(d["duyulan"]), kirlet.tr_lower(hedef))
+                self.assertIn(kirlet.tr_lower(d["duyulan"]), kirlet.tr_lower(ham))
+        self.assertGreater(whisper_uygulandi, 40)
+
+        # İstatistiksel oran: ~%40 duyulan_whisper
+        w_say = 0
+        tot_say = 0
+        rng = random.Random(202615)
+        for _ in range(500):
+            o = kirlet.ornek_uret(
+                p,
+                mini_havuz,
+                rng,
+                ayar={
+                    "surum": "v1.5",
+                    "temiz_birak": False,
+                    "koruma": False,
+                    "kendini_duzeltme": False,
+                    "ic_ice_not": False,
+                    "terim_duyulma_olasiligi": 1.0,
+                    "whisper_parca": False,
+                    "buyuk_harf": False,
+                },
+            )
+            for isl in o["meta"]["islemler"]:
+                if isl["tur"] == "terim_duyulma":
+                    tot_say += 1
+                    if isl.get("duyulma_kaynagi") == "whisper":
+                        w_say += 1
+        self.assertAlmostEqual(w_say / max(1, tot_say), 0.42, delta=0.07)
+
+    def test_aile_bolunmesi_butunlugu(self):
+        """veri_olustur v1.5: her ailenin bütün üyeleri eksiksiz ya eğitimde ya testte kalır."""
+        import json
+        from pathlib import Path
+
+        from src import veri_olustur
+
+        terim_yol = Path(PROJE_KOKU) / "data" / "kaynak" / "terimler.jsonl"
+        terimler = [json.loads(s) for s in terim_yol.read_text(encoding="utf-8").splitlines() if s.strip()]
+
+        for seed in range(10):
+            egitim, test, aile_bol = veri_olustur.terim_havuzu_bol_v15(terimler, random.Random(seed))
+            egitim_ad = {t["terim"] for t in egitim}
+            test_ad = {t["terim"] for t in test}
+            self.assertEqual(egitim_ad & test_ad, set())
+            self.assertEqual(len(egitim) + len(test), len(terimler))
+
+            # KORUNAN terimler daima eğitimde
+            for k in veri_olustur.KORUNAN:
+                if any(t["terim"] == k for t in terimler):
+                    self.assertIn(k, egitim_ad)
+
+            # Aileler bölünmez
+            egitim_aileler = {t["aile"] for t in egitim if t.get("aile")}
+            test_aileler = {t["aile"] for t in test if t.get("aile")}
+            self.assertEqual(egitim_aileler & test_aileler, set(), f"Seed {seed} aile bölündü: {egitim_aileler & test_aileler}")
+            self.assertEqual(sorted(egitim_aileler), aile_bol["egitim_aileler"])
+            self.assertEqual(sorted(test_aileler), aile_bol["test_aileler"])
+            self.assertGreater(len(egitim_aileler), 0)
+            self.assertGreater(len(test_aileler), 0)
+
+    def test_v1_v11_v12_v13_v14_uyumlulugu_ayni_tohum(self):
+        """'v1', 'v1.1', 'v1.2', 'v1.3' ve 'v1.4' çıktıları aynı tohumla v1.5 eklemesinden sonra birebir aynı kalır."""
+        import hashlib
+        import json
+
+        beklenen_v14_ozetler = [
+            (0, "37872c6e272c11f2"),
+            (1, "f6782fb2a71ad961"),
+            (2, "95223d9d0b140477"),
+            (3, "9b80080330bc479b"),
+            (4, "bea62b7677a6c03d"),
+            (5, "6ce78d56bc76ac0c"),
+            (6, "e4d8c16ed9340bc1"),
+            (7, "d53674db34497635"),
+            (8, "e665736132d0c354"),
+            (9, "dff1525bbad005b5"),
+            (10, "5c671448a9f1b53b"),
+            (11, "c76ed97e483b876c"),
+        ]
+        cumle_havuzu = kirlet.cumle_havuzu_olustur(ORNEK_PARAGRAFLAR)
+        for seed, beklenen_h in beklenen_v14_ozetler:
+            p = ORNEK_PARAGRAFLAR[seed % len(ORNEK_PARAGRAFLAR)]
+            c_v14 = kirlet.ornek_uret(
+                p, ORNEK_HAVUZ, random.Random(seed), ayar={"surum": "v1.4", "cumle_havuzu": cumle_havuzu}
+            )
+            ozet = hashlib.sha256(
+                json.dumps(c_v14, ensure_ascii=False, sort_keys=True).encode("utf-8")
+            ).hexdigest()[:16]
+            self.assertEqual(ozet, beklenen_h, f"v1.4 çıktısı seed={seed} için değişti!")
+            self.assertNotIn("ic_ice_not", c_v14["meta"])
+            for isl in c_v14["meta"]["islemler"]:
+                self.assertNotEqual(isl["tur"], "whisper_parca")
+
+    def test_v15_karisim_ve_veri_olustur_metadata(self):
+        """v1.5 karışım dengesi (~%48 KD, ~%15 koruma, ~%20 whisper_parca) ve veri_olustur metadata alanları."""
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from src import veri_olustur
+
+        with tempfile.TemporaryDirectory() as tmp:
+            kaynak_dir = Path(tmp) / "kaynak"
+            cikti_dir = Path(tmp) / "cikti"
+            kaynak_dir.mkdir(parents=True)
+
+            with open(kaynak_dir / "terimler.jsonl", "w", encoding="utf-8") as f:
+                for t in V15_AILE_HAVUZ:
+                    f.write(json.dumps(t, ensure_ascii=False) + "\n")
+
+            with open(kaynak_dir / "temiz_p01.jsonl", "w", encoding="utf-8") as f:
+                for p in ORNEK_PARAGRAFLAR + V14_DONOR_PARAGRAFLAR:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            p15_satirlar = [
+                {**UZUN_PARAGRAF_TEKRARLI_1, "id": "p15-0001"},
+                {
+                    "id": "p15-0002",
+                    "tur": "yapay_zekaya_mesaj",
+                    "konu": "uzun not 2",
+                    "metin": UZUN_PARAGRAF_TEKRARLI_1["metin"] + " Yarın sabah tekrar gözden geçiririz.",
+                },
+            ]
+            with open(kaynak_dir / "temiz_p15.jsonl", "w", encoding="utf-8") as f:
+                for p in p15_satirlar:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            p16_satirlar = [
+                {**UZUN_PARAGRAF_TEKRARLI_2, "id": "p16-0001"},
+                {
+                    "id": "p16-0002",
+                    "tur": "is_plani",
+                    "konu": "uzun not 4",
+                    "metin": UZUN_PARAGRAF_TEKRARLI_2["metin"] + " Son kontrolleri de akşam bitirmiş oluruz.",
+                },
+            ]
+            with open(kaynak_dir / "temiz_p16.jsonl", "w", encoding="utf-8") as f:
+                for p in p16_satirlar:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            meta = veri_olustur.olustur(
+                surum="v1.5",
+                tohum=42,
+                kaynak_dir=kaynak_dir,
+                cikti_dir=cikti_dir,
+                n_val=3,
+                n_test=3,
+            )
+
+            self.assertEqual(meta["surum"], "v1.5")
+            self.assertIn("ic_ice_not_ornek", meta)
+            self.assertIn("ekli_not_uygulama", meta)
+            self.assertIn("whisper_parca", meta)
+            self.assertIn("not_sinyali_karsilastirma", meta)
+            self.assertIn("terim_aile_bolunmesi", meta)
+            self.assertGreater(meta["ic_ice_not_ornek"], 0)
+            self.assertGreater(meta["ekli_not_uygulama"], 0)
+            self.assertGreater(meta["whisper_parca"], 0)
+            self.assertEqual(meta["whisper_parca"], meta["islem_turleri"].get("whisper_parca", 0))
+            self.assertIn("v1.5", meta["not_sinyali_karsilastirma"])
+
+            # Aile bölünmesi bütünlüğü
+            egitim_a = set(meta["terim_aile_bolunmesi"]["egitim_aileler"])
+            test_a = set(meta["terim_aile_bolunmesi"]["test_aileler"])
+            self.assertEqual(egitim_a & test_a, set())
+
+            # Yuva kalmamalı ve disk metadata tutarlı olmalı
+            for ad in ("train", "val", "test"):
+                for r in veri_olustur.jsonl(cikti_dir / f"{ad}.jsonl"):
+                    self.assertNotIn("{", r["messages"][-2]["content"])
+                    self.assertNotIn("{", r["messages"][-1]["content"])
+            disk_meta = json.loads((cikti_dir / "metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(disk_meta["ic_ice_not_ornek"], meta["ic_ice_not_ornek"])
+            self.assertEqual(disk_meta["ekli_not_uygulama"], meta["ekli_not_uygulama"])
+            self.assertEqual(disk_meta["whisper_parca"], meta["whisper_parca"])
+
+
+V16_TIRELI_HAVUZ = [
+    {
+        "terim": "YıldızHarita",
+        "tur": "urun",
+        "okunus": "yıldız harita",
+        "duyulan": ["yıldız harita", "yildiz harita", "yıldız harıta"],
+        "aile": "yildiz_harita",
+        "duyulan_whisper": ["Yıldız Harita", "Yildiz Harita", "Yıldız Harıta"],
+    },
+    {
+        "terim": "YıldızHarita-3D",
+        "tur": "urun",
+        "okunus": "yıldız harita üç de",
+        "duyulan": ["yıldız harita üç de", "yildiz harita üç de", "yıldız harıta üç de", "yıldız harita 3d"],
+        "aile": "yildiz_harita",
+        "duyulan_whisper": ["Yıldız Harita 3D", "Yildiz Harita 3D", "Yıldız Harıta 3D"],
+    },
+    {
+        "terim": "YıldızHarita-Rota",
+        "tur": "urun",
+        "okunus": "yıldız harita rota",
+        "duyulan": ["yıldız harita rota", "yildiz harita rota", "yıldız harıta rota"],
+        "aile": "yildiz_harita",
+        "duyulan_whisper": ["Yıldız Harita Rota", "Yildiz Harita Rota", "Yıldız Harıta Rota"],
+    },
+    {
+        "terim": "KaraKutu",
+        "tur": "urun",
+        "okunus": "kara kutu",
+        "duyulan": ["kara kutu", "kara gutu", "kara kuto"],
+        "aile": "kara_kutu",
+        "duyulan_whisper": ["Kara Kutu", "Kara Kuto", "Gara Kutu"],
+    },
+    {
+        "terim": "KaraKutu-Mini",
+        "tur": "urun",
+        "okunus": "kara kutu mini",
+        "duyulan": ["kara kutu mini", "kara gutu mini", "kara kuto mini"],
+        "aile": "kara_kutu",
+        "duyulan_whisper": ["Kara Kutu Mini", "Kara Kuto Mini", "Gara Kutu Mini"],
+    },
+    {
+        "terim": "VeriKüpü",
+        "tur": "urun",
+        "okunus": "veri küpü",
+        "duyulan": ["veri küpü", "veri kupu", "beri küpü"],
+        "iyelik": True,
+        "aile": "veri_kupu",
+        "duyulan_whisper": ["Veri Küpü", "Veri Kupu", "Beri Küpü"],
+    },
+    {
+        "terim": "VeriKüpü-Lite",
+        "tur": "urun",
+        "okunus": "veri küpü layt",
+        "duyulan": ["veri küpü layt", "veri kupu layt", "beri küpü layt"],
+        "aile": "veri_kupu",
+        "duyulan_whisper": ["Veri Küpü Lite", "Veri Kupu Layt", "Beri Küpü Lite"],
+    },
+]
+
+
+class TestKirleticiV16(unittest.TestCase):
+    def test_v16_whisper_parca_yok_ve_tek_kelime_dolgu_cumlesi_temiz(self):
+        """v1.6'da whisper_parca hiç üretilmez; tek_kelime_dolgu_cumlesi yalnız gerçek cümle sınırlarına eklenir."""
+        cumleler = [
+            "Dün ofise gittim, toplantıyı bitirdik. Yarın sabah tekrar görüşelim.",
+            "Sence bu yöntem daha mı hızlı çalışır? Bence yarın ölçelim, sonra karar veririz.",
+            "Ekipte herkes hazır, dosyaları tek klasörde topladık. Akşam paylaşım yaparız.",
+            "Hızlıca kontrol ettim, burada bir sorun görünmüyor? Diğer sayfaya da bakalım.",
+        ]
+        bas_goruldu = False
+        arasi_goruldu = False
+
+        # 1) Doğrudan _tek_kelime_dolgu_cumlesi_uygula: virgül/soru/cümle ortası bozulmaz
+        for idx, metin in enumerate(cumleler):
+            for s in range(25):
+                yeni, kayit = kirlet._tek_kelime_dolgu_cumlesi_uygula(metin, random.Random(16100 + idx * 30 + s))
+                self.assertIsNotNone(kayit)
+                self.assertEqual(kayit["tur"], "tek_kelime_dolgu_cumlesi")
+                self.assertIn(len(kayit["eklenenler"]), (1, 2))
+                for d in kayit["eklenenler"]:
+                    self.assertIn(d, kirlet.TEK_KELIME_DOLGU_CUMLELERI)
+                    self.assertIn(d, yeni)
+                if "bas" in kayit["konumlar"]:
+                    bas_goruldu = True
+                if "cumle_arasi" in kayit["konumlar"]:
+                    arasi_goruldu = True
+                # Virgül sayısı ve soru işareti sayısı birebir korunur
+                self.assertEqual(yeni.count(","), metin.count(","))
+                self.assertEqual(yeni.count("?"), metin.count("?"))
+                # Eklenen dolguları çıkarınca özgün metin birebir kalır (cümle ortasına nokta yok!)
+                kalan = yeni
+                for d in kayit["eklenenler"]:
+                    kalan = kalan.replace(f"{d} ", "", 1) if kalan.startswith(f"{d} ") else kalan.replace(f" {d}", "", 1)
+                self.assertEqual(kalan, metin)
+
+        self.assertTrue(bas_goruldu, "Metin başında tek kelimelik dolgu cümlesi görülmedi")
+        self.assertTrue(arasi_goruldu, "Cümle arasında tek kelimelik dolgu cümlesi görülmedi")
+
+        # 2) v1.6 ornek_uret akışında whisper_parca ASLA üretilmez (whisper_parca=True verilse bile!)
+        for seed in range(80):
+            p = ORNEK_PARAGRAFLAR[seed % len(ORNEK_PARAGRAFLAR)]
+            o = kirlet.ornek_uret(
+                p,
+                V15_AILE_HAVUZ + V16_TIRELI_HAVUZ,
+                random.Random(16200 + seed),
+                ayar={"surum": "v1.6", "whisper_parca": True},
+            )
+            for isl in o["meta"]["islemler"]:
+                self.assertNotEqual(isl["tur"], "whisper_parca", "v1.6'da whisper_parca üretildi!")
+            if o["meta"]["temiz_ornek"] or any(i["tur"] == "buyuk_harf" for i in o["meta"]["islemler"]):
+                self.assertFalse(any(i["tur"] == "tek_kelime_dolgu_cumlesi" for i in o["meta"]["islemler"]))
+
+        # 3) Zorla tek_kelime_dolgu_cumlesi=True -> hedef temiz referansa eşit kalır
+        o_tk = kirlet.ornek_uret(
+            "Dün toplantı yaptık, gayet iyi geçti. Sence yarın bitirir miyiz?",
+            V16_TIRELI_HAVUZ,
+            random.Random(16299),
+            ayar={
+                "surum": "v1.6",
+                "temiz_birak": False,
+                "koruma": False,
+                "kendini_duzeltme": False,
+                "buyuk_harf": False,
+                "tek_kelime_dolgu_cumlesi": True,
+            },
+        )
+        self.assertEqual(o_tk["messages"][-1]["content"], o_tk["meta"]["temiz_referans"])
+        self.assertTrue(any(i["tur"] == "tek_kelime_dolgu_cumlesi" for i in o_tk["meta"]["islemler"]))
+
+    def test_v16_ic_ice_not_onek_eslesme_tireli_yalin_ekli_ve_harf_cesitliligi(self):
+        """v1.6 iç içe not: ≥%85 duyulan önek eşleşmesi, tireli en uzun eşleşme, yalın+ekli ve büyük/küçük harf çeşitliliği."""
+        havuz = V16_TIRELI_HAVUZ + V15_AILE_HAVUZ
+        p_cift = {
+            "id": "v16-c1",
+            "tur": "yapay_zekaya_mesaj",
+            "konu": "tireli karşılaştırma",
+            "metin": "Dün {urun#1:i} denedim, sonra {urun#2} hakkında not aldım ve {urun#1:e} geçiş yaptım.",
+        }
+        p_coklu = {
+            "id": "v16-c2",
+            "tur": "yapay_zekaya_mesaj",
+            "konu": "tireli çoklu",
+            "metin": "Sabah {urun#1:i} açtım, öğlen {urun#1:de} test yaptım, akşam {urun#1:in} çıktısını aldım.",
+        }
+
+        onek_eslesen = 0
+        toplam_ic = 0
+        ek_cumle_say = 0
+        yalin_say = 0
+        ekli_say = 0
+        kisa_once = 0
+        uzun_once = 0
+        not_kucuk_ham_buyuk = 0
+        not_buyuk_ham_kucuk = 0
+        tireli_goruldu = False
+
+        for seed in range(120):
+            p = p_cift if seed % 2 == 0 else p_coklu
+            o = kirlet.ornek_uret(
+                p,
+                V16_TIRELI_HAVUZ,
+                random.Random(16300 + seed),
+                ayar={
+                    "surum": "v1.6",
+                    "temiz_birak": False,
+                    "koruma": False,
+                    "kendini_duzeltme": False,
+                    "ic_ice_not": True,
+                    "sistem_modu": "yonerge_ve_not",
+                    "buyuk_harf": False,
+                },
+            )
+            meta = o["meta"]
+            self.assertTrue(meta["ic_ice_not"])
+            toplam_ic += 1
+            if meta.get("ic_ice_not_onek_eslesti"):
+                onek_eslesen += 1
+            if meta.get("ic_ice_not_ek_cumle"):
+                ek_cumle_say += 1
+
+            hedef = o["messages"][-1]["content"]
+            ham = o["messages"][-2]["content"]
+            sys_not = o["messages"][0]["content"].split("Kullanıcının notları:\n", 1)[1]
+            # Nottaki tüm aile üyelerinin her geçişi hedefte doğru terimle yer alır
+            aile_uyeleri = sorted([t["terim"] for t in V16_TIRELI_HAVUZ if t["aile"] == meta["ic_ice_aile"]], key=len)
+            if not any(i["tur"] == "not_yok_kurali" for i in meta["islemler"]):
+                self.assertEqual(hedef, meta["temiz_referans"])
+            for isl in meta["islemler"]:
+                if isl["tur"] == "terim_duyulma" and isl["terim"] in aile_uyeleri:
+                    self.assertTrue(all(g["bozuldu"] for g in isl["gecisler"]))
+                    for g in isl["gecisler"]:
+                        self.assertIn(g["temiz_bicim"], hedef)
+
+            # Tireli ailelerin en uzun eşleşmesi bozulmaz ("YıldızHarita üç de" gibi parçalanma olmaz)
+            self.assertNotIn("YıldızHarita üç de", hedef)
+            self.assertNotIn("YıldızHarita 3D", hedef)
+            self.assertNotIn("KaraKutu mini", hedef)
+            self.assertNotIn("VeriKüpü layt", hedef)
+            if any("-" in t["terim"] for t in meta["terimler"]):
+                tireli_goruldu = True
+
+            for isl in meta["islemler"]:
+                if isl["tur"] == "terim_duyulma":
+                    for g in isl["gecisler"]:
+                        if g.get("bozuldu", True):
+                            if g.get("ek") is None:
+                                yalin_say += 1
+                            else:
+                                ekli_say += 1
+
+            # Not satır sırası kontrolü
+            satirlar = [s for s in sys_not.splitlines() if s.strip()]
+            k_ad, u_adlar = aile_uyeleri[0], aile_uyeleri[1:]
+            if len(satirlar) >= 2:
+                k_i = next((i for i, s in enumerate(satirlar) if k_ad in s and not any(u in s for u in u_adlar)), None)
+                u_i = next((i for i, s in enumerate(satirlar) if any(u in s for u in u_adlar)), None)
+                if k_i is not None and u_i is not None:
+                    if k_i < u_i:
+                        kisa_once += 1
+                    else:
+                        uzun_once += 1
+
+            # Not vs ham büyük/küçük harf çeşitliliği
+            for isl in meta["islemler"]:
+                if isl["tur"] == "terim_duyulma" and isl["terim"] in aile_uyeleri:
+                    d_k = kirlet.tr_lower(isl["duyulan"])
+                    hb = isl["duyulan_bicim"]
+                    if d_k in sys_not and hb in ham and any(c.isupper() for c in hb):
+                        not_kucuk_ham_buyuk += 1
+                        break
+                    if (
+                        any(w[0].isupper() for w in re.findall(re.escape(d_k), sys_not, flags=re.I) if w)
+                        and hb in ham
+                        and not any(c.isupper() for c in hb)
+                    ):
+                        not_buyuk_ham_kucuk += 1
+                        break
+
+        self.assertTrue(tireli_goruldu, "Tireli bileşik terim üretilmedi")
+        self.assertGreaterEqual(onek_eslesen / toplam_ic, 0.85, f"Önek eşleşme oranı düşük: {onek_eslesen}/{toplam_ic}")
+        self.assertLessEqual(ek_cumle_say / toplam_ic, 0.40, f"Ek cümle oranı yüksek: {ek_cumle_say}/{toplam_ic}")
+        self.assertGreater(yalin_say, 20, "İç içe notta yalın geçiş yetersiz")
+        self.assertGreater(ekli_say, 20, "İç içe notta ekli geçiş yetersiz")
+        self.assertGreaterEqual(kisa_once / max(1, kisa_once + uzun_once), 0.50)
+        self.assertGreater(uzun_once, 10, "Uzun notun önce geldiği karışık sıra görülmedi")
+        self.assertGreater(not_kucuk_ham_buyuk, 10, "Not küçük / ham büyük çeşitliliği yetersiz")
+        self.assertGreater(not_buyuk_ham_kucuk, 10, "Not büyük / ham küçük çeşitliliği yetersiz")
+        # Şablon havuzu çeşitliliği (≥20 iç içe not şablonu, ≥15 odak şablonu)
+        self.assertGreaterEqual(len(kirlet._AILE_CIFT_SABLONLARI_V16["urun_urun"]), 20)
+        self.assertGreaterEqual(len(kirlet._TEKIL_ODAK_EK_SABLONLARI_V16["urun"]), 15)
+        yalin_ekli_odak = sum(
+            1 for ek1, ek2, _ in kirlet._TEKIL_ODAK_EK_SABLONLARI_V16["urun"] if (ek1 is None) != (ek2 is None)
+        )
+        self.assertGreaterEqual(yalin_ekli_odak, len(kirlet._TEKIL_ODAK_EK_SABLONLARI_V16["urun"]) // 2)
+
+        # Genel havuzla da yüksek önek eşleşme oranını doğrula (türetme yolu dahil)
+        genel_eslesen = 0
+        genel_tot = 0
+        for seed in range(60):
+            o = kirlet.ornek_uret(
+                p_cift,
+                havuz,
+                random.Random(16500 + seed),
+                ayar={
+                    "surum": "v1.6",
+                    "temiz_birak": False,
+                    "koruma": False,
+                    "kendini_duzeltme": False,
+                    "ic_ice_not": True,
+                    "sistem_modu": "yonerge_ve_not",
+                    "buyuk_harf": False,
+                },
+            )
+            if o["meta"]["ic_ice_not"]:
+                genel_tot += 1
+                if o["meta"]["ic_ice_not_onek_eslesti"]:
+                    genel_eslesen += 1
+        self.assertGreaterEqual(genel_eslesen / max(1, genel_tot), 0.85)
+
+    def test_v16_yeni_10_aile_ek_uyumu_sizinti_yasagi_ve_bolunme(self):
+        """Yeni 10 sentetik aile (en az 8'i tireli): 6 ek doğruluğu, sızıntı yasağı, aile bölünmesi ve ≥2 tireli testte."""
+        import json
+        from pathlib import Path
+
+        from src import veri_olustur
+
+        terim_yol = Path(PROJE_KOKU) / "data" / "kaynak" / "terimler.jsonl"
+        terimler = [json.loads(s) for s in terim_yol.read_text(encoding="utf-8").splitlines() if s.strip()]
+        self.assertGreaterEqual(len(terimler), 433)
+        yeni_terimler = terimler[408:]
+        self.assertTrue(25 <= len(yeni_terimler) <= 35)
+
+        yeni_aileler = {t["aile"] for t in yeni_terimler if t.get("aile")}
+        self.assertEqual(len(yeni_aileler), 10)
+        tireli_yeni_aileler = {t["aile"] for t in yeni_terimler if t.get("aile") and "-" in t["terim"]}
+        self.assertGreaterEqual(len(tireli_yeni_aileler), 8)
+
+        # Sızıntı yasağı: yeni terimlerin hiçbir alanında yasaklı gerçek ölçüm terimleri olamaz
+        yasak_re = re.compile(
+            r"(megazeka|claude|grok|gemma|riemann|byt5|antigravity|gmail|savaş\s*atı|savas\s*ati|war\s*horse|cloud)",
+            re.IGNORECASE,
+        )
+        for r in yeni_terimler:
+            satir_metin = json.dumps(r, ensure_ascii=False)
+            self.assertIsNone(yasak_re.search(satir_metin), f"Sızıntı yasağı ihlali: {satir_metin}")
+            for alan in ("terim", "tur", "okunus", "duyulan", "duyulan_whisper", "aile"):
+                self.assertTrue(r.get(alan), f"Eksik alan {alan}: {r}")
+            # 6 ekin tamamı okunuşa göre doğru üretilir
+            for ek in ("i", "e", "de", "den", "in", "le"):
+                iy = bool(r.get("iyelik", False))
+                yuzey = kirlet.ek_ekle(r["terim"], r["okunus"], ek, kesme=True, iyelik=iy)
+                self.assertEqual(yuzey, f"{r['terim']}'{kirlet.ek_olustur(r['okunus'], ek, iyelik=iy)}")
+
+        # Elle doğrulanmış kritik yeni terim ekleri (tireli + iyelikli + 3D okunuş)
+        elle_beklenen = [
+            ("YıldızHarita", False, {"i": "YıldızHarita'yı", "e": "YıldızHarita'ya", "de": "YıldızHarita'da", "den": "YıldızHarita'dan", "in": "YıldızHarita'nın", "le": "YıldızHarita'yla"}),
+            ("YıldızHarita-3D", False, {"i": "YıldızHarita-3D'yi", "e": "YıldızHarita-3D'ye", "de": "YıldızHarita-3D'de", "den": "YıldızHarita-3D'den", "in": "YıldızHarita-3D'nin", "le": "YıldızHarita-3D'yle"}),
+            ("VeriKüpü", True, {"i": "VeriKüpü'nü", "e": "VeriKüpü'ne", "de": "VeriKüpü'nde", "den": "VeriKüpü'nden", "in": "VeriKüpü'nün", "le": "VeriKüpü'yle"}),
+            ("VeriKüpü-Lite", False, {"i": "VeriKüpü-Lite'ı", "e": "VeriKüpü-Lite'a", "de": "VeriKüpü-Lite'ta", "den": "VeriKüpü-Lite'tan", "in": "VeriKüpü-Lite'ın", "le": "VeriKüpü-Lite'la"}),
+            ("DenizFeneri", True, {"i": "DenizFeneri'ni", "e": "DenizFeneri'ne", "de": "DenizFeneri'nde", "den": "DenizFeneri'nden", "in": "DenizFeneri'nin", "le": "DenizFeneri'yle"}),
+        ]
+        harita = {t["terim"]: t for t in terimler}
+        for ad, iy, tablo in elle_beklenen:
+            self.assertEqual(bool(harita[ad].get("iyelik", False)), iy)
+            for ek, beklenen in tablo.items():
+                self.assertEqual(kirlet.ek_ekle(ad, harita[ad]["okunus"], ek, kesme=True, iyelik=iy), beklenen)
+
+        # Aile bölünmesi bütünlüğü + en az 2 tireli aile test havuzunda
+        for seed in (0, 7, 42, 99):
+            egitim, test, aile_bol = veri_olustur.terim_havuzu_bol_v15(terimler, random.Random(seed), tireli_min_test=2)
+            egitim_a = set(aile_bol["egitim_aileler"])
+            test_a = set(aile_bol["test_aileler"])
+            self.assertEqual(egitim_a & test_a, set())
+            self.assertEqual(len(egitim) + len(test), len(terimler))
+            test_tireli = test_a & tireli_yeni_aileler
+            self.assertGreaterEqual(len(test_tireli), 2, f"Seed {seed}: testte <2 tireli aile: {test_tireli}")
+
+    def test_v14_ve_v15_geriye_donuk_uyumluluk_ayni_tohum(self):
+        """v1.6 eklendikten sonra v1.4 ve v1.5 çıktıları aynı tohum ve havuzla birebir aynı kalır."""
+        import hashlib
+        import json
+
+        beklenen_v14 = [
+            (0, "37872c6e272c11f2"),
+            (1, "f6782fb2a71ad961"),
+            (2, "95223d9d0b140477"),
+            (3, "9b80080330bc479b"),
+            (4, "bea62b7677a6c03d"),
+            (5, "6ce78d56bc76ac0c"),
+        ]
+        beklenen_v15 = [
+            (0, "ba39bf2b9046c984"),
+            (1, "b17f842840952217"),
+            (2, "56ddf16ef446ed58"),
+            (3, "a5a3ed7bbe525f0d"),
+            (4, "aafdd47435fd5048"),
+            (5, "e195901ed6ae00ae"),
+            (6, "f8a577d634b62df0"),
+            (7, "0d7849192e7eae92"),
+            (8, "c2583ecc95c634d2"),
+            (9, "442e9d04d1df90bc"),
+            (10, "2dd0489870eb8e96"),
+            (11, "081b1b32c11a0045"),
+        ]
+        cumle_havuzu = kirlet.cumle_havuzu_olustur(ORNEK_PARAGRAFLAR)
+        for seed, beklenen_h in beklenen_v14:
+            p = ORNEK_PARAGRAFLAR[seed % len(ORNEK_PARAGRAFLAR)]
+            c = kirlet.ornek_uret(p, ORNEK_HAVUZ, random.Random(seed), ayar={"surum": "v1.4", "cumle_havuzu": cumle_havuzu})
+            ozet = hashlib.sha256(json.dumps(c, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+            self.assertEqual(ozet, beklenen_h, f"v1.4 çıktısı seed={seed} için değişti!")
+
+        for seed, beklenen_h in beklenen_v15:
+            p = ORNEK_PARAGRAFLAR[seed % len(ORNEK_PARAGRAFLAR)]
+            c = kirlet.ornek_uret(p, V15_AILE_HAVUZ, random.Random(seed), ayar={"surum": "v1.5", "cumle_havuzu": cumle_havuzu})
+            ozet = hashlib.sha256(json.dumps(c, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+            self.assertEqual(ozet, beklenen_h, f"v1.5 çıktısı seed={seed} için değişti!")
+            self.assertNotIn("ic_ice_not_onek_eslesti", c["meta"])
+            self.assertFalse(any(i["tur"] == "tek_kelime_dolgu_cumlesi" for i in c["meta"]["islemler"]))
+
+    def test_v16_veri_olustur_metadata_ve_noktalama_dengesi(self):
+        """veri_olustur.olustur(surum='v1.6'): tüm yeni metadata alanları, whisper_parca=0 ve noktalama_dengesi sınırları."""
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from src import veri_olustur
+
+        with tempfile.TemporaryDirectory() as tmp:
+            kaynak_dir = Path(tmp) / "kaynak"
+            cikti_dir = Path(tmp) / "cikti"
+            kaynak_dir.mkdir(parents=True)
+
+            with open(kaynak_dir / "terimler.jsonl", "w", encoding="utf-8") as f:
+                for t in V15_AILE_HAVUZ + V16_TIRELI_HAVUZ:
+                    f.write(json.dumps(t, ensure_ascii=False) + "\n")
+
+            with open(kaynak_dir / "temiz_p01.jsonl", "w", encoding="utf-8") as f:
+                for p in ORNEK_PARAGRAFLAR + V14_DONOR_PARAGRAFLAR:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            p15_satirlar = [
+                {**UZUN_PARAGRAF_TEKRARLI_1, "id": "p15-0001"},
+                {
+                    "id": "p15-0002",
+                    "tur": "yapay_zekaya_mesaj",
+                    "konu": "uzun not 2",
+                    "metin": UZUN_PARAGRAF_TEKRARLI_1["metin"] + " Yarın sabah tekrar gözden geçiririz.",
+                },
+            ]
+            with open(kaynak_dir / "temiz_p15.jsonl", "w", encoding="utf-8") as f:
+                for p in p15_satirlar:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            p16_satirlar = [
+                {**UZUN_PARAGRAF_TEKRARLI_2, "id": "p16-0001"},
+                {
+                    "id": "p16-0002",
+                    "tur": "is_plani",
+                    "konu": "uzun not 4",
+                    "metin": UZUN_PARAGRAF_TEKRARLI_2["metin"] + " Son kontrolleri de akşam bitirmiş oluruz.",
+                },
+            ]
+            with open(kaynak_dir / "temiz_p16.jsonl", "w", encoding="utf-8") as f:
+                for p in p16_satirlar:
+                    f.write(json.dumps(p, ensure_ascii=False) + "\n")
+
+            meta = veri_olustur.olustur(
+                surum="v1.6",
+                tohum=42,
+                kaynak_dir=kaynak_dir,
+                cikti_dir=cikti_dir,
+                n_val=3,
+                n_test=3,
+            )
+
+            self.assertEqual(meta["surum"], "v1.6")
+            self.assertEqual(meta["whisper_parca"], 0)
+            self.assertEqual(meta["islem_turleri"].get("whisper_parca", 0), 0)
+            for alan in (
+                "tek_kelime_dolgu_cumlesi",
+                "ic_ice_not_onek_eslesen",
+                "ic_ice_not_onek_eslesen_orani",
+                "ic_ice_not_ek_cumle_orani",
+                "noktalama_dengesi",
+                "not_sinyali_karsilastirma",
+            ):
+                self.assertIn(alan, meta, f"Eksik metadata alanı: {alan}")
+
+            self.assertGreater(meta["tek_kelime_dolgu_cumlesi"], 0)
+            self.assertGreater(meta["ic_ice_not_ornek"], 0)
+            self.assertGreaterEqual(meta["ic_ice_not_onek_eslesen_orani"], 0.80)
+            self.assertLessEqual(meta["ic_ice_not_ek_cumle_orani"], 0.55)
+            self.assertIn("v1.6", meta["not_sinyali_karsilastirma"])
+
+            nd = meta["noktalama_dengesi"]
+            for alt in (
+                "ham_son_noktalama",
+                "hedef_son_noktalama",
+                "ham_hedef_nokta_orani",
+                "gercek_nokta_cifti",
+                "sahte_orta_nokta_cifti",
+                "sahte_orta_nokta_orani",
+            ):
+                self.assertIn(alt, nd)
+            self.assertTrue(0.75 <= nd["ham_hedef_nokta_orani"] <= 1.15, f"Nokta oranı dışı: {nd}")
+            self.assertLessEqual(nd["sahte_orta_nokta_orani"], 0.08, f"Sahte nokta oranı yüksek: {nd}")
+
+            # Disk metadata ve configs/v16-q35-4b.json doğrulaması
+            disk_meta = json.loads((cikti_dir / "metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(disk_meta["tek_kelime_dolgu_cumlesi"], meta["tek_kelime_dolgu_cumlesi"])
+            self.assertEqual(disk_meta["noktalama_dengesi"], meta["noktalama_dengesi"])
+
+            cfg_yol = Path(PROJE_KOKU) / "configs" / "v16-q35-4b.json"
+            self.assertTrue(cfg_yol.exists(), "configs/v16-q35-4b.json bulunamadı")
+            cfg = json.loads(cfg_yol.read_text(encoding="utf-8"))
+            self.assertEqual(cfg["train"], "data/v1.6/train.jsonl")
+            self.assertEqual(cfg["val"], "data/v1.6/val.jsonl")
+            self.assertEqual(cfg["max_seq_length"], 1280)
+            self.assertEqual(cfg["epochs"], 2)
+            self.assertEqual(cfg["seed"], 42)
+
+
 if __name__ == "__main__":
     unittest.main()

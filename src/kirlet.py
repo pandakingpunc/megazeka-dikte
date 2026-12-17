@@ -448,6 +448,1182 @@ def doldur(
     return temiz, kullanilan_terimler
 
 
+# --- v1.5: Terim aileleri (iç içe notlar), okunuşa göre ek yoğunlaştırma ---
+
+ODAK_EKLI_TERIMLER = {
+    "Claude Code",
+    "Google",
+    "Apple",
+    "Chrome",
+    "Adobe",
+    "Steam",
+    "Joey",
+    "Renault",
+    "YouTube",
+    "Notion",
+}
+
+_AILE_CIFT_SABLONLARI: dict[str, list[tuple[str, str, str]]] = {
+    "urun_urun": [
+        ("i", "e", "Normalde {A} zaten kullanıyoruz ama bu işte {B} geçmek daha pratik oldu."),
+        ("de", "le", "Önce {A} baktık, sonra {B} devam edince iş bayağı hızlandı."),
+        ("in", "i", "Ekipte {A} yanında {B} açıp ikisini karşılaştırdık."),
+        ("den", "de", "Dün {A} örnek aldık, bugün {B} aynı adımları tekrar kontrol ettik."),
+        ("e", "in", "Başta {A} alışmıştık ama {B} ayarları burada daha düzenli duruyor."),
+        ("le", "den", "Sabah {A} uğraştım, öğleden sonra da {B} çıktıları aldım."),
+    ],
+    "marka_urun": [
+        ("in", "i", "Genelde {A} araçlarını seviyorum, özellikle {B} sık sık açıyorum."),
+        ("e", "de", "Dün {A} ayrıca baktık, sonra bütün dosyaları {B} topladık."),
+        ("den", "le", "Önce {A} bilgi aldık, ardından {B} küçük bir deneme yaptık."),
+        ("i", "e", "Ekipte {A} herkes biliyor ama yeni projede {B} ihtiyaç oldu."),
+        ("le", "den", "Geçen hafta {A} ilgili notları toparlayıp {B} paylaştık."),
+        ("de", "in", "Bu konuda {A} epey kaynak var, {B} ekranı da gayet sade."),
+    ],
+    "marka_yer": [
+        ("in", "de", "Akşam {B} etkinlik var, {A} duyurusunda saat bilgisi yazıyordu."),
+        ("den", "e", "Biletleri {A} ayarladık, yarın akşam {B} erken gideceğiz."),
+        ("i", "den", "Yolda {A} arayıp bilgi aldık, çıkışta da {B} metroya bindik."),
+        ("le", "in", "Bu iş için {A} görüştük, {B} kapıları saat yedide açılıyormuş."),
+        ("e", "i", "Önce {A} uğrayacağız, akşam da ilk kez {B} göreceğiz."),
+    ],
+    "kisi_kisi": [
+        ("e", "le", "Toplantıda {B} konuştuk, sonra {A} ayrıca notları da gönderdim."),
+        ("i", "in", "İlk başta {B} önerisini dinledik, ardından {A} gruba ekledik."),
+        ("den", "e", "Sabah {A} haber gelince {B} hemen dönüş yaptık."),
+        ("i", "le", "Dün {A} aradım, yarın da {B} tekrar üzerinden geçeceğiz."),
+        ("de", "in", "Son dosyalar {A} duruyor, {B} hazırladığı özet de çok temiz olmuş."),
+        ("e", "den", "Taslağı {A} ilettim, {B} onay gelince paylaşırız."),
+    ],
+    "yer_yer": [
+        ("e", "de", "Önce {A} geçeceğiz, sonra tam olarak {B} buluşuruz."),
+        ("de", "den", "Dün {A} biraz dolaştık, akşam da {B} vapura bindik."),
+        ("i", "in", "Haritada {A} açınca {B} hemen yakında olduğu görünüyor."),
+        ("den", "e", "Sabah {A} çıktık, öğlene doğru {B} uğradık."),
+        ("in", "i", "Biz {A} ara sokaklarını severiz ama bu sefer {B} tercih ettik."),
+        ("le", "de", "Bence {A} ilgili planı netleştirip {B} kahve içelim."),
+    ],
+    "kurum_kurum": [
+        ("den", "e", "Geçen hafta {A} bilgi istedik, yeni başvuru ise {B} gitti."),
+        ("de", "le", "Önce {A} paylaşılan raporlara baktık, sonra {B} yeni takvimi konuştuk."),
+        ("in", "i", "Toplantıda {A} duyurusundan sonra {B} gündeme aldık."),
+        ("e", "den", "Raporu {A} ilettik, yarın {B} dönüş bekliyoruz."),
+        ("i", "de", "Önce {A} araştırdık, sonra {B} paylaşılan örneklere baktık."),
+    ],
+    "kurum_urun": [
+        ("den", "i", "Geçen hafta {A} aldığımız erişimle bugün {B} denedik."),
+        ("in", "e", "Toplantıda {A} duyurusunu okuyup hemen {B} geçtik."),
+        ("de", "le", "Önce {A} paylaşılan örneklere baktık, sonra {B} testi kurduk."),
+        ("e", "den", "Soruları {A} ilettik, örnek yanıtları da {B} çektik."),
+        ("i", "de", "Ekipte {A} takip ediyoruz, yeni akışı da {B} çalıştırıyoruz."),
+    ],
+    "kavram_kavram": [
+        ("i", "e", "Projede önce {A} inceledik, sonra {B} göre ayarları güncelledik."),
+        ("den", "de", "Dokümanda {A} kısaca söz edilmiş ama asıl ayrıntı {B} duruyor."),
+        ("le", "in", "Bence {A} başlayıp sonra {B} sonuçlarına bakalım."),
+        ("e", "i", "Ekipte {A} alıştıktan sonra {B} kurmak daha kolay oldu."),
+        ("in", "le", "Başta {A} mantığını çözdük, ardından {B} küçük bir test yaptık."),
+    ],
+}
+
+_TEKIL_EK_SABLONLARI: dict[str, list[tuple[str, str, str]]] = {
+    "urun": [
+        ("e", "i", "Dün {T1} kısaca baktım, özellikle {T2} biraz daha yakından inceledim."),
+        ("de", "den", "Son denemeyi {T1} yaptık, sonra {T2} çıkan sonuçları not ettik."),
+        ("in", "le", "Bence {T1} arayüzü sade, bu yüzden {T2} ilerlemek daha rahat."),
+        ("i", "de", "Önce {T1} açıp kontrol ettik, ardından {T2} küçük bir ayar yaptık."),
+        ("e", "le", "Yarın {T1} tekrar bakalım, gerekirse {T2} yeni bir deneme kurarız."),
+        ("den", "in", "Geçen sefer {T1} aldığımız çıktılar {T2} ne kadar hızlı olduğunu gösterdi."),
+    ],
+    "marka": [
+        ("e", "i", "Geçen hafta {T1} ayrıca baktık, sonra {T2} diğer seçeneklerle karşılaştırdık."),
+        ("de", "le", "Bu tarafta {T1} epey seçenek var, o yüzden {T2} devam etmek mantıklı."),
+        ("den", "in", "Önce {T1} bilgi aldık, ayrıca {T2} yeni duyurusunu da okuduk."),
+        ("i", "e", "Ekipte {T1} herkes tanıyor, son toplantıda {T2} yeniden döndük."),
+        ("le", "de", "Biz {T1} uzun zamandır çalışıyoruz, servis tarafında {T2} sorun yaşamadık."),
+    ],
+    "kisi": [
+        ("e", "le", "Akşam {T1} kısa bir mesaj attım, yarın {T2} tekrar konuşacağız."),
+        ("i", "den", "Sabah {T1} aradım, birazdan {T2} haber bekliyorum."),
+        ("in", "de", "Bu konuda {T1} fikri önemli, zaten taslak dosya da {T2} duruyor."),
+        ("le", "i", "Öğlen {T1} görüştüm, akşam da {T2} toplantıya davet ettik."),
+    ],
+    "yer": [
+        ("e", "de", "Hafta sonu {T1} geçmeyi düşünüyoruz, öğlen {T2} buluşuruz."),
+        ("den", "in", "Dün {T1} dönerken {T2} ne kadar kalabalık olduğunu gördük."),
+        ("i", "le", "Uzun zamandır {T1} gezmemiştik, şimdi {T2} ilgili plan yapıyoruz."),
+    ],
+    "kurum": [
+        ("e", "den", "Belgeleri {T1} gönderdik, cuma günü {T2} yanıt bekliyoruz."),
+        ("in", "de", "Bence {T1} rehberi çok açık, zaten örnekler de {T2} yer alıyor."),
+        ("i", "le", "Önce {T1} arayıp teyit aldık, sonra {T2} takvimi netleştirdik."),
+    ],
+    "kavram": [
+        ("i", "e", "Toplantıda {T1} konuştuk, yarın da {T2} göre testi yenileyeceğiz."),
+        ("le", "in", "Önce {T1} bir deneme yaptık, sonra {T2} etkisini ölçtük."),
+        ("de", "den", "Bu sorun {T1} belirgin oluyor, o yüzden {T2} gelen kaydı sakladık."),
+    ],
+}
+
+
+def _yazim_okunus_farkli_mi(terim_bilgi: dict[str, Any]) -> bool:
+    """Yazımıyla okunuşu farklı ek üreten veya v1.5 odak listesinde olan terimleri tanır."""
+    terim = terim_bilgi.get("terim", "")
+    if terim in ODAK_EKLI_TERIMLER:
+        return True
+    okunus = terim_bilgi.get("okunus") or tr_lower(terim)
+    iyelik = bool(terim_bilgi.get("iyelik", False))
+    for ek in GECERLI_EKLER:
+        if ek_olustur(terim, ek, iyelik=iyelik) != ek_olustur(okunus, ek, iyelik=iyelik):
+            return True
+    return False
+
+
+def _aile_gruplari(terim_havuzu: Any) -> dict[str, list[dict[str, Any]]]:
+    """Havuzdaki `aile` alanlı ve en az 2 önek paylaşan üyeli aileleri döndürür."""
+    ham_gruplar: dict[str, list[dict[str, Any]]] = {}
+    for t in _tum_havuz_listesi(terim_havuzu):
+        aile = t.get("aile")
+        if aile:
+            ham_gruplar.setdefault(str(aile), []).append(t)
+    gecerli: dict[str, list[dict[str, Any]]] = {}
+    for aile, uyeler in ham_gruplar.items():
+        if len(uyeler) < 2:
+            continue
+        sirali = sorted(uyeler, key=lambda x: (len(x["terim"]), x["terim"]))
+        en_kisa = sirali[0]["terim"]
+        uzunlar = [u for u in sirali[1:] if u["terim"].startswith(en_kisa)]
+        if uzunlar:
+            gecerli[aile] = [sirali[0]] + uzunlar
+    return gecerli
+
+
+def _kayit_olustur_v15(
+    secilen: dict[str, Any],
+    tur_varsayilan: str,
+    ek: str | None,
+    yuzey: str,
+    cumle_basi: bool,
+) -> dict[str, Any]:
+    okunus = secilen.get("okunus") or tr_lower(secilen["terim"])
+    iyelik = bool(secilen.get("iyelik", False))
+    kayit: dict[str, Any] = {
+        "terim": secilen["terim"],
+        "tur": secilen.get("tur", tur_varsayilan),
+        "okunus": okunus,
+        "duyulan": list(secilen.get("duyulan", [])),
+        "iyelik": iyelik,
+        "ek": ek,
+        "yuzey": yuzey,
+        "yuzeyler": [yuzey],
+        "gecisler": [{"yuzey": yuzey, "ek": ek, "cumle_basi": cumle_basi}],
+        "cumle_basi": cumle_basi,
+    }
+    if secilen.get("aile"):
+        kayit["aile"] = secilen["aile"]
+    if secilen.get("duyulan_whisper"):
+        kayit["duyulan_whisper"] = list(secilen["duyulan_whisper"])
+    return kayit
+
+
+def _kayda_gecis_ekle(
+    kullanilan_terimler: list[dict[str, Any]],
+    secilen: dict[str, Any],
+    ek: str | None,
+    yuzey: str,
+    cumle_basi: bool,
+) -> None:
+    for k in kullanilan_terimler:
+        if k["terim"] == secilen["terim"]:
+            k["yuzeyler"].append(yuzey)
+            k["gecisler"].append({"yuzey": yuzey, "ek": ek, "cumle_basi": cumle_basi})
+            return
+    kullanilan_terimler.append(
+        _kayit_olustur_v15(secilen, secilen.get("tur", "urun"), ek, yuzey, cumle_basi)
+    )
+
+
+def _terim_yuzeyi_hazirla(secilen: dict[str, Any], ek: str | None, cumle_basi: bool) -> str:
+    terim_yazi = secilen["terim"]
+    if cumle_basi and terim_yazi and terim_yazi[0].islower() and not _camel_veya_kisaltma_mi(terim_yazi):
+        terim_yazi = tr_capitalize(terim_yazi)
+    okunus = secilen.get("okunus") or tr_lower(secilen["terim"])
+    iyelik = bool(secilen.get("iyelik", False))
+    return ek_ekle(terim_yazi, okunus, ek, kesme=True, iyelik=iyelik)
+
+
+def _cift_sablon_sec(
+    kisa: dict[str, Any],
+    uzun: dict[str, Any],
+    kullanilan_ekler: set[str | None],
+    rng: random.Random,
+) -> tuple[str, str, str]:
+    t1 = kisa.get("tur", "urun")
+    t2 = uzun.get("tur", "urun")
+    anahtar = f"{t1}_{t2}"
+    sablonlar = _AILE_CIFT_SABLONLARI.get(anahtar)
+    if not sablonlar:
+        if t1 == t2 and f"{t1}_{t1}" in _AILE_CIFT_SABLONLARI:
+            sablonlar = _AILE_CIFT_SABLONLARI[f"{t1}_{t1}"]
+        else:
+            sablonlar = _AILE_CIFT_SABLONLARI["urun_urun"]
+    tercihli = [s for s in sablonlar if s[0] not in kullanilan_ekler or s[1] not in kullanilan_ekler]
+    return rng.choice(tercihli if tercihli else sablonlar)
+
+
+def _tekil_ek_sablon_sec(
+    terim_bilgi: dict[str, Any],
+    kullanilan_ekler: set[str | None],
+    rng: random.Random,
+) -> tuple[str, str, str]:
+    tur = terim_bilgi.get("tur", "urun")
+    sablonlar = _TEKIL_EK_SABLONLARI.get(tur, _TEKIL_EK_SABLONLARI["urun"])
+    tercihli = [s for s in sablonlar if s[0] not in kullanilan_ekler and s[1] not in kullanilan_ekler]
+    if not tercihli:
+        tercihli = [s for s in sablonlar if s[0] not in kullanilan_ekler or s[1] not in kullanilan_ekler]
+    return rng.choice(tercihli if tercihli else sablonlar)
+
+
+def _ek_cumle_ekle(temiz: str, ek_cumle: str) -> str:
+    temiz_s = temiz.rstrip()
+    if not temiz_s:
+        return ek_cumle
+    if temiz_s[-1] not in ".?!":
+        temiz_s += "."
+    return f"{temiz_s} {ek_cumle}"
+
+
+def _doldur_v15(
+    metin: str,
+    terim_havuzu: Sequence[dict[str, Any]] | dict[str, list[dict[str, Any]]],
+    rng: random.Random,
+    *,
+    ic_ice_not: bool = False,
+) -> tuple[str, list[dict[str, Any]], dict[str, Any] | None]:
+    """v1.5 yuva doldurma: iç içe not aile seçimi + yazım-okunuş farklı terimlerde ek ağırlıklandırma."""
+    turlere_gore = _havuzu_normallestir(terim_havuzu)
+    tum_terimler = _tum_havuz_listesi(terim_havuzu)
+    eslesmeler = list(YUVA_RE.finditer(metin))
+
+    # 1) İç içe not (aile) seçimi
+    aile_plani: dict[str, Any] | None = None
+    slot_zorlama: dict[tuple[str, str], dict[str, Any]] = {}
+
+    if ic_ice_not:
+        aileler = _aile_gruplari(terim_havuzu)
+        slot_turleri = {m.group(1) for m in eslesmeler}
+        uygun_aileler: list[tuple[str, list[dict[str, Any]]]] = []
+        for aile_adi, uyeler in sorted(aileler.items()):
+            uye_turleri = {u.get("tur") for u in uyeler}
+            if not slot_turleri or (uye_turleri & slot_turleri):
+                uygun_aileler.append((aile_adi, uyeler))
+
+        if uygun_aileler:
+            aile_adi, uyeler = rng.choice(uygun_aileler)
+            kisa = uyeler[0]
+            uzun_adaylar = list(uyeler[1:])
+            rng.shuffle(uzun_adaylar)
+            # Notta 2–3 aile üyesi (kısa + 1 veya 2 uzun)
+            uzun_adet = 2 if (len(uzun_adaylar) >= 2 and rng.random() < 0.45) else 1
+            secilen_uzunlar = uzun_adaylar[:uzun_adet]
+            not_uyeleri = [kisa] + secilen_uzunlar
+            ana_uzun = secilen_uzunlar[0]
+
+            # Metinde ~%78 hem kısa hem uzun, ~%22 yalnız biri (çoğunlukla uzun)
+            ikisi_birlikte = rng.random() < 0.78
+            yalniz_terim = None if ikisi_birlikte else (ana_uzun if rng.random() < 0.78 else kisa)
+
+            # Yuvalardaki benzersiz varlık anahtarlarını topla
+            varliklar: list[tuple[str, str]] = []
+            for idx, m in enumerate(eslesmeler):
+                anahtar = (m.group(1), m.group(2)) if m.group(2) is not None else (m.group(1), f"__u{idx}")
+                if anahtar not in varliklar:
+                    varliklar.append(anahtar)
+
+            # Önce uzun üyeyi eşleşen bir varlığa (tercihen tekrarlı numaralı yuvaya) ata
+            hedef_sira = [ana_uzun, kisa] if ikisi_birlikte else [yalniz_terim]
+            atanan_varliklar: set[tuple[str, str]] = set()
+            for uye in hedef_sira:
+                if uye is None:
+                    continue
+                for anahtar in varliklar:
+                    if anahtar in atanan_varliklar:
+                        continue
+                    if anahtar[0] == uye.get("tur"):
+                        slot_zorlama[anahtar] = uye
+                        atanan_varliklar.add(anahtar)
+                        break
+
+            aile_plani = {
+                "aile": aile_adi,
+                "kisa": kisa,
+                "ana_uzun": ana_uzun,
+                "not_uyeleri": not_uyeleri,
+                "ikisi_birlikte": ikisi_birlikte,
+                "yalniz_terim": yalniz_terim,
+            }
+
+    # 2) Yuvaları doldur
+    kullanilan_terimler: list[dict[str, Any]] = []
+    secilen_adlar_tur: dict[str, set[str]] = {}
+    numarali_secimler: dict[tuple[str, str], dict[str, Any]] = {}
+    numarali_kayitlar: dict[tuple[str, str], dict[str, Any]] = {}
+    parcalar: list[str] = []
+    son_konum = 0
+
+    for idx, eslesme in enumerate(eslesmeler):
+        tur = eslesme.group(1)
+        yuva_no = eslesme.group(2)
+        ek = eslesme.group(3)
+        varlik_anahtar = (tur, yuva_no) if yuva_no is not None else (tur, f"__u{idx}")
+
+        if yuva_no is not None and (tur, yuva_no) in numarali_secimler:
+            secilen = numarali_secimler[(tur, yuva_no)]
+        elif varlik_anahtar in slot_zorlama:
+            secilen = slot_zorlama[varlik_anahtar]
+            secilen_adlar_tur.setdefault(tur, set()).add(secilen["terim"])
+            if yuva_no is not None:
+                numarali_secimler[(tur, yuva_no)] = secilen
+        else:
+            adaylar = turlere_gore.get(tur)
+            if not adaylar:
+                if tum_terimler:
+                    adaylar = tum_terimler
+                else:
+                    raise ValueError(f"Terim havuzunda '{tur}' türü için terim bulunamadı.")
+
+            oncekiler = secilen_adlar_tur.setdefault(tur, set())
+            kullanilmamis = [t for t in adaylar if t["terim"] not in oncekiler]
+            havuz_secim = kullanilmamis if kullanilmamis else adaylar
+
+            # v1.5: Ekli yuvalarda yazım-okunuş sonu farklı terimleri ve odak terimleri öne çıkar
+            if ek is not None or tur == "marka":
+                agirliklar = []
+                for t in havuz_secim:
+                    if t["terim"] in ODAK_EKLI_TERIMLER:
+                        agirliklar.append(6.5 if ek is not None else 3.5)
+                    elif ek is not None and _yazim_okunus_farkli_mi(t):
+                        agirliklar.append(2.2)
+                    else:
+                        agirliklar.append(1.0)
+                secilen = rng.choices(havuz_secim, weights=agirliklar, k=1)[0]
+            else:
+                secilen = rng.choice(havuz_secim)
+
+            oncekiler.add(secilen["terim"])
+            if yuva_no is not None:
+                numarali_secimler[(tur, yuva_no)] = secilen
+
+        onceki_parca = metin[son_konum : eslesme.start()]
+        parcalar.append(onceki_parca)
+        mevcut_metin = "".join(parcalar)
+        cumle_basi = _cumle_basinda_mi(mevcut_metin, len(mevcut_metin))
+        yuzey = _terim_yuzeyi_hazirla(secilen, ek, cumle_basi)
+        parcalar.append(yuzey)
+        son_konum = eslesme.end()
+
+        gecis_bilgi = {"yuzey": yuzey, "ek": ek, "cumle_basi": cumle_basi}
+        if yuva_no is not None and (tur, yuva_no) in numarali_kayitlar:
+            mevcut_kayit = numarali_kayitlar[(tur, yuva_no)]
+            mevcut_kayit["yuzeyler"].append(yuzey)
+            mevcut_kayit["gecisler"].append(gecis_bilgi)
+        else:
+            kayit = _kayit_olustur_v15(secilen, tur, ek, yuzey, cumle_basi)
+            if yuva_no is not None:
+                kayit["yuva_no"] = yuva_no
+                numarali_kayitlar[(tur, yuva_no)] = kayit
+            kullanilan_terimler.append(kayit)
+
+    parcalar.append(metin[son_konum:])
+    temiz = "".join(parcalar)
+
+    # 3) İç içe not zenginleştirme: kısa+uzun birlikte geçiş ve aynı terimin 2–4 kez (farklı eklerle) geçmesi
+    if aile_plani is not None:
+        kisa = aile_plani["kisa"]
+        ana_uzun = aile_plani["ana_uzun"]
+        ikisi_birlikte = aile_plani["ikisi_birlikte"]
+        kull_harita = {k["terim"]: k for k in kullanilan_terimler}
+
+        if ikisi_birlikte:
+            kisa_var = kisa["terim"] in kull_harita
+            uzun_var = ana_uzun["terim"] in kull_harita
+            en_cok_gecis = max(
+                len(kull_harita[kisa["terim"]]["gecisler"]) if kisa_var else 0,
+                len(kull_harita[ana_uzun["terim"]]["gecisler"]) if uzun_var else 0,
+            )
+            # Hem kısa hem uzun metinde geçsin VE en az biri 2–4 kez farklı eklerle geçsin
+            eklenecek_cift_sayisi = 0
+            if not kisa_var or not uzun_var:
+                eklenecek_cift_sayisi = 2 if en_cok_gecis < 2 else 1
+            elif en_cok_gecis < 2:
+                eklenecek_cift_sayisi = 1
+
+            kullanilan_ekler: set[str | None] = set()
+            for t_ad in (kisa["terim"], ana_uzun["terim"]):
+                if t_ad in kull_harita:
+                    for g in kull_harita[t_ad]["gecisler"]:
+                        kullanilan_ekler.add(g.get("ek"))
+
+            for _ in range(eklenecek_cift_sayisi):
+                ek_a, ek_b, sablon = _cift_sablon_sec(kisa, ana_uzun, kullanilan_ekler, rng)
+                kullanilan_ekler.update({ek_a, ek_b})
+                yuzey_a = _terim_yuzeyi_hazirla(kisa, ek_a, False)
+                yuzey_b = _terim_yuzeyi_hazirla(ana_uzun, ek_b, False)
+                ek_cumle = sablon.format(A=yuzey_a, B=yuzey_b)
+                temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                _kayda_gecis_ekle(kullanilan_terimler, kisa, ek_a, yuzey_a, False)
+                _kayda_gecis_ekle(kullanilan_terimler, ana_uzun, ek_b, yuzey_b, False)
+        else:
+            hedef_t = aile_plani["yalniz_terim"]
+            if hedef_t is not None:
+                mevcut_k = kull_harita.get(hedef_t["terim"])
+                mevcut_n = len(mevcut_k["gecisler"]) if mevcut_k else 0
+                if mevcut_n < 2:
+                    kull_ekler = {g.get("ek") for g in (mevcut_k["gecisler"] if mevcut_k else [])}
+                    ek1, ek2, sablon = _tekil_ek_sablon_sec(hedef_t, kull_ekler, rng)
+                    yuzey1 = _terim_yuzeyi_hazirla(hedef_t, ek1, False)
+                    yuzey2 = _terim_yuzeyi_hazirla(hedef_t, ek2, False)
+                    ek_cumle = sablon.format(T1=yuzey1, T2=yuzey2)
+                    temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                    _kayda_gecis_ekle(kullanilan_terimler, hedef_t, ek1, yuzey1, False)
+                    _kayda_gecis_ekle(kullanilan_terimler, hedef_t, ek2, yuzey2, False)
+    else:
+        # 4) Odak ekli terimlerden biri yalnız yalın geçtiyse ~%75 olasılıkla ekli tamamlayıcı cümle ekle
+        for k in list(kullanilan_terimler):
+            if k["terim"] in ODAK_EKLI_TERIMLER and all(g.get("ek") is None for g in k["gecisler"]):
+                if rng.random() < 0.78:
+                    ek1, ek2, sablon = _tekil_ek_sablon_sec(k, set(), rng)
+                    yuzey1 = _terim_yuzeyi_hazirla(k, ek1, False)
+                    yuzey2 = _terim_yuzeyi_hazirla(k, ek2, False)
+                    ek_cumle = sablon.format(T1=yuzey1, T2=yuzey2)
+                    temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                    _kayda_gecis_ekle(kullanilan_terimler, k, ek1, yuzey1, False)
+                    _kayda_gecis_ekle(kullanilan_terimler, k, ek2, yuzey2, False)
+                    break
+
+    return temiz, kullanilan_terimler, aile_plani
+
+
+# --- v1.6: Tireli bileşik aileler, önek çakışmalı iç içe not, dengeli yalın/ekli şablonlar ---
+
+_AILE_CIFT_SABLONLARI_V16: dict[str, list[tuple[str | None, str | None, str]]] = {
+    "urun_urun": [
+        # Yalın + yalın (7)
+        (None, None, "{B} şu an yayında ama {A} hâlâ ekibin ana aracı."),
+        (None, None, "Yeni sürümde {B} öne çıkıyor, {A} zaten herkesin bilgisayarında kurulu."),
+        (None, None, "Bence {B} de gayet pratik, {A} kadar hızlı açılıyor."),
+        (None, None, "Kısa işlerde {A} yetiyor ama büyük dosyalarda {B} daha rahat."),
+        (None, None, "Bizde {A} standart olarak duruyor, yanında {B} de açık."),
+        (None, None, "Geçen ay {A} konuşuluyordu, şimdi herkes {B} nasıl diye soruyor."),
+        (None, None, "Test ekranında {B} hazır görünüyor, {A} da arka planda çalışıyor."),
+        # Yalın + ekli / ekli + yalın (10)
+        ("in", None, "Sabah {A} yeni sürümüne baktık, {B} de şu an yayında."),
+        (None, "e", "Normalde {A} yetiyor ama bu projede {B} geçmek daha mantıklı."),
+        (None, "i", "Ekipte {A} bayağı yaygın, dün özellikle {B} inceledik."),
+        (None, "le", "Önce {A} tarafına baktık, sonra {B} devam ettik."),
+        ("de", None, "Toplantıda {A} kalan notları açtık, zaten {B} de hazır."),
+        (None, "den", "Günlük notlarda {A} çok rahat, uzun çıktıları ise {B} alıyoruz."),
+        ("i", None, "Sabah {A} güncelledik, öğleden sonra {B} tarafı da açılacak."),
+        (None, "in", "Bu akışta {A} gayet sade, {B} ayarları da bayağı düzenli."),
+        ("e", None, "Başta {A} alışmıştık ama artık {B} daha sık açılıyor."),
+        (None, "de", "Bizde {A} hep kenarda durur, dün {B} küçük bir deneme yaptık."),
+        # Ekli + ekli (7)
+        ("i", "e", "Normalde {A} zaten kullanıyoruz ama bu işte {B} geçmek daha pratik oldu."),
+        ("de", "le", "Önce {A} baktık, sonra {B} devam edince iş bayağı hızlandı."),
+        ("in", "i", "Ekipte {A} yanında {B} açıp ikisini karşılaştırdık."),
+        ("den", "de", "Dün {A} örnek aldık, bugün {B} aynı adımları tekrar kontrol ettik."),
+        ("e", "in", "Başta {A} alışmıştık ama {B} ekranı burada daha düzenli duruyor."),
+        ("le", "den", "Sabah {A} uğraştım, öğleden sonra da {B} çıktıları aldım."),
+        ("i", "le", "Önce {A} kontrol edip hemen {B} son testi bitirdik."),
+    ],
+    "marka_urun": [
+        (None, None, "{A} tarafında seçenek çok ama bugün {B} daha fazla öne çıktı."),
+        (None, None, "Bence {B} gayet akıcı çalışıyor, {A} bu işi güzel toparlamış."),
+        (None, None, "Bizde {A} zaten bilinen bir isim, yeni akışta {B} de eklendi."),
+        (None, None, "Kısa denemelerde {B} bayağı hızlı, {A} ekosistemiyle uyumlu."),
+        (None, None, "Geçen hafta {A} gündemdeydi, şimdi herkes {B} nasıl diye bakıyor."),
+        (None, "i", "Genelde {A} ürünlerini beğeniyorum, dün özellikle {B} denedim."),
+        ("in", None, "Bence {A} arayüz çizgisi temiz, {B} de şu an sorunsuz çalışıyor."),
+        (None, "de", "Bizde {A} hep ilk tercih olur, dosyaları da {B} topluyoruz."),
+        ("e", None, "Sabah {A} kısaca baktık, öğlen de {B} yayına girdi."),
+        (None, "le", "Ekipte {A} standart duruyor, son denemeyi {B} yaptık."),
+        ("den", None, "Dün {A} yeni duyuru geldi, {B} tarafı da güncellenmiş."),
+        (None, "e", "Aslında {A} bu konuda oturmuş, biz de bugün {B} geçtik."),
+        ("i", None, "Herkes {A} tanıyor ama yeni projede {B} asıl işi yapıyor."),
+        (None, "in", "Bizim tarafta {A} yaygın, {B} performansı da fena değil."),
+        ("in", "i", "Genelde {A} araçlarını seviyorum, özellikle {B} sık sık açıyorum."),
+        ("e", "de", "Dün {A} ayrıca baktık, sonra bütün dosyaları {B} topladık."),
+        ("den", "le", "Önce {A} bilgi aldık, ardından {B} küçük bir deneme yaptık."),
+        ("i", "e", "Ekipte {A} herkes biliyor ama yeni projede {B} ihtiyaç oldu."),
+        ("le", "den", "Geçen hafta {A} ilgili notları toparlayıp {B} paylaştık."),
+        ("de", "in", "Bu konuda {A} epey kaynak var, {B} ekranı da gayet sade."),
+    ],
+    "kisi_kisi": [
+        (None, None, "Toplantıya {A} erken geldi, biraz sonra {B} da katıldı."),
+        (None, None, "Bence {B} konuyu net özetledi, {A} da aynı fikirdeydi."),
+        (None, None, "Sabah {A} notları toparladı, akşam {B} son kontrolü yapacak."),
+        (None, None, "Bu bölümde {B} bayağı destek oldu, {A} zaten ekibi koordine ediyor."),
+        (None, None, "Dün {A} kısa bir bilgi verdi, bugün {B} ayrıntıları paylaştı."),
+        (None, "le", "Toplantıda {A} söz aldı, sonra {B} takvimi konuştuk."),
+        ("e", None, "Sabah {A} mesaj attım, zaten {B} da aynı grupta."),
+        (None, "i", "İlk oturumda {A} dinledi, ardından {B} arayıp bilgi aldık."),
+        ("in", None, "Dün {A} önerisini not ettik, bugün {B} de raporu gördü."),
+        (None, "e", "Bu işi {A} başlattı, son hâlini de {B} ilettik."),
+        ("den", None, "Öğlen {A} kısa bir dönüş geldi, {B} de akşam haber verecek."),
+        (None, "in", "Listede {A} ilk sırada, {B} hazırladığı özet de çok temiz."),
+        ("le", None, "Sabah {A} görüştük, öğleden sonra {B} ofise uğradı."),
+        (None, "den", "Ekipte {A} bu işi takip ediyor, biraz önce {B} onay geldi."),
+        ("e", "le", "Toplantıda {B} konuştuk, sonra {A} ayrıca notları da gönderdim."),
+        ("i", "in", "İlk başta {B} önerisini dinledik, ardından {A} gruba ekledik."),
+        ("den", "e", "Sabah {A} haber gelince {B} hemen dönüş yaptık."),
+        ("i", "le", "Dün {A} aradım, yarın da {B} tekrar üzerinden geçeceğiz."),
+        ("de", "in", "Son dosyalar {A} duruyor, {B} hazırladığı özet de çok temiz olmuş."),
+        ("e", "den", "Taslağı {A} ilettim, {B} onay gelince paylaşırız."),
+    ],
+    "yer_yer": [
+        (None, None, "Haritada {A} bayağı merkezi, {B} da hemen yakınında kalıyor."),
+        (None, None, "Hafta sonu {A} kalabalık olur ama {B} biraz daha sakin."),
+        (None, "e", "Bence {A} güzel bir semt, akşam doğrudan {B} geçelim."),
+        ("de", None, "Öğlen {A} işimiz bitince {B} yürüyerek beş dakika sürüyor."),
+        (None, "de", "Bizim için {A} ulaşım açısından rahat, genelde {B} buluşuyoruz."),
+        ("den", None, "Sabah {A} çıktık, zaten {B} hemen yolumuzun üstündeydi."),
+        ("e", None, "Önce {A} uğrayalım, sonra {B} ne kadar kalabalık bakarız."),
+        ("e", "de", "Önce {A} geçeceğiz, sonra tam olarak {B} buluşuruz."),
+        ("de", "den", "Dün {A} biraz dolaştık, akşam da {B} vapura bindik."),
+        ("i", "in", "Haritada {A} açınca {B} hemen yakında olduğu görünüyor."),
+        ("den", "e", "Sabah {A} çıktık, öğlene doğru {B} uğradık."),
+        ("in", "i", "Biz {A} ara sokaklarını severiz ama bu sefer {B} tercih ettik."),
+    ],
+    "kurum_kurum": [
+        (None, None, "Yeni duyuruda {A} genel çerçeveyi çizmiş, {B} ise teknik kısmı yürütüyor."),
+        (None, None, "Bu projede {A} ana destekçi, sahadaki testleri {B} üstleniyor."),
+        (None, "e", "Aslında {A} bu alanı koordine ediyor, başvuruyu da {B} gönderdik."),
+        ("den", None, "Geçen hafta {A} rehber yayımlandı, {B} de aynı takvimi izliyor."),
+        (None, "de", "Ekipte {A} belgelerini referans alıyoruz, örnekler de {B} duruyor."),
+        ("in", None, "Toplantıda {A} duyurusuna baktık, {B} tarafı da yarın açıklama yapacak."),
+        (None, "den", "Normalde {A} standartları belirliyor, teknik yanıt ise {B} geldi."),
+        ("den", "e", "Geçen hafta {A} bilgi istedik, yeni başvuru ise {B} gitti."),
+        ("de", "le", "Önce {A} paylaşılan raporlara baktık, sonra {B} yeni takvimi konuştuk."),
+        ("in", "i", "Toplantıda {A} duyurusundan sonra {B} gündeme aldık."),
+        ("e", "den", "Raporu {A} ilettik, yarın {B} dönüş bekliyoruz."),
+        ("i", "de", "Önce {A} araştırdık, sonra {B} paylaşılan örneklere baktık."),
+    ],
+    "kurum_urun": [
+        (None, None, "Bu tarafta {A} altyapıyı sağlıyor, {B} de şu an aktif çalışıyor."),
+        (None, None, "Yeni akışta {A} dokümanları açık, {B} ise doğrudan entegre oluyor."),
+        (None, "i", "Dün {A} sayfasına baktık, ardından {B} kendi projemizde denedik."),
+        ("in", None, "Sabah {A} duyurusunu okuduk, {B} de bugün güncellenmiş."),
+        (None, "e", "Ekipte {A} bayağı yakından izleniyor, test için de {B} geçtik."),
+        ("den", None, "Geçen hafta {A} erişim açıldı, şimdi {B} sorunsuz yanıt veriyor."),
+        (None, "le", "Aslında {A} bu işi hızlandırdı, son denemeyi {B} yaptık."),
+        ("den", "i", "Geçen hafta {A} aldığımız erişimle bugün {B} denedik."),
+        ("in", "e", "Toplantıda {A} duyurusunu okuyup hemen {B} geçtik."),
+        ("de", "le", "Önce {A} paylaşılan örneklere baktık, sonra {B} testi kurduk."),
+        ("e", "den", "Soruları {A} ilettik, örnek yanıtları da {B} çektik."),
+        ("i", "de", "Ekipte {A} takip ediyoruz, yeni akışı da {B} çalıştırıyoruz."),
+    ],
+    "kavram_kavram": [
+        (None, None, "Bu mimaride {A} temel taş sayılır, {B} ise bütün akışı düzenliyor."),
+        (None, None, "Bence {A} konusu anlaşıldı, şimdi {B} tarafını netleştirelim."),
+        (None, None, "İlk derste {A} anlatılıyor, ikinci kısımda {B} devreye giriyor."),
+        (None, "i", "Önce {A} mantığını oturttuk, sonra {B} adım adım kurduk."),
+        ("in", None, "Dokümanda {A} rolü kısa geçilmiş ama {B} burada kritik."),
+        (None, "e", "Normalde {A} tek başına yetiyor, büyük sistemde {B} geçiyoruz."),
+        ("de", None, "Son testte {A} küçük bir gecikme gördük, {B} ise gayet temiz."),
+        ("i", "e", "Projede önce {A} inceledik, sonra {B} göre ayarları güncelledik."),
+        ("den", "de", "Dokümanda {A} kısaca söz edilmiş ama asıl ayrıntı {B} duruyor."),
+        ("le", "in", "Bence {A} başlayıp sonra {B} sonuçlarına bakalım."),
+        ("e", "i", "Ekipte {A} alıştıktan sonra {B} kurmak daha kolay oldu."),
+        ("in", "le", "Başta {A} mantığını çözdük, ardından {B} küçük bir test yaptık."),
+    ],
+    "marka_yer": [
+        (None, None, "Hafta sonu {A} sponsor oluyor, etkinlik mekanı da {B}."),
+        (None, None, "Bu akşam {B} bayağı dolu olacak, {A} standı da girişte kurulmuş."),
+        (None, "de", "Duyuruyu {A} paylaştı, buluşma ise saat yedide {B}."),
+        ("in", None, "Sabah {A} paylaşımını gördük, {B} hemen metronun yanında kalıyor."),
+        (None, "e", "Bilet işi için {A} yardımcı oldu, akşam erken {B} geçiyoruz."),
+        ("in", "de", "Akşam {B} etkinlik var, {A} duyurusunda saat bilgisi yazıyordu."),
+        ("den", "e", "Biletleri {A} ayarladık, yarın akşam {B} erken gideceğiz."),
+        ("i", "den", "Yolda {A} arayıp bilgi aldık, çıkışta da {B} metroya bindik."),
+        ("le", "in", "Bu iş için {A} görüştük, {B} kapıları saat yedide açılıyormuş."),
+        ("e", "i", "Önce {A} uğrayacağız, akşam da ilk kez {B} göreceğiz."),
+    ],
+}
+
+# v1.6 odak terimler: yalın geçenlere %30 olasılıkla eklenen 16+ tek-cümlelik şablon (yarısı 1 yalın + 1 ekli)
+_TEKIL_ODAK_EK_SABLONLARI_V16: dict[str, list[tuple[str | None, str | None, str]]] = {
+    "urun": [
+        # 1 yalın + 1 ekli (8)
+        (None, "e", "Zaten {T1} elimizin altında, yarın kısaca {T2} tekrar bakarız."),
+        (None, "i", "Bence {T1} gayet hızlı, dün özellikle {T2} yakından inceledim."),
+        (None, "de", "Bizde {T1} hep açık duruyor, son denemeyi de {T2} yaptık."),
+        (None, "den", "Normalde {T1} pratik sayılır, sabahki çıktıları da {T2} aldık."),
+        (None, "in", "Ekipte {T1} bayağı seviliyor, zaten {T2} arayüzü de çok sade."),
+        (None, "le", "Bu işte {T1} yeterli oluyor, o yüzden {T2} devam etmek mantıklı."),
+        ("e", None, "Akşam {T1} bir göz atacağım, çünkü {T2} son sürümde bayağı hızlandı."),
+        ("i", None, "Sabah {T1} güncelledik, şimdi {T2} çok daha stabil çalışıyor."),
+        # 2 ekli (8)
+        ("e", "i", "Dün {T1} kısaca baktım, özellikle {T2} biraz daha yakından inceledim."),
+        ("de", "den", "Son denemeyi {T1} yaptık, sonra {T2} çıkan sonuçları not ettik."),
+        ("in", "le", "Bence {T1} arayüzü sade, bu yüzden {T2} ilerlemek daha rahat."),
+        ("i", "de", "Önce {T1} açıp kontrol ettik, ardından {T2} küçük bir ayar yaptık."),
+        ("e", "le", "Yarın {T1} tekrar bakalım, gerekirse {T2} yeni bir deneme kurarız."),
+        ("den", "in", "Geçen sefer {T1} aldığımız çıktılar {T2} ne kadar hızlı olduğunu gösterdi."),
+        ("i", "den", "Önce {T1} temiz kurduk, sonra {T2} eski kayıtları tek tek çektik."),
+        ("de", "e", "Bugün {T1} biraz vakit geçirdik, haftaya da tamamen {T2} geçeriz."),
+    ],
+    "marka": [
+        # 1 yalın + 1 ekli (8)
+        (None, "e", "Bu alanda {T1} iyi biliniyor, yarın da {T2} kısaca bakacağız."),
+        (None, "i", "Bence {T1} güvenilir bir seçenek, dün {T2} diğerleriyle kıyasladık."),
+        (None, "de", "Piyasada {T1} epey yaygın, servis tarafında da {T2} sorun çıkmadı."),
+        (None, "den", "Aslında {T1} köklü bir marka, geçen hafta {T2} bilgi aldık."),
+        (None, "in", "Bizim tarafta {T1} öne çıkıyor, ayrıca {T2} yeni duyurusu da güzel."),
+        (None, "le", "Şu an {T1} mantıklı duruyor, o yüzden {T2} ilerlemeye karar verdik."),
+        ("e", None, "Son toplantıda {T1} yeniden döndük, çünkü {T2} fiyat olarak dengeli."),
+        ("i", None, "Ekipte {T1} herkes tanıyor, bence {T2} bu işte de sağlam duruyor."),
+        # 2 ekli (8)
+        ("e", "i", "Geçen hafta {T1} ayrıca baktık, sonra {T2} diğer seçeneklerle karşılaştırdık."),
+        ("de", "le", "Bu tarafta {T1} epey seçenek var, o yüzden {T2} devam etmek mantıklı."),
+        ("den", "in", "Önce {T1} bilgi aldık, ayrıca {T2} yeni duyurusunu da okuduk."),
+        ("i", "e", "Ekipte {T1} herkes tanıyor, son toplantıda {T2} yeniden döndük."),
+        ("le", "de", "Biz {T1} uzun zamandır çalışıyoruz, servis tarafında {T2} sorun yaşamadık."),
+        ("in", "den", "Yeni katalogda {T1} modelleri öne çıkıyor, akşam {T2} teklif istedik."),
+        ("e", "den", "Önce {T1} haber verdik, birkaç saat sonra da {T2} yanıt geldi."),
+        ("i", "le", "İlk aşamada {T1} inceledik, sonraki adımda {T2} çalışmayı seçtik."),
+    ],
+    "kisi": [
+        # 1 yalın + 1 ekli (8)
+        (None, "e", "Toplantıda {T1} da vardı, çıkışta {T2} kısa bir not gönderdim."),
+        (None, "i", "Bence {T1} konuya hâkim, akşam {T2} arayıp ayrıntıları soracağım."),
+        (None, "de", "Bu ekipte {T1} bayağı titiz, zaten son taslak da {T2} duruyor."),
+        (None, "den", "Bugün {T1} erken ayrıldı, yarın sabah {T2} haber bekliyoruz."),
+        (None, "in", "Normalde {T1} hızlı dönüş yapar, ayrıca {T2} fikri de önemli."),
+        (None, "le", "Sabah {T1} notları paylaştı, öğleden sonra da {T2} konuşacağız."),
+        ("e", None, "Akşam {T1} mesaj attım, büyük ihtimalle {T2} yarın katılır."),
+        ("le", None, "Öğlen {T1} görüştük, bence {T2} bu planı da beğenecek."),
+        # 2 ekli (8)
+        ("e", "le", "Akşam {T1} kısa bir mesaj attım, yarın {T2} tekrar konuşacağız."),
+        ("i", "den", "Sabah {T1} aradım, birazdan {T2} haber bekliyorum."),
+        ("in", "de", "Bu konuda {T1} fikri önemli, zaten taslak dosya da {T2} duruyor."),
+        ("le", "i", "Öğlen {T1} görüştüm, akşam da {T2} toplantıya davet ettik."),
+        ("den", "e", "Dün {T1} özet geldi, ben de bugün {T2} güncel dosyayı attım."),
+        ("i", "in", "Önce {T1} gruba ekledik, sonra {T2} paylaştığı notlara baktık."),
+        ("de", "le", "Eski kayıtlar {T1} duruyor, akşam {T2} hepsini toparlarız."),
+        ("e", "in", "Taslağı {T1} ilettim, yarın {T2} yorumlarına göre düzenleriz."),
+    ],
+}
+
+# v1.6 odak terimler: yalnız ekli geçen urun/kisi odak terimlerine yalın denge sağlayan 16 doğal şablon
+_TEKIL_ODAK_YALIN_SABLONLARI_V16: dict[str, list[str]] = {
+    "urun": [
+        "Bu arada {T1} şu an en güncel sürümünde duruyor.",
+        "Zaten {T1} bu tarafta bayağı pratik çalışıyor.",
+        "Bence {T1} günlük kullanımda epey zaman kazandırıyor.",
+        "Ekipte {T1} neredeyse her gün açık kalıyor.",
+        "Kısa işlerde {T1} gerçekten çok rahat oluyor.",
+        "Yeni güncellemeyle {T1} eskisine göre daha akıcı.",
+        "Benim bilgisayarda {T1} doğrudan başlangıçta açılıyor.",
+        "Bu akışta {T1} tek başına yeterli görünüyor.",
+        "Açıkçası {T1} sade ekranıyla işimizi epey kolaylaştırıyor.",
+        "Son testlerde {T1} beklediğimizden daha kararlı çıktı.",
+        "Genelde {T1} burada en az sorun çıkaran araç oluyor.",
+        "Özetle {T1} bizim senaryo için gayet uygun duruyor.",
+        "Şimdilik {T1} aynı ayarlarla sorunsuz çalışmaya devam ediyor.",
+        "Hafta boyunca {T1} bayağı yoğun kullanıldı ama hiç takılmadı.",
+        "İlk bakışta {T1} biraz sade duruyor ama işlev olarak güçlü.",
+        "Gördüğüm kadarıyla {T1} yeni sürüme sorunsuz uyum sağladı.",
+    ],
+    "kisi": [
+        "Bu arada {T1} yarınki oturuma da katılacakmış.",
+        "Zaten {T1} bu konuyu daha önce de incelemişti.",
+        "Bence {T1} son taslağı epey düzenli hazırlamış.",
+        "Toplantıda {T1} birkaç güzel nokta daha paylaştı.",
+        "Sabah {T1} kısa bir özet gönderip çıktı.",
+        "Normalde {T1} böyle ayrıntıları hiç atlamaz.",
+        "Gördüğüm kadarıyla {T1} takvim konusunda oldukça esnek.",
+        "Akşamüstü {T1} yeni notları da gruba bırakacak.",
+        "Bu bölümde {T1} ekibe bayağı hız kazandırdı.",
+        "Şimdilik {T1} eski plan üzerinden devam ediyor.",
+        "Açıkçası {T1} sorunu en baştan doğru görmüş.",
+        "Son görüşmede {T1} gayet yapıcı öneriler sundu.",
+        "Yarın sabah {T1} de son kontrolü yapacak.",
+        "Büyük ihtimalle {T1} birkaç saate dönüş yapar.",
+        "Ekipte {T1} bu süreci yakından takip ediyor.",
+        "Dün {T1} bütün dosyaları tek klasörde toplamıştı.",
+    ],
+}
+
+
+def _aile_tireli_mi(uyeler: Sequence[dict[str, Any]]) -> bool:
+    """Ailenin en az bir uzun üyesinde tireli bileşik yapı (`X-Y`) var mı kontrol eder."""
+    return any("-" in u.get("terim", "") for u in uyeler[1:])
+
+
+def _onekli_duyulan_sec(
+    kisa: dict[str, Any],
+    uzun: dict[str, Any],
+    d_kisa: str,
+    whisper_kaynak: bool,
+    rng: random.Random,
+) -> str:
+    """Uzun aile üyesi için `d_kisa + ' '` önekiyle başlayan duyulan biçim seçer veya türetir."""
+    onek_k = tr_lower(d_kisa.strip()) + " "
+    uzun_ad_k = tr_lower(uzun["terim"])
+
+    birincil = list(uzun.get("duyulan_whisper", [])) if whisper_kaynak else list(uzun.get("duyulan", []))
+    ikincil = list(uzun.get("duyulan", [])) if whisper_kaynak else list(uzun.get("duyulan_whisper", []))
+
+    for liste in (birincil, ikincil):
+        eslesen = [
+            d
+            for d in liste
+            if d and tr_lower(d) != uzun_ad_k and tr_lower(d).startswith(onek_k)
+        ]
+        if eslesen:
+            return rng.choice(eslesen)
+
+    # Doğrudan eşleşen yoksa mevcut duyulanlardan kalan eki çıkarıp `f"{d_kisa} {kalan}"` türet
+    kisa_adaylar: list[str] = [kisa["terim"]]
+    if kisa.get("okunus"):
+        kisa_adaylar.append(str(kisa["okunus"]))
+    kisa_adaylar.extend(kisa.get("duyulan", []))
+    kisa_adaylar.extend(kisa.get("duyulan_whisper", []))
+    kisa_adaylar = sorted({c.strip() for c in kisa_adaylar if c and c.strip()}, key=len, reverse=True)
+
+    tum_uzun_adaylar = [d for d in (birincil + ikincil) if d and tr_lower(d) != uzun_ad_k]
+    kalan_secenekler: list[str] = []
+    for d_ref in tum_uzun_adaylar:
+        d_ref_k = tr_lower(d_ref)
+        for c in kisa_adaylar:
+            ck = tr_lower(c)
+            if d_ref_k.startswith(ck + " "):
+                kalan = d_ref[len(c) :].strip()
+                if kalan:
+                    kalan_secenekler.append(kalan)
+                break
+
+    if kalan_secenekler:
+        kalan = rng.choice(kalan_secenekler)
+        if not whisper_kaynak and d_kisa == tr_lower(d_kisa):
+            kalan = tr_lower(kalan)
+        aday = f"{d_kisa} {kalan}"
+        if tr_lower(aday) != uzun_ad_k:
+            return aday
+
+    # Son çare: uzun terimin okunuşundan veya terim adından kalan parçayı al
+    kisa_ok = tr_lower(str(kisa.get("okunus") or kisa["terim"])).strip()
+    uzun_ok = tr_lower(str(uzun.get("okunus") or uzun["terim"])).strip()
+    if uzun_ok.startswith(kisa_ok + " "):
+        kalan = uzun_ok[len(kisa_ok) :].strip()
+    else:
+        kalan = uzun["terim"][len(kisa["terim"]) :].lstrip(" -").strip()
+        if not whisper_kaynak:
+            kalan = tr_lower(kalan)
+    return f"{d_kisa} {kalan}" if kalan else d_kisa
+
+
+def _aile_duyulan_plani_olustur(
+    aile_plani: dict[str, Any],
+    whisper_kaynak: bool,
+    rng: random.Random,
+) -> dict[str, str]:
+    """İç içe not ailesi için önce kısa terimin duyulanını, sonra her uzun üye için önekli duyulanı seçer."""
+    kisa = aile_plani["kisa"]
+    kisa_ad_k = tr_lower(kisa["terim"])
+    kisa_birincil = [
+        d for d in (kisa.get("duyulan_whisper", []) if whisper_kaynak else kisa.get("duyulan", []))
+        if d and tr_lower(d) != kisa_ad_k
+    ]
+    kisa_ikincil = [
+        d for d in (kisa.get("duyulan", []) if whisper_kaynak else kisa.get("duyulan_whisper", []))
+        if d and tr_lower(d) != kisa_ad_k
+    ]
+    kisa_havuz = kisa_birincil or kisa_ikincil
+    if not kisa_havuz:
+        return {}
+
+    d_kisa = rng.choice(kisa_havuz)
+    plan: dict[str, str] = {kisa["terim"]: d_kisa}
+    for u in aile_plani["not_uyeleri"]:
+        if u["terim"] == kisa["terim"]:
+            continue
+        plan[u["terim"]] = _onekli_duyulan_sec(kisa, u, d_kisa, whisper_kaynak, rng)
+    return plan
+
+
+def _cift_sablon_sec_v16(
+    kisa: dict[str, Any],
+    uzun: dict[str, Any],
+    kullanilan_ekler: set[str | None],
+    yalin_tercih: bool,
+    rng: random.Random,
+) -> tuple[str | None, str | None, str]:
+    t1 = kisa.get("tur", "urun")
+    t2 = uzun.get("tur", "urun")
+    anahtar = f"{t1}_{t2}"
+    sablonlar = _AILE_CIFT_SABLONLARI_V16.get(anahtar)
+    if not sablonlar:
+        if t1 == t2 and f"{t1}_{t1}" in _AILE_CIFT_SABLONLARI_V16:
+            sablonlar = _AILE_CIFT_SABLONLARI_V16[f"{t1}_{t1}"]
+        else:
+            sablonlar = _AILE_CIFT_SABLONLARI_V16["urun_urun"]
+
+    if yalin_tercih:
+        cift_yalin = [s for s in sablonlar if s[0] is None and s[1] is None]
+        tek_yalin = [s for s in sablonlar if (s[0] is None) != (s[1] is None)]
+        if cift_yalin and rng.random() < 0.80:
+            return rng.choice(cift_yalin)
+        if tek_yalin:
+            tercihli = [s for s in tek_yalin if s[0] not in kullanilan_ekler or s[1] not in kullanilan_ekler]
+            return rng.choice(tercihli if tercihli else tek_yalin)
+        if cift_yalin:
+            return rng.choice(cift_yalin)
+    else:
+        ekliler = [s for s in sablonlar if s[0] is not None or s[1] is not None]
+        if ekliler:
+            tercihli = [s for s in ekliler if s[0] not in kullanilan_ekler or s[1] not in kullanilan_ekler]
+            return rng.choice(tercihli if tercihli else ekliler)
+
+    tercihli = [s for s in sablonlar if s[0] not in kullanilan_ekler or s[1] not in kullanilan_ekler]
+    return rng.choice(tercihli if tercihli else sablonlar)
+
+
+def _odak_ek_sablon_sec_v16(
+    terim_bilgi: dict[str, Any],
+    rng: random.Random,
+) -> tuple[str | None, str | None, str]:
+    tur = terim_bilgi.get("tur", "urun")
+    sablonlar = _TEKIL_ODAK_EK_SABLONLARI_V16.get(tur, _TEKIL_ODAK_EK_SABLONLARI_V16["urun"])
+    return rng.choice(sablonlar)
+
+
+def _odak_yalin_sablon_sec_v16(
+    terim_bilgi: dict[str, Any],
+    rng: random.Random,
+) -> str:
+    tur = terim_bilgi.get("tur", "urun")
+    sablonlar = _TEKIL_ODAK_YALIN_SABLONLARI_V16.get(tur, _TEKIL_ODAK_YALIN_SABLONLARI_V16["urun"])
+    return rng.choice(sablonlar)
+
+
+def _doldur_v16(
+    metin: str,
+    terim_havuzu: Sequence[dict[str, Any]] | dict[str, list[dict[str, Any]]],
+    rng: random.Random,
+    *,
+    ic_ice_not: bool = False,
+) -> tuple[str, list[dict[str, Any]], dict[str, Any] | None]:
+    """v1.6 yuva doldurma: çok-yuvalı öncelikli iç içe not (≤%40 ek cümle, yalın+ekli denge) + odak ek dengesi (%45-%75)."""
+    turlere_gore = _havuzu_normallestir(terim_havuzu)
+    tum_terimler = _tum_havuz_listesi(terim_havuzu)
+    eslesmeler = list(YUVA_RE.finditer(metin))
+
+    # Varlıkları ve her varlığın geçiş / yalın geçiş sayısını topla
+    varliklar: list[tuple[str, str]] = []
+    varlik_gecis_sayisi: dict[tuple[str, str], int] = {}
+    varlik_yalin_sayisi: dict[tuple[str, str], int] = {}
+    for idx, m in enumerate(eslesmeler):
+        anahtar = (m.group(1), m.group(2)) if m.group(2) is not None else (m.group(1), f"__u{idx}")
+        if anahtar not in varlik_gecis_sayisi:
+            varliklar.append(anahtar)
+            varlik_gecis_sayisi[anahtar] = 0
+            varlik_yalin_sayisi[anahtar] = 0
+        varlik_gecis_sayisi[anahtar] += 1
+        if m.group(3) is None:
+            varlik_yalin_sayisi[anahtar] += 1
+
+    # 1) İç içe not (aile) seçimi
+    aile_plani: dict[str, Any] | None = None
+    slot_zorlama: dict[tuple[str, str], dict[str, Any]] = {}
+
+    if ic_ice_not:
+        aileler = _aile_gruplari(terim_havuzu)
+        slot_turleri = {m.group(1) for m in eslesmeler}
+        # İki ayrı varlığa hem kısa hem uzun sığabilen aileleri önce ayır (sıfır ek cümle!)
+        tam_cift_aileler: list[tuple[str, list[dict[str, Any]], list[dict[str, Any]]]] = []
+        tek_eslesen_aileler: list[tuple[str, list[dict[str, Any]]]] = []
+
+        varlik_tur_sayac: dict[str, int] = {}
+        for v_tur, _ in varliklar:
+            varlik_tur_sayac[v_tur] = varlik_tur_sayac.get(v_tur, 0) + 1
+
+        for aile_adi, uyeler in sorted(aileler.items()):
+            kisa_u = uyeler[0]
+            kisa_tur = kisa_u.get("tur")
+            eslesen_uzunlar: list[dict[str, Any]] = []
+            for u in uyeler[1:]:
+                u_tur = u.get("tur")
+                if kisa_tur == u_tur:
+                    if varlik_tur_sayac.get(kisa_tur, 0) >= 2:
+                        eslesen_uzunlar.append(u)
+                else:
+                    if varlik_tur_sayac.get(kisa_tur, 0) >= 1 and varlik_tur_sayac.get(u_tur, 0) >= 1:
+                        eslesen_uzunlar.append(u)
+            if eslesen_uzunlar:
+                tam_cift_aileler.append((aile_adi, uyeler, eslesen_uzunlar))
+            elif not slot_turleri or ({u.get("tur") for u in uyeler} & slot_turleri):
+                tek_eslesen_aileler.append((aile_adi, uyeler))
+
+        secilen_cift_var = False
+        if tam_cift_aileler:
+            agirliklar = [2.2 if _aile_tireli_mi(u) else 1.0 for _, u, _ in tam_cift_aileler]
+            aile_adi, uyeler, eslesen_uzunlar = rng.choices(tam_cift_aileler, weights=agirliklar, k=1)[0]
+            secilen_cift_var = True
+            kisa = uyeler[0]
+            uzun_adaylar = list(eslesen_uzunlar)
+            rng.shuffle(uzun_adaylar)
+            diger_uzunlar = [u for u in uyeler[1:] if u["terim"] not in {x["terim"] for x in uzun_adaylar}]
+            rng.shuffle(diger_uzunlar)
+            tum_uzun_sirali = uzun_adaylar + diger_uzunlar
+        elif tek_eslesen_aileler:
+            agirliklar = [2.2 if _aile_tireli_mi(u) else 1.0 for _, u in tek_eslesen_aileler]
+            aile_adi, uyeler = rng.choices(tek_eslesen_aileler, weights=agirliklar, k=1)[0]
+            kisa = uyeler[0]
+            tum_uzun_sirali = list(uyeler[1:])
+            rng.shuffle(tum_uzun_sirali)
+        else:
+            aile_adi = ""
+            uyeler = []
+            kisa = {}
+            tum_uzun_sirali = []
+
+        if aile_adi and tum_uzun_sirali:
+            # Eğer tek eşleşen aile seçildiyse, mevcut slot türüne uyan uzun üyeyi başa al
+            if not secilen_cift_var and slot_turleri:
+                uyumlu_uzun = [u for u in tum_uzun_sirali if u.get("tur") in slot_turleri]
+                diger_u = [u for u in tum_uzun_sirali if u.get("tur") not in slot_turleri]
+                if uyumlu_uzun:
+                    tum_uzun_sirali = uyumlu_uzun + diger_u
+
+            uzun_adet = 2 if (len(tum_uzun_sirali) >= 2 and rng.random() < 0.45) else 1
+            secilen_uzunlar = tum_uzun_sirali[:uzun_adet]
+            not_uyeleri = [kisa] + secilen_uzunlar
+            ana_uzun = secilen_uzunlar[0]
+
+            # Varlıkları yalın geçişli + çok-geçişli öncelikli sırala (hem ekli hem yalın geçiş dengesi)
+            sirali_varliklar = sorted(
+                varliklar,
+                key=lambda v: (1 if varlik_yalin_sayisi[v] > 0 else 0, varlik_gecis_sayisi[v]),
+                reverse=True,
+            )
+
+            if secilen_cift_var:
+                # Her ikisi de mevcut iki ayrı varlığa sığar -> ek cümleye gerek yok!
+                ikisi_birlikte = rng.random() < 0.85
+                yalniz_terim = None if ikisi_birlikte else ana_uzun
+            else:
+                # Eşleşen varlığın geçiş sayısına bak
+                uyumlu_varliklar = [
+                    v for v in sirali_varliklar if v[0] in {ana_uzun.get("tur"), kisa.get("tur")}
+                ]
+                en_cok_gecis_v = max((varlik_gecis_sayisi[v] for v in uyumlu_varliklar), default=0)
+                if en_cok_gecis_v >= 2:
+                    # p15/p16 gibi 2–4 geçişli doğal paragraflar: ~%64 yalnız uzun/kısa (0 ek cümle), ~%36 ikisi birlikte (1 ek cümle)
+                    ikisi_birlikte = rng.random() < 0.36
+                else:
+                    # Tek geçişli paragraflar: ~%55 yalnız üye (0 ek cümle), ~%45 ikisi birlikte (1 ek cümle)
+                    ikisi_birlikte = rng.random() < 0.45
+
+                if ikisi_birlikte:
+                    yalniz_terim = None
+                else:
+                    # Mümkünse ana_uzun'u (en uzun eşleşme testi!), değilse kisa'yı seç
+                    uzun_sigar = any(v[0] == ana_uzun.get("tur") for v in sirali_varliklar)
+                    kisa_sigar = any(v[0] == kisa.get("tur") for v in sirali_varliklar)
+                    if uzun_sigar and kisa_sigar:
+                        yalniz_terim = ana_uzun if rng.random() < 0.82 else kisa
+                    elif uzun_sigar:
+                        yalniz_terim = ana_uzun
+                    else:
+                        yalniz_terim = kisa
+
+            hedef_sira = [ana_uzun, kisa] if ikisi_birlikte else [yalniz_terim]
+            atanan_varliklar: set[tuple[str, str]] = set()
+            for uye in hedef_sira:
+                if uye is None:
+                    continue
+                for anahtar in sirali_varliklar:
+                    if anahtar in atanan_varliklar:
+                        continue
+                    if anahtar[0] == uye.get("tur"):
+                        slot_zorlama[anahtar] = uye
+                        atanan_varliklar.add(anahtar)
+                        break
+
+            harf_rejimi = rng.choices(
+                ["not_kucuk_ham_buyuk", "not_buyuk_ham_kucuk", "ayni"],
+                weights=[0.38, 0.38, 0.24],
+                k=1,
+            )[0]
+
+            aile_plani = {
+                "aile": aile_adi,
+                "kisa": kisa,
+                "ana_uzun": ana_uzun,
+                "not_uyeleri": not_uyeleri,
+                "ikisi_birlikte": ikisi_birlikte,
+                "yalniz_terim": yalniz_terim,
+                "harf_rejimi": harf_rejimi,
+                "ek_cumle_eklendi": False,
+            }
+
+    # 2) Yuvaları doldur
+    kullanilan_terimler: list[dict[str, Any]] = []
+    secilen_adlar_tur: dict[str, set[str]] = {}
+    numarali_secimler: dict[tuple[str, str], dict[str, Any]] = {}
+    numarali_kayitlar: dict[tuple[str, str], dict[str, Any]] = {}
+    parcalar: list[str] = []
+    son_konum = 0
+
+    for idx, eslesme in enumerate(eslesmeler):
+        tur = eslesme.group(1)
+        yuva_no = eslesme.group(2)
+        ek = eslesme.group(3)
+        varlik_anahtar = (tur, yuva_no) if yuva_no is not None else (tur, f"__u{idx}")
+
+        if yuva_no is not None and (tur, yuva_no) in numarali_secimler:
+            secilen = numarali_secimler[(tur, yuva_no)]
+        elif varlik_anahtar in slot_zorlama:
+            secilen = slot_zorlama[varlik_anahtar]
+            secilen_adlar_tur.setdefault(tur, set()).add(secilen["terim"])
+            if yuva_no is not None:
+                numarali_secimler[(tur, yuva_no)] = secilen
+        else:
+            adaylar = turlere_gore.get(tur)
+            if not adaylar:
+                if tum_terimler:
+                    adaylar = tum_terimler
+                else:
+                    raise ValueError(f"Terim havuzunda '{tur}' türü için terim bulunamadı.")
+
+            oncekiler = secilen_adlar_tur.setdefault(tur, set())
+            kullanilmamis = [t for t in adaylar if t["terim"] not in oncekiler]
+            havuz_secim = kullanilmamis if kullanilmamis else adaylar
+
+            # v1.6: Odak terimleri hem yalın hem ekli yuvalarda dengeli seç
+            agirliklar = []
+            for t in havuz_secim:
+                if t["terim"] in ODAK_EKLI_TERIMLER:
+                    if ek is None:
+                        agirliklar.append(12.0 if tur == "urun" else (3.0 if tur == "marka" else 5.0))
+                    else:
+                        agirliklar.append(4.8 if tur == "urun" else (6.0 if tur == "marka" else 3.5))
+                elif _yazim_okunus_farkli_mi(t):
+                    agirliklar.append(2.0 if ek is not None else 1.5)
+                else:
+                    agirliklar.append(1.0)
+            secilen = rng.choices(havuz_secim, weights=agirliklar, k=1)[0]
+
+            oncekiler.add(secilen["terim"])
+            if yuva_no is not None:
+                numarali_secimler[(tur, yuva_no)] = secilen
+
+        onceki_parca = metin[son_konum : eslesme.start()]
+        parcalar.append(onceki_parca)
+        mevcut_metin = "".join(parcalar)
+        cumle_basi = _cumle_basinda_mi(mevcut_metin, len(mevcut_metin))
+        yuzey = _terim_yuzeyi_hazirla(secilen, ek, cumle_basi)
+        parcalar.append(yuzey)
+        son_konum = eslesme.end()
+
+        gecis_bilgi = {"yuzey": yuzey, "ek": ek, "cumle_basi": cumle_basi}
+        if yuva_no is not None and (tur, yuva_no) in numarali_kayitlar:
+            mevcut_kayit = numarali_kayitlar[(tur, yuva_no)]
+            mevcut_kayit["yuzeyler"].append(yuzey)
+            mevcut_kayit["gecisler"].append(gecis_bilgi)
+        else:
+            kayit = _kayit_olustur_v15(secilen, tur, ek, yuzey, cumle_basi)
+            if yuva_no is not None:
+                kayit["yuva_no"] = yuva_no
+                numarali_kayitlar[(tur, yuva_no)] = kayit
+            kullanilan_terimler.append(kayit)
+
+    parcalar.append(metin[son_konum:])
+    temiz = "".join(parcalar)
+
+    # 3) İç içe not tamamlayıcı cümle: yalnızca ikisi_birlikte=True iken bir üye eksikse EN ÇOK 1 cümle ekle
+    if aile_plani is not None:
+        kisa = aile_plani["kisa"]
+        ana_uzun = aile_plani["ana_uzun"]
+        ikisi_birlikte = aile_plani["ikisi_birlikte"]
+        kull_harita = {k["terim"]: k for k in kullanilan_terimler}
+
+        if ikisi_birlikte:
+            kisa_var = kisa["terim"] in kull_harita
+            uzun_var = ana_uzun["terim"] in kull_harita
+            if not kisa_var or not uzun_var:
+                kullanilan_ekler: set[str | None] = set()
+                mevcut_ekli = 0
+                mevcut_yalin = 0
+                for t_ad in (kisa["terim"], ana_uzun["terim"]):
+                    if t_ad in kull_harita:
+                        for g in kull_harita[t_ad]["gecisler"]:
+                            kullanilan_ekler.add(g.get("ek"))
+                            if g.get("ek") is None:
+                                mevcut_yalin += 1
+                            else:
+                                mevcut_ekli += 1
+                # Mevcut yuvalar çoğunlukla ekliyse yalın geçiş içeren şablonu tercih et (~%40 yalın / ~%60 ekli)
+                yalin_tercih = mevcut_ekli >= mevcut_yalin and rng.random() < 0.90
+                ek_a, ek_b, sablon = _cift_sablon_sec_v16(kisa, ana_uzun, kullanilan_ekler, yalin_tercih, rng)
+                a_cb = sablon.startswith("{A}")
+                b_cb = sablon.startswith("{B}")
+                yuzey_a = _terim_yuzeyi_hazirla(kisa, ek_a, a_cb)
+                yuzey_b = _terim_yuzeyi_hazirla(ana_uzun, ek_b, b_cb)
+                ek_cumle = sablon.format(A=yuzey_a, B=yuzey_b)
+                temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                _kayda_gecis_ekle(kullanilan_terimler, kisa, ek_a, yuzey_a, a_cb)
+                _kayda_gecis_ekle(kullanilan_terimler, ana_uzun, ek_b, yuzey_b, b_cb)
+                aile_plani["ek_cumle_eklendi"] = True
+        else:
+            hedef_t = aile_plani["yalniz_terim"]
+            if hedef_t is not None and hedef_t["terim"] not in kull_harita:
+                # Yalnız terim hiç yerleşemediyse 1 doğal cümleyle ekle
+                ek1, ek2, sablon = _odak_ek_sablon_sec_v16(hedef_t, rng)
+                cb1 = sablon.startswith("{T1}")
+                cb2 = sablon.startswith("{T2}")
+                yuzey1 = _terim_yuzeyi_hazirla(hedef_t, ek1, cb1)
+                yuzey2 = _terim_yuzeyi_hazirla(hedef_t, ek2, cb2)
+                ek_cumle = sablon.format(T1=yuzey1, T2=yuzey2)
+                temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                _kayda_gecis_ekle(kullanilan_terimler, hedef_t, ek1, yuzey1, cb1)
+                _kayda_gecis_ekle(kullanilan_terimler, hedef_t, ek2, yuzey2, cb2)
+                aile_plani["ek_cumle_eklendi"] = True
+    else:
+        # 4) Odak terim ek dengesi (%45-%75 bandı):
+        #    - Yalnız yalın geçtiyse %30 olasılıkla 16+ tek-cümlelik şablon (yarısı 1 yalın + 1 ekli)
+        #    - Yalnız ekli geçtiyse urun (%48) / kisi (%25) için 1 kısa yalın cümle (kaynak urun yuvaları %95 ekli olduğu için)
+        for k in list(kullanilan_terimler):
+            if k["terim"] not in ODAK_EKLI_TERIMLER:
+                continue
+            gecisler_k = k["gecisler"]
+            if all(g.get("ek") is None for g in gecisler_k):
+                if rng.random() < 0.30:
+                    ek1, ek2, sablon = _odak_ek_sablon_sec_v16(k, rng)
+                    cb1 = sablon.startswith("{T1}")
+                    cb2 = sablon.startswith("{T2}")
+                    yuzey1 = _terim_yuzeyi_hazirla(k, ek1, cb1)
+                    yuzey2 = _terim_yuzeyi_hazirla(k, ek2, cb2)
+                    ek_cumle = sablon.format(T1=yuzey1, T2=yuzey2)
+                    temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                    _kayda_gecis_ekle(kullanilan_terimler, k, ek1, yuzey1, cb1)
+                    _kayda_gecis_ekle(kullanilan_terimler, k, ek2, yuzey2, cb2)
+                    break
+            elif all(g.get("ek") is not None for g in gecisler_k):
+                yalin_olasilik = 0.62 if k.get("tur") == "urun" else (0.28 if k.get("tur") == "kisi" else 0.0)
+                if yalin_olasilik > 0.0 and rng.random() < yalin_olasilik:
+                    sablon = _odak_yalin_sablon_sec_v16(k, rng)
+                    cb1 = sablon.startswith("{T1}")
+                    yuzey1 = _terim_yuzeyi_hazirla(k, None, cb1)
+                    ek_cumle = sablon.format(T1=yuzey1)
+                    temiz = _ek_cumle_ekle(temiz, ek_cumle)
+                    _kayda_gecis_ekle(kullanilan_terimler, k, None, yuzey1, cb1)
+                    break
+
+    return temiz, kullanilan_terimler, aile_plani
+
+
 # --- Kirletici veri tabloları ---
 
 DOLGULAR_BASI = [
@@ -5409,6 +6585,285 @@ def _terim_duyulma_uygula_v13(
     }
 
 
+def _duyulan_yuzey_olustur_v15(
+    secilen_duyulan: str,
+    terim_bilgi: dict[str, Any],
+    ek: str | None,
+    iyelik: bool,
+    cumle_basi: bool,
+    *,
+    whisper_kaynak: bool = False,
+    kesme_tercih: bool = False,
+) -> tuple[str, str]:
+    """v1.5 duyulan yüzey üretici: normal Türkçe fonetik biçim veya Whisper İngilizce yazılımlı biçim."""
+    if not whisper_kaynak:
+        return _duyulan_yuzey_olustur(secilen_duyulan, terim_bilgi, ek, iyelik, cumle_basi)
+
+    ek_okunus = terim_bilgi.get("okunus") or tr_lower(terim_bilgi["terim"])
+    if not ek:
+        temel = secilen_duyulan
+        ham = tr_capitalize(temel) if cumle_basi else temel
+        return ham, temel
+
+    son_yazi = _son_kelime_okunus(secilen_duyulan)
+    son_ok = _son_kelime_okunus(ek_okunus)
+    yazi_unlu = bool(son_yazi) and son_yazi[-1] in TUM_UNLULER
+    ok_unlu = bool(son_ok) and son_ok[-1] in TUM_UNLULER
+    kesme_kullan = (
+        kesme_tercih
+        or (yazi_unlu != ok_unlu)
+        or (not _duyulan_turkce_fonetik_mi(secilen_duyulan))
+    )
+    temel = ek_ekle(
+        secilen_duyulan,
+        ek_okunus,
+        ek,
+        kesme=kesme_kullan,
+        yumusat=(not kesme_kullan),
+        iyelik=iyelik,
+    )
+    ham = tr_capitalize(temel) if cumle_basi else temel
+    return ham, temel
+
+
+def _terim_duyulma_uygula_v15(
+    metin: str,
+    terim_bilgi: dict[str, Any],
+    rng: random.Random,
+    *,
+    mod_zorla: str | None = None,
+    korunan_araliklar: Sequence[tuple[int, int]] | None = None,
+    whisper_zorla: bool | None = None,
+    whisper_olasiligi: float = 0.43,
+    tercih_index: int | None = None,
+    tum_gecisler_zorla: bool = False,
+    zorunlu_duyulan: str | None = None,
+    ham_harf_tercih: str | None = None,
+    tire_koruma: bool = False,
+) -> tuple[str, dict[str, Any] | None]:
+    """v1.5/v1.6: ~%40 duyulan_whisper desteği + uzun-önce koruma + iç içe notta tüm geçişleri düzeltme."""
+    terim = terim_bilgi["terim"]
+    duyulan_normal = [d for d in terim_bilgi.get("duyulan", []) if d and tr_lower(d) != tr_lower(terim)]
+    duyulan_whisper = [d for d in terim_bilgi.get("duyulan_whisper", []) if d and tr_lower(d) != tr_lower(terim)]
+
+    if whisper_zorla is True:
+        whisper_kullan = bool(duyulan_whisper) if zorunlu_duyulan is None else True
+    elif whisper_zorla is False:
+        whisper_kullan = False
+    else:
+        whisper_kullan = bool(duyulan_whisper) and (rng.random() < whisper_olasiligi)
+
+    if zorunlu_duyulan is not None:
+        duyulan_liste = [zorunlu_duyulan]
+    else:
+        duyulan_liste = duyulan_whisper if whisper_kullan else duyulan_normal
+        if not duyulan_liste:
+            if duyulan_normal:
+                whisper_kullan = False
+                duyulan_liste = duyulan_normal
+            elif duyulan_whisper:
+                whisper_kullan = True
+                duyulan_liste = duyulan_whisper
+            else:
+                return metin, None
+
+    ok = terim_bilgi.get("okunus") or tr_lower(terim)
+    iyelik = bool(terim_bilgi.get("iyelik", False))
+
+    bazlar = [terim]
+    terim_cap = tr_capitalize(terim)
+    if terim_cap != terim:
+        bazlar.append(terim_cap)
+    bazlar.sort(key=len, reverse=True)
+    baz_desen = "|".join(re.escape(b) for b in bazlar)
+    tum_re = re.compile(rf"(?<!\w)(?:{baz_desen})(?:'([a-zçğıöşü]+))?(?!\w)")
+
+    yuzey_ek_harita: dict[str, str | None] = {}
+    for g in terim_bilgi.get("gecisler", []):
+        if g.get("yuzey"):
+            yuzey_ek_harita[g["yuzey"]] = g.get("ek")
+    if terim_bilgi.get("yuzey") and terim_bilgi["yuzey"] not in yuzey_ek_harita:
+        yuzey_ek_harita[terim_bilgi["yuzey"]] = terim_bilgi.get("ek")
+
+    eslesmeler: list[tuple[int, int, str, str | None]] = []
+    for m in tum_re.finditer(metin):
+        if korunan_araliklar and _aralik_cakisir_mi(m.start(), m.end(), korunan_araliklar):
+            continue
+        if tire_koruma and m.end() < len(metin) and metin[m.end()] == "-" and (m.end() + 1 < len(metin) and metin[m.end() + 1].isalnum()):
+            continue
+        temiz_bicim = m.group(0)
+        ek_str = m.group(1)
+        if temiz_bicim in yuzey_ek_harita:
+            ek = yuzey_ek_harita[temiz_bicim]
+        elif ek_str:
+            ek = None
+            ek_kucuk = tr_lower(ek_str)
+            for k in GECERLI_EKLER:
+                if ek_olustur(ok, k, iyelik=iyelik) == ek_kucuk:
+                    ek = k
+                    break
+            if ek is None:
+                continue
+        else:
+            ek = None
+        eslesmeler.append((m.start(), m.end(), temiz_bicim, ek))
+
+    if not eslesmeler:
+        return metin, None
+
+    n = len(eslesmeler)
+    if zorunlu_duyulan is not None:
+        mod = "ayni"
+    elif n == 1:
+        mod = "ayni"
+    elif mod_zorla in ("ayni", "farkli", "kismi_dogru"):
+        mod = mod_zorla
+    elif tum_gecisler_zorla:
+        mod = "ayni" if rng.random() < 0.72 else "farkli"
+    else:
+        r = rng.random()
+        if r < 0.65:
+            mod = "ayni"
+        elif r < 0.90:
+            mod = "farkli"
+        else:
+            mod = "kismi_dogru"
+
+    secimler: list[str | None]
+    if mod == "ayni":
+        if tercih_index is not None:
+            tek = duyulan_liste[tercih_index % len(duyulan_liste)]
+        else:
+            tek = rng.choice(duyulan_liste)
+        secimler = [tek] * n
+    elif mod == "farkli":
+        benzersiz_duyulan: list[str] = []
+        gorulen_d: set[str] = set()
+        for d in duyulan_liste:
+            dk = tr_lower(d)
+            if dk not in gorulen_d:
+                gorulen_d.add(dk)
+                benzersiz_duyulan.append(d)
+        if len(benzersiz_duyulan) < 2:
+            mod = "ayni"
+            secimler = [benzersiz_duyulan[0]] * n
+        else:
+            if tercih_index is not None:
+                birinci = benzersiz_duyulan[tercih_index % len(benzersiz_duyulan)]
+                digerleri = [x for x in benzersiz_duyulan if x != birinci]
+                ikinci = rng.choice(digerleri)
+                secimler = [birinci, ikinci]
+            else:
+                secimler = list(rng.sample(benzersiz_duyulan, k=2))
+            for _ in range(n - 2):
+                secimler.append(rng.choice(benzersiz_duyulan))
+            rng.shuffle(secimler)
+    else:  # kismi_dogru
+        bozulacak_adet = rng.randint(1, n - 1)
+        bozulacak_idx = set(rng.sample(range(n), k=bozulacak_adet))
+        ana_duyulan = (
+            duyulan_liste[tercih_index % len(duyulan_liste)]
+            if tercih_index is not None
+            else rng.choice(duyulan_liste)
+        )
+        farkli_karistir = len(duyulan_liste) >= 2 and rng.random() < 0.25
+        secimler = []
+        for idx in range(n):
+            if idx in bozulacak_idx:
+                secimler.append(rng.choice(duyulan_liste) if farkli_karistir else ana_duyulan)
+            else:
+                secimler.append(None)
+
+    kesme_tercih = whisper_kullan and (rng.random() < 0.65)
+    parcalar: list[str] = []
+    son_pos = 0
+    gecis_kayitlari: list[dict[str, Any]] = []
+    duyulanlar_benzersiz: list[str] = []
+    duyulanlar_set: set[str] = set()
+
+    for (bas, bit, temiz_bicim, ek), secilen_d in zip(eslesmeler, secimler):
+        parcalar.append(metin[son_pos:bas])
+        cumle_basi = _cumle_basinda_mi(metin, bas)
+        if secilen_d is None:
+            parcalar.append(temiz_bicim)
+            gecis_kayitlari.append(
+                {
+                    "temiz_bicim": temiz_bicim,
+                    "ek": ek,
+                    "bozuldu": False,
+                    "duyulan": None,
+                    "duyulan_bicim": temiz_bicim,
+                    "duyulan_bicim_temel": temiz_bicim,
+                    "cumle_basi": cumle_basi,
+                    "duyulma_kaynagi": "whisper" if whisper_kullan else "normal",
+                }
+            )
+        else:
+            ham_bicim, temel_bicim = _duyulan_yuzey_olustur_v15(
+                secilen_d,
+                terim_bilgi,
+                ek,
+                iyelik,
+                cumle_basi,
+                whisper_kaynak=whisper_kullan,
+                kesme_tercih=kesme_tercih,
+            )
+            if ham_harf_tercih == "buyuk":
+                parca_w = temel_bicim.split()
+                if len(parca_w) >= 2 and rng.random() < 0.50:
+                    # İlk 2 kelime baş harfi büyük ("Yıldız Harita üç de") veya tamamı baş harfi büyük
+                    sinir_w = 2 if (len(parca_w) >= 3 and rng.random() < 0.55) else len(parca_w)
+                    ham_bicim = " ".join(
+                        (tr_capitalize(p) if wi < sinir_w else p) for wi, p in enumerate(parca_w)
+                    )
+                else:
+                    ham_bicim = tr_capitalize(temel_bicim)
+            elif ham_harf_tercih == "kucuk":
+                kucuk_temel = tr_lower(temel_bicim)
+                if cumle_basi and rng.random() < 0.60:
+                    ham_bicim = tr_capitalize(kucuk_temel)
+                else:
+                    ham_bicim = kucuk_temel
+            parcalar.append(ham_bicim)
+            if tr_lower(secilen_d) not in duyulanlar_set:
+                duyulanlar_set.add(tr_lower(secilen_d))
+                duyulanlar_benzersiz.append(secilen_d)
+            gecis_kayitlari.append(
+                {
+                    "temiz_bicim": temiz_bicim,
+                    "ek": ek,
+                    "bozuldu": True,
+                    "duyulan": secilen_d,
+                    "duyulan_bicim": ham_bicim,
+                    "duyulan_bicim_temel": temel_bicim,
+                    "cumle_basi": cumle_basi,
+                    "duyulma_kaynagi": "whisper" if whisper_kullan else "normal",
+                }
+            )
+        son_pos = bit
+
+    parcalar.append(metin[son_pos:])
+    yeni_metin = "".join(parcalar)
+
+    ilk_bozulan = next((g for g in gecis_kayitlari if g["bozuldu"]), None)
+    if ilk_bozulan is None:
+        return metin, None
+
+    return yeni_metin, {
+        "tur": "terim_duyulma",
+        "terim": terim,
+        "terim_turu": terim_bilgi.get("tur"),
+        "ek": ilk_bozulan["ek"],
+        "temiz_bicim": ilk_bozulan["temiz_bicim"],
+        "duyulan": ilk_bozulan["duyulan"],
+        "duyulan_bicim": ilk_bozulan["duyulan_bicim"],
+        "dagilim_modu": mod,
+        "duyulanlar": duyulanlar_benzersiz,
+        "duyulma_kaynagi": "whisper" if whisper_kullan else "normal",
+        "gecisler": gecis_kayitlari,
+    }
+
+
 # --- ASR biçim bozmaları ---
 
 def _asr_kesme_atma(metin: str, rng: random.Random) -> tuple[str, dict[str, Any] | None]:
@@ -5573,6 +7028,7 @@ def _asr_yanlis_noktalama(
     *,
     v11: bool = False,
     yasak_araliklar: Sequence[tuple[int, int]] | None = None,
+    v16: bool = False,
 ) -> tuple[str, dict[str, Any] | None]:
     # İki normal kelime arasına yanlış nokta veya virgül koy (ASR duraksaması gibi)
     eslesmeler = [
@@ -5592,11 +7048,18 @@ def _asr_yanlis_noktalama(
         return metin, None
     m = rng.choice(eslesmeler)
     w1, w2 = m.group(1), m.group(2)
-    isaret = rng.choice([".", ","])
-    w2_yeni = tr_capitalize(w2) if isaret == "." and rng.random() < 0.6 else w2
+    if v16:
+        isaret = "." if rng.random() < 0.62 else ","
+        w2_yeni = tr_capitalize(w2) if isaret == "." and rng.random() < 0.85 else w2
+    else:
+        isaret = rng.choice([".", ","])
+        w2_yeni = tr_capitalize(w2) if isaret == "." and rng.random() < 0.6 else w2
     yeni_parca = f"{w1}{isaret} {w2_yeni}"
     yeni = metin[: m.start()] + yeni_parca + metin[m.end() :]
-    return yeni, {"tur": "asr_bicim", "alt_tur": "yanlis_noktalama", "eklenen": isaret}
+    kayit: dict[str, Any] = {"tur": "asr_bicim", "alt_tur": "yanlis_noktalama", "eklenen": isaret}
+    if v16 and isaret == ".":
+        kayit["_parca"] = yeni_parca
+    return yeni, kayit
 
 
 def _asr_buyuk_harf_kucultme(metin: str, rng: random.Random) -> tuple[str, dict[str, Any] | None]:
@@ -5621,6 +7084,299 @@ def _asr_buyuk_harf_kucultme(metin: str, rng: random.Random) -> tuple[str, dict[
     if yeni == metin:
         return metin, None
     return yeni, {"tur": "asr_bicim", "alt_tur": "buyuk_harf_kucultme", "mod": mod}
+
+
+WHISPER_DOLGU_PARCALARI = [
+    "Yani.",
+    "Neyse.",
+    "İşte.",
+    "Şey.",
+    "Öyle.",
+]
+
+
+def _asr_kesme_atma_v15(
+    metin: str,
+    rng: random.Random,
+    *,
+    yasak_araliklar: Sequence[tuple[int, int]] | None = None,
+) -> tuple[str, dict[str, Any] | None]:
+    """v1.5 kesme atma: Whisper duyulan kesmeli biçimleri (`Jemini'ye`, `Gugle'a`) koruyabilir."""
+    kalip = re.compile(
+        r"((?:[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9.\-]+\s+)*[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]+)'([a-zçğıöşü]+)"
+    )
+    eslesmeler = [
+        m
+        for m in kalip.finditer(metin)
+        if not (yasak_araliklar and _aralik_cakisir_mi(m.start(), m.end(), yasak_araliklar))
+    ]
+    if not eslesmeler:
+        return metin, None
+    degisen: list[str] = []
+    parcalar: list[str] = []
+    son = 0
+    for m in eslesmeler:
+        parcalar.append(metin[son : m.start()])
+        govde, ek = m.group(1), m.group(2)
+        birlesik = f"{govde}{ek}"
+        if rng.random() < 0.65:
+            birlesik = tr_lower(birlesik)
+        degisen.append(f"{m.group(0)}->{birlesik}")
+        parcalar.append(birlesik)
+        son = m.end()
+    parcalar.append(metin[son:])
+    yeni = "".join(parcalar)
+    if yeni == metin:
+        return metin, None
+    return yeni, {"tur": "asr_bicim", "alt_tur": "kesme_atma", "degisen": degisen}
+
+
+def _asr_whisper_parca(
+    metin: str,
+    rng: random.Random,
+    *,
+    bolunmez_araliklar: Sequence[tuple[int, int]] | None = None,
+) -> tuple[str, dict[str, Any] | None]:
+    """v1.5 Whisper parça gürültüsü: 2–8 kelimelik parçalara böl, cümle ortasına '. Büyük' ve tek kelimelik dolgu parçaları ekle.
+
+    Gerçek cümle sonlarını (., ?, !) bozmaz; soru işaretlerini korur.
+    """
+    tokenlar = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", metin)]
+    n = len(tokenlar)
+    if n < 4:
+        return metin, None
+
+    def _sinir_bolunmez_mi(b_idx: int) -> bool:
+        if not bolunmez_araliklar or b_idx < 0 or b_idx >= n - 1:
+            return False
+        ara_bas = tokenlar[b_idx][1]
+        ara_bit = tokenlar[b_idx + 1][0]
+        for a_bas, a_bit in bolunmez_araliklar:
+            if a_bas < ara_bas and ara_bit < a_bit:
+                return True
+        return False
+
+    def _nokta_konulabilir_mi(b_idx: int) -> bool:
+        if b_idx < 0 or b_idx >= n - 1:
+            return False
+        if _sinir_bolunmez_mi(b_idx):
+            return False
+        tok = tokenlar[b_idx][2]
+        if not tok:
+            return False
+        if tok[-1] in ".?!:;\"'(-–—":
+            return False
+        temiz_tok = re.sub(r"[^A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]", "", tok)
+        if len(temiz_tok) < 2:
+            return False
+        sonraki = tokenlar[b_idx + 1][2]
+        if not sonraki or not sonraki[0].isalpha():
+            return False
+        return True
+
+    def _dolgu_sec(sol_tok: str | None, sag_tok: str | None) -> str | None:
+        sol_k = tr_lower(re.sub(r"[^\wçğıöşü]", "", sol_tok or ""))
+        sag_k = tr_lower(re.sub(r"[^\wçğıöşü]", "", sag_tok or ""))
+        if sol_k in _SEY_ONCESI_YASAK:
+            return None
+        adaylar = [
+            d
+            for d in WHISPER_DOLGU_PARCALARI
+            if tr_lower(d[:-1]) not in {sol_k, sag_k}
+        ]
+        return rng.choice(adaylar) if adaylar else None
+
+    # 2–8 kelimelik parça sınırlarını seç
+    sinirlar: list[int] = []
+    idx = 0
+    while idx < n - 1:
+        uzunluk = rng.randint(2, 8)
+        b = min(n - 1, idx + uzunluk - 1)
+        if b >= n - 1:
+            break
+        kaydir = 0
+        while b < n - 1 and _sinir_bolunmez_mi(b) and kaydir < 3:
+            b += 1
+            kaydir += 1
+        if b >= n - 1:
+            break
+        if not _sinir_bolunmez_mi(b):
+            sinirlar.append(b)
+        idx = b + 1
+
+    kelimeler = [t[2] for t in tokenlar]
+    araya_dolgu: dict[int, str] = {}
+    eklenen_dolgular: list[str] = []
+    bolunen_sinir = 0
+
+    for b in sinirlar:
+        sol = kelimeler[b]
+        sag = kelimeler[b + 1]
+        if sol[-1] in ".?!":
+            # Gerçek cümle sonunu (özellikle ? ve !) koru; arada tek kelimelik dolgu parçası ekle
+            if len(eklenen_dolgular) < 4 and rng.random() < 0.25:
+                d = _dolgu_sec(sol, sag)
+                if d:
+                    araya_dolgu[b] = d
+                    eklenen_dolgular.append(d)
+        elif _nokta_konulabilir_mi(b) and rng.random() < 0.68:
+            if sol.endswith(","):
+                kelimeler[b] = sol[:-1] + "."
+            else:
+                kelimeler[b] = sol + "."
+            if sag and sag[0].isalpha() and not _camel_veya_kisaltma_mi(sag):
+                kelimeler[b + 1] = tr_capitalize(sag)
+            bolunen_sinir += 1
+            if len(eklenen_dolgular) < 4 and rng.random() < 0.24:
+                d = _dolgu_sec(sol, sag)
+                if d:
+                    araya_dolgu[b] = d
+                    eklenen_dolgular.append(d)
+
+    # En az bir cümle ortası '. Büyük' sınırı oluşmasını garanti et
+    if bolunen_sinir == 0:
+        uygun_sinirlar = [b for b in range(1, n - 1) if _nokta_konulabilir_mi(b)]
+        if uygun_sinirlar:
+            b = rng.choice(uygun_sinirlar)
+            sol = kelimeler[b]
+            sag = kelimeler[b + 1]
+            kelimeler[b] = (sol[:-1] + ".") if sol.endswith(",") else (sol + ".")
+            if sag and sag[0].isalpha() and not _camel_veya_kisaltma_mi(sag):
+                kelimeler[b + 1] = tr_capitalize(sag)
+            bolunen_sinir += 1
+            if not eklenen_dolgular and rng.random() < 0.45:
+                d = _dolgu_sec(sol, sag)
+                if d:
+                    araya_dolgu[b] = d
+                    eklenen_dolgular.append(d)
+
+    # Başta tek kelimelik dolgu parçası (~%32, ör. "Yani. Bizim model. İyi bence.")
+    bas_dolgu: str | None = None
+    if rng.random() < 0.32 or (not eklenen_dolgular and rng.random() < 0.50):
+        bas_dolgu = _dolgu_sec(None, kelimeler[0])
+        if bas_dolgu:
+            eklenen_dolgular.insert(0, bas_dolgu)
+            if kelimeler[0] and kelimeler[0][0].isalpha() and not _camel_veya_kisaltma_mi(kelimeler[0]):
+                kelimeler[0] = tr_capitalize(kelimeler[0])
+
+    if bolunen_sinir == 0 and not eklenen_dolgular:
+        return metin, None
+
+    cikti_parcalar: list[str] = []
+    if bas_dolgu:
+        cikti_parcalar.append(bas_dolgu)
+    for i, k in enumerate(kelimeler):
+        cikti_parcalar.append(k)
+        if i in araya_dolgu:
+            cikti_parcalar.append(araya_dolgu[i])
+
+    yeni = " ".join(cikti_parcalar)
+    if yeni == metin:
+        return metin, None
+    return yeni, {
+        "tur": "whisper_parca",
+        "bolunen_sinir": bolunen_sinir,
+        "dolgu_parca": eklenen_dolgular,
+        "parca_sayisi": len(sinirlar) + 1,
+    }
+
+
+TEK_KELIME_DOLGU_CUMLELERI = [
+    "Öyle.",
+    "Yani.",
+    "Neyse.",
+    "İşte.",
+    "Şey.",
+]
+
+
+def _tek_kelime_dolgu_cumlesi_uygula(
+    metin: str,
+    rng: random.Random,
+    *,
+    yasak_araliklar: Sequence[tuple[int, int]] | None = None,
+    uzun_paragraf: bool = False,
+) -> tuple[str, dict[str, Any] | None]:
+    """v1.6 temiz tek kelimelik dolgu cümlesi: yalnızca gerçek cümle sınırlarına 1 veya 2 kez ekler.
+
+    Hiçbir gerçek cümlenin ortasına nokta koymaz, hiçbir virgülü noktaya çevirmez, soru işaretlerini bozmaz.
+    """
+    if not metin or len(metin.split()) < 3:
+        return metin, None
+
+    ilk_m = re.match(r"^\s*(\S+)", metin)
+    if not ilk_m:
+        return metin, None
+
+    adaylar: list[tuple[str, int, str | None, str | None]] = [
+        ("bas", 0, None, ilk_m.group(1))
+    ]
+
+    for m in re.finditer(r"(\S+)(?<!\d)([.?!])(\s+)(\S+)", metin):
+        nokta_pos = m.start(2)
+        if yasak_araliklar and _aralik_cakisir_mi(nokta_pos, m.end(3), yasak_araliklar):
+            continue
+        sol_tok = m.group(1)
+        sag_tok = m.group(4)
+        sol_harf = re.sub(r"[^A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]", "", sol_tok)
+        if len(sol_harf) < 2:
+            continue
+        adaylar.append(("cumle_arasi", m.end(2), sol_tok, sag_tok))
+
+    if not adaylar:
+        return metin, None
+
+    if len(adaylar) >= 2 and rng.random() < (0.52 if uzun_paragraf else 0.38):
+        hedef_adet = 2
+    else:
+        hedef_adet = 1
+
+    if hedef_adet == 1:
+        if len(adaylar) > 1 and rng.random() < 0.60:
+            secilen_adaylar = [rng.choice(adaylar[1:])]
+        else:
+            secilen_adaylar = [adaylar[0]]
+    else:
+        secilen_adaylar = rng.sample(adaylar, k=2)
+
+    secilen_adaylar.sort(key=lambda x: x[1])
+
+    def _dolgu_sec(sol_tok: str | None, sag_tok: str | None, kullanilan: set[str]) -> str | None:
+        sol_k = tr_lower(re.sub(r"[^\wçğıöşü]", "", sol_tok or ""))
+        sag_k = tr_lower(re.sub(r"[^\wçğıöşü]", "", sag_tok or ""))
+        aday_d = [
+            d
+            for d in TEK_KELIME_DOLGU_CUMLELERI
+            if tr_lower(d[:-1]) not in {sol_k, sag_k}
+            and not (d == "Şey." and (sol_k in _SEY_ONCESI_YASAK or sag_k == "şey"))
+        ]
+        tercih = [d for d in aday_d if d not in kullanilan]
+        havuz_d = tercih if tercih else aday_d
+        return rng.choice(havuz_d) if havuz_d else None
+
+    eklenenler: list[tuple[int, str, str]] = []
+    kullanilan_dolgular: set[str] = set()
+    for tur, ins_idx, sol_tok, sag_tok in secilen_adaylar:
+        d = _dolgu_sec(sol_tok, sag_tok, kullanilan_dolgular)
+        if d:
+            kullanilan_dolgular.add(d)
+            eklenenler.append((ins_idx, tur, d))
+
+    if not eklenenler:
+        return metin, None
+
+    yeni = metin
+    for ins_idx, tur, d in reversed(eklenenler):
+        if tur == "bas":
+            yeni = f"{d} {yeni}"
+        else:
+            yeni = f"{yeni[:ins_idx]} {d}{yeni[ins_idx:]}"
+
+    return yeni, {
+        "tur": "tek_kelime_dolgu_cumlesi",
+        "eklenenler": [d for _, _, d in eklenenler],
+        "konumlar": [tur for _, tur, _ in eklenenler],
+    }
 
 
 def _bosluk_duzenle(metin: str) -> str:
@@ -5960,9 +7716,12 @@ def kirlet(
     if surum == "v1":
         return _kirlet_v1(temiz, kullanilan_terimler, rng, ayar)
 
-    v14 = surum == "v1.4"
-    v13 = surum in ("v1.3", "v1.4")
-    v12 = surum in ("v1.2", "v1.3", "v1.4")
+    v16 = surum == "v1.6"
+    v15_only = surum == "v1.5"
+    v15 = surum in ("v1.5", "v1.6")
+    v14 = surum in ("v1.4", "v1.5", "v1.6")
+    v13 = surum in ("v1.3", "v1.4", "v1.5", "v1.6")
+    v12 = surum in ("v1.2", "v1.3", "v1.4", "v1.5", "v1.6")
     korunan_metinler: list[str] = list(ayar.get("_korunan_metinler") or []) if v12 else []
 
     kelime_sayisi = len(temiz.split())
@@ -6066,7 +7825,118 @@ def kirlet(
 
     # Aşama 2: Terim duyulma (kullanılan terimler varsa)
     duyulan_uygulanan_terimler: list[str] = []
-    if v13:
+    whisper_duyulan_yuzeyler: list[str] = []
+    if v16:
+        aile_plani = ayar.get("_aile_plani")
+        aile_adlari = {u["terim"] for u in aile_plani["not_uyeleri"]} if aile_plani else set()
+        whisper_zorla = ayar.get("whisper_duyulma")
+        whisper_olasiligi = float(ayar.get("whisper_duyulma_olasiligi", 0.42))
+        aile_whisper_kaynak: bool | None = None
+        aile_duyulan_plani: dict[str, str] = {}
+        aile_ham_harf: str | None = None
+        if aile_plani:
+            if whisper_zorla is not None:
+                aile_whisper_kaynak = bool(whisper_zorla)
+            else:
+                aile_whisper_kaynak = rng.random() < whisper_olasiligi
+            aile_duyulan_plani = _aile_duyulan_plani_olustur(aile_plani, aile_whisper_kaynak, rng)
+            aile_plani["duyulan_plani"] = aile_duyulan_plani
+            aile_plani["whisper_kaynak"] = aile_whisper_kaynak
+            harf_rejimi = aile_plani.get("harf_rejimi")
+            if harf_rejimi == "not_kucuk_ham_buyuk":
+                aile_ham_harf = "buyuk"
+            elif harf_rejimi == "not_buyuk_ham_kucuk":
+                aile_ham_harf = "kucuk"
+
+        duyulma_olasiligi = ayar.get("terim_duyulma_olasiligi", 0.94 if agir else (0.91 if uzun_paragraf else 0.86))
+        mod_zorla = ayar.get("terim_duyulma_modu")
+        sirali_terimler = sorted(kullanilan_terimler, key=lambda item: len(item.get("terim", "")), reverse=True)
+        for t in sirali_terimler:
+            if not t.get("duyulan") and not t.get("duyulan_whisper"):
+                continue
+            aile_uyesi = t["terim"] in aile_adlari
+            etkin_olasilik = 1.0 if (aile_uyesi and float(duyulma_olasiligi) > 0.0) else float(duyulma_olasiligi)
+            if rng.random() < etkin_olasilik:
+                uzun_diger = [
+                    y
+                    for t2 in kullanilan_terimler
+                    if t2["terim"] != t["terim"] and len(t2["terim"]) > len(t["terim"])
+                    for y in _terim_yuzeyleri(t2)
+                ]
+                korunacak_liste = uzun_diger + list(duyulan_uygulanan_terimler)
+                diger_araliklar = _korunan_araliklar_bul(metin, korunacak_liste) if korunacak_liste else None
+                yeni_metin, kayit = _terim_duyulma_uygula_v15(
+                    metin,
+                    t,
+                    rng,
+                    mod_zorla=mod_zorla,
+                    korunan_araliklar=diger_araliklar,
+                    whisper_zorla=(aile_whisper_kaynak if aile_uyesi else whisper_zorla),
+                    whisper_olasiligi=whisper_olasiligi,
+                    tum_gecisler_zorla=aile_uyesi,
+                    zorunlu_duyulan=(aile_duyulan_plani.get(t["terim"]) if aile_uyesi else None),
+                    ham_harf_tercih=(aile_ham_harf if aile_uyesi else None),
+                    tire_koruma=True,
+                )
+                if kayit:
+                    metin = yeni_metin
+                    islemler.append(kayit)
+                    for g in kayit.get("gecisler", []):
+                        if g.get("bozuldu") and g.get("duyulan_bicim"):
+                            duyulan_uygulanan_terimler.append(g["duyulan_bicim"])
+                            if g.get("duyulma_kaynagi") == "whisper":
+                                whisper_duyulan_yuzeyler.append(g["duyulan_bicim"])
+    elif v15_only:
+        aile_plani = ayar.get("_aile_plani")
+        aile_adlari = {u["terim"] for u in aile_plani["not_uyeleri"]} if aile_plani else set()
+        whisper_zorla = ayar.get("whisper_duyulma")
+        whisper_olasiligi = float(ayar.get("whisper_duyulma_olasiligi", 0.42))
+        aile_whisper_kaynak: bool | None = None
+        aile_tercih_idx: int | None = None
+        if aile_plani:
+            if whisper_zorla is not None:
+                aile_whisper_kaynak = bool(whisper_zorla)
+            else:
+                aile_whisper_kaynak = rng.random() < whisper_olasiligi
+            aile_tercih_idx = rng.randint(0, 2)
+
+        duyulma_olasiligi = ayar.get("terim_duyulma_olasiligi", 0.94 if agir else (0.91 if uzun_paragraf else 0.86))
+        mod_zorla = ayar.get("terim_duyulma_modu")
+        sirali_terimler = sorted(kullanilan_terimler, key=lambda item: len(item.get("terim", "")), reverse=True)
+        for t in sirali_terimler:
+            if not t.get("duyulan") and not t.get("duyulan_whisper"):
+                continue
+            aile_uyesi = t["terim"] in aile_adlari
+            etkin_olasilik = 1.0 if (aile_uyesi and float(duyulma_olasiligi) > 0.0) else float(duyulma_olasiligi)
+            if rng.random() < etkin_olasilik:
+                uzun_diger = [
+                    y
+                    for t2 in kullanilan_terimler
+                    if t2["terim"] != t["terim"] and len(t2["terim"]) > len(t["terim"])
+                    for y in _terim_yuzeyleri(t2)
+                ]
+                korunacak_liste = uzun_diger + list(duyulan_uygulanan_terimler)
+                diger_araliklar = _korunan_araliklar_bul(metin, korunacak_liste) if korunacak_liste else None
+                yeni_metin, kayit = _terim_duyulma_uygula_v15(
+                    metin,
+                    t,
+                    rng,
+                    mod_zorla=mod_zorla,
+                    korunan_araliklar=diger_araliklar,
+                    whisper_zorla=(aile_whisper_kaynak if aile_uyesi else whisper_zorla),
+                    whisper_olasiligi=whisper_olasiligi,
+                    tercih_index=(aile_tercih_idx if aile_uyesi else None),
+                    tum_gecisler_zorla=aile_uyesi,
+                )
+                if kayit:
+                    metin = yeni_metin
+                    islemler.append(kayit)
+                    for g in kayit.get("gecisler", []):
+                        if g.get("bozuldu") and g.get("duyulan_bicim"):
+                            duyulan_uygulanan_terimler.append(g["duyulan_bicim"])
+                            if g.get("duyulma_kaynagi") == "whisper":
+                                whisper_duyulan_yuzeyler.append(g["duyulan_bicim"])
+    elif v13:
         duyulma_olasiligi = ayar.get("terim_duyulma_olasiligi", 0.9 if agir else (0.85 if uzun_paragraf else 0.75))
         mod_zorla = ayar.get("terim_duyulma_modu")
         sirali_terimler = sorted(kullanilan_terimler, key=lambda item: len(item.get("terim", "")), reverse=True)
@@ -6165,14 +8035,84 @@ def kirlet(
             metin = yeni_metin
             islemler.append(kayit)
 
-    # Aşama 4: Seyrek tamamı büyük harf (%2) + ASR biçim bozmaları
+    # Aşama 4: Seyrek tamamı büyük harf (%2) + ASR biçim bozmaları (+ v1.5 whisper_parca / v1.6 tek_kelime_dolgu_cumlesi)
+    whisper_parca_uygula = False
+    if v15_only:
+        if "whisper_parca" in ayar and ayar["whisper_parca"] is not None:
+            whisper_parca_uygula = bool(ayar["whisper_parca"])
+        else:
+            wp_olasilik = float(ayar.get("whisper_parca_olasiligi", 0.35 if uzun_paragraf else 0.18))
+            whisper_parca_uygula = rng.random() < wp_olasilik
+
     if "buyuk_harf" in ayar and ayar["buyuk_harf"] is not None:
         buyuk_harf_uygula = bool(ayar["buyuk_harf"])
+    elif whisper_parca_uygula:
+        buyuk_harf_uygula = False
     else:
         buyuk_harf_uygula = rng.random() < float(ayar.get("buyuk_harf_olasiligi", 0.022))
 
-    if v12:
-        asr_fonksiyonlari: list[tuple[str, Any]] = [
+    if v16:
+        def _whisper_kesme_yasaklari_v16(guncel_m: str) -> list[tuple[int, int]]:
+            if not whisper_duyulan_yuzeyler:
+                return []
+            return _korunan_araliklar_bul(guncel_m, whisper_duyulan_yuzeyler)
+
+        asr_fonksiyonlari = [
+            ("kesme_atma", lambda m, r: _asr_kesme_atma_v15(m, r, yasak_araliklar=_whisper_kesme_yasaklari_v16(m))),
+            ("de_da_bitistirme", lambda m, r: _asr_de_da_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+            ("ki_bitistirme", lambda m, r: _asr_ki_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+            ("mi_bitistirme", lambda m, r: _asr_mi_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+            ("sapka_dusmesi", _asr_sapka_dusmesi),
+            ("asr_ses_hatasi", lambda m, r: _asr_ses_hatasi(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+            ("yanlis_noktalama", lambda m, r: _asr_yanlis_noktalama(m, r, v11=True, yasak_araliklar=_guncel_yasaklar(), v16=True)),
+            ("noktalama_silme", _asr_noktalama_silme),
+        ]
+        if not buyuk_harf_uygula:
+            asr_fonksiyonlari.append(("buyuk_harf_kucultme", _asr_buyuk_harf_kucultme))
+        genel_say = 2 if buyuk_harf_uygula else 3
+        ozel_asr = asr_fonksiyonlari[:-genel_say]
+        genel_asr = asr_fonksiyonlari[-genel_say:]
+        rng.shuffle(ozel_asr)
+        rng.shuffle(genel_asr)
+        sirali_asr = ozel_asr + genel_asr
+    elif v15_only:
+        def _whisper_kesme_yasaklari(guncel_m: str) -> list[tuple[int, int]]:
+            if not whisper_duyulan_yuzeyler:
+                return []
+            return _korunan_araliklar_bul(guncel_m, whisper_duyulan_yuzeyler)
+
+        if whisper_parca_uygula:
+            asr_fonksiyonlari = [
+                ("kesme_atma", lambda m, r: _asr_kesme_atma_v15(m, r, yasak_araliklar=_whisper_kesme_yasaklari(m))),
+                ("de_da_bitistirme", lambda m, r: _asr_de_da_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("ki_bitistirme", lambda m, r: _asr_ki_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("mi_bitistirme", lambda m, r: _asr_mi_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("sapka_dusmesi", _asr_sapka_dusmesi),
+                ("asr_ses_hatasi", lambda m, r: _asr_ses_hatasi(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+            ]
+            rng.shuffle(asr_fonksiyonlari)
+            sirali_asr = asr_fonksiyonlari
+        else:
+            asr_fonksiyonlari = [
+                ("kesme_atma", lambda m, r: _asr_kesme_atma_v15(m, r, yasak_araliklar=_whisper_kesme_yasaklari(m))),
+                ("de_da_bitistirme", lambda m, r: _asr_de_da_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("ki_bitistirme", lambda m, r: _asr_ki_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("mi_bitistirme", lambda m, r: _asr_mi_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("sapka_dusmesi", _asr_sapka_dusmesi),
+                ("asr_ses_hatasi", lambda m, r: _asr_ses_hatasi(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("yanlis_noktalama", lambda m, r: _asr_yanlis_noktalama(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
+                ("noktalama_silme", _asr_noktalama_silme),
+            ]
+            if not buyuk_harf_uygula:
+                asr_fonksiyonlari.append(("buyuk_harf_kucultme", _asr_buyuk_harf_kucultme))
+            genel_say = 2 if buyuk_harf_uygula else 3
+            ozel_asr = asr_fonksiyonlari[:-genel_say]
+            genel_asr = asr_fonksiyonlari[-genel_say:]
+            rng.shuffle(ozel_asr)
+            rng.shuffle(genel_asr)
+            sirali_asr = ozel_asr + genel_asr
+    elif v12:
+        asr_fonksiyonlari = [
             ("kesme_atma", _asr_kesme_atma),
             ("de_da_bitistirme", lambda m, r: _asr_de_da_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
             ("ki_bitistirme", lambda m, r: _asr_ki_bitistirme(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
@@ -6182,6 +8122,14 @@ def kirlet(
             ("yanlis_noktalama", lambda m, r: _asr_yanlis_noktalama(m, r, v11=True, yasak_araliklar=_guncel_yasaklar())),
             ("noktalama_silme", _asr_noktalama_silme),
         ]
+        if not buyuk_harf_uygula:
+            asr_fonksiyonlari.append(("buyuk_harf_kucultme", _asr_buyuk_harf_kucultme))
+        genel_say = 2 if buyuk_harf_uygula else 3
+        ozel_asr = asr_fonksiyonlari[:-genel_say]
+        genel_asr = asr_fonksiyonlari[-genel_say:]
+        rng.shuffle(ozel_asr)
+        rng.shuffle(genel_asr)
+        sirali_asr = ozel_asr + genel_asr
     else:
         asr_fonksiyonlari = [
             ("kesme_atma", _asr_kesme_atma),
@@ -6193,23 +8141,27 @@ def kirlet(
             ("yanlis_noktalama", lambda m, r: _asr_yanlis_noktalama(m, r, v11=True)),
             ("noktalama_silme", _asr_noktalama_silme),
         ]
-    if not buyuk_harf_uygula:
-        asr_fonksiyonlari.append(("buyuk_harf_kucultme", _asr_buyuk_harf_kucultme))
+        if not buyuk_harf_uygula:
+            asr_fonksiyonlari.append(("buyuk_harf_kucultme", _asr_buyuk_harf_kucultme))
+        genel_say = 2 if buyuk_harf_uygula else 3
+        ozel_asr = asr_fonksiyonlari[:-genel_say]
+        genel_asr = asr_fonksiyonlari[-genel_say:]
+        rng.shuffle(ozel_asr)
+        rng.shuffle(genel_asr)
+        sirali_asr = ozel_asr + genel_asr
 
-    genel_say = 2 if buyuk_harf_uygula else 3
-    ozel_asr = asr_fonksiyonlari[:-genel_say]
-    genel_asr = asr_fonksiyonlari[-genel_say:]
-    rng.shuffle(ozel_asr)
-    rng.shuffle(genel_asr)
-    sirali_asr = ozel_asr + genel_asr
-
-    asr_hedef = max(1, hedef_islem - len(islemler) - (1 if buyuk_harf_uygula else 0))
+    asr_hedef = max(1, hedef_islem - len(islemler) - (1 if buyuk_harf_uygula else 0) - (1 if whisper_parca_uygula else 0))
     uygulanan_asr = 0
+    yanlis_nokta_parcalari: list[str] = []
     for _, fn in sirali_asr:
         if uygulanan_asr >= asr_hedef and not (agir and len(islemler) < 8):
             break
         yeni_metin, kayit = fn(metin, rng)
         if kayit:
+            if v16 and "_parca" in kayit:
+                parca_s = kayit.pop("_parca")
+                if parca_s:
+                    yanlis_nokta_parcalari.append(parca_s)
             metin = yeni_metin
             islemler.append(kayit)
             uygulanan_asr += 1
@@ -6240,6 +8192,67 @@ def kirlet(
                 elif tr_lower(v_metin) in metin:
                     metin = metin.replace(tr_lower(v_metin), tr_lower(virgulsuz), 1)
 
+    # v1.5 Whisper parça gürültüsü (v1.6'da kesinlikle çağrılmaz)
+    if v15_only and whisper_parca_uygula:
+        bolunmez_metinler: list[str] = []
+        for s_yuzey in duyulan_uygulanan_terimler:
+            if " " in s_yuzey:
+                bolunmez_metinler.append(s_yuzey)
+        for t in kullanilan_terimler:
+            for s_yuzey in _terim_yuzeyleri(t):
+                if " " in s_yuzey:
+                    bolunmez_metinler.append(s_yuzey)
+        for v_metin in ayar.get("_vurgu_metinler") or []:
+            if v_metin:
+                bolunmez_metinler.append(v_metin)
+                bolunmez_metinler.append(v_metin.replace(", ", " "))
+        for i in islemler:
+            if i["tur"] in KENDINI_DUZELTME_TURLERI:
+                if isinstance(i.get("yanlis"), str) and " " in i["yanlis"]:
+                    bolunmez_metinler.append(i["yanlis"])
+                for ynl in i.get("yanlislar", []):
+                    if isinstance(ynl, str) and " " in ynl:
+                        bolunmez_metinler.append(ynl)
+        bolunmez_araliklar = _korunan_araliklar_bul(metin, bolunmez_metinler)
+        bolunmez_araliklar.extend(_sey_korunan_araliklar(metin))
+        bolunmez_araliklar.extend(_anlamli_isaret_araliklari(metin, haric_araliklar=bolunmez_araliklar))
+        yeni_metin, wp_kayit = _asr_whisper_parca(metin, rng, bolunmez_araliklar=bolunmez_araliklar)
+        if wp_kayit:
+            metin = yeni_metin
+            islemler.append(wp_kayit)
+
+    # v1.6 temiz tek kelimelik dolgu cümlesi (yalnızca gerçek cümle sınırlarına 1–2 kez; buyuk_harf değilse)
+    if v16 and not buyuk_harf_uygula:
+        if "tek_kelime_dolgu_cumlesi" in ayar and ayar["tek_kelime_dolgu_cumlesi"] is not None:
+            tkdc_uygula = bool(ayar["tek_kelime_dolgu_cumlesi"])
+        else:
+            tkdc_olasilik = float(ayar.get("tek_kelime_dolgu_olasiligi", 0.155 if uzun_paragraf else 0.11))
+            tkdc_uygula = rng.random() < tkdc_olasilik
+        if tkdc_uygula:
+            tkdc_yasak_metinler: list[str] = list(yanlis_nokta_parcalari)
+            if korunan_metinler:
+                tkdc_yasak_metinler.extend(korunan_metinler)
+            for i in islemler:
+                if i["tur"] in KENDINI_DUZELTME_TURLERI and i.get("eklenen"):
+                    tkdc_yasak_metinler.append(i["eklenen"])
+            tkdc_yasaklar = _korunan_araliklar_bul(metin, tkdc_yasak_metinler)
+            metin_k = tr_lower(metin)
+            for ym in tkdc_yasak_metinler:
+                yk = tr_lower(ym).strip()
+                if not yk:
+                    continue
+                for m_y in re.finditer(re.escape(yk), metin_k):
+                    tkdc_yasaklar.append((m_y.start(), m_y.end()))
+            yeni_metin, tkdc_kayit = _tek_kelime_dolgu_cumlesi_uygula(
+                metin,
+                rng,
+                yasak_araliklar=tkdc_yasaklar,
+                uzun_paragraf=uzun_paragraf,
+            )
+            if tkdc_kayit:
+                metin = yeni_metin
+                islemler.append(tkdc_kayit)
+
     metin = _bosluk_duzenle(metin)
     if buyuk_harf_uygula:
         metin = tr_upper(metin)
@@ -6257,6 +8270,8 @@ def _tekil_not_satiri(
     rng: random.Random,
     *,
     duyulan_ipuclari: Sequence[str] | None = None,
+    v15: bool = False,
+    not_harf_tercih: str | None = None,
 ) -> str:
     """Tek bir terim için seçilen kalıpta doğal kullanıcı notu üretir."""
     terim = terim_bilgi["terim"]
@@ -6265,13 +8280,24 @@ def _tekil_not_satiri(
     tur_aciklama = TUR_ACIKLAMALARI.get(tur, "özel ad")
 
     duyulan = duyulan_ipucu
-    if not duyulan and terim_bilgi.get("duyulan"):
-        duyulan = rng.choice(terim_bilgi["duyulan"])
+    if not duyulan:
+        if v15 and terim_bilgi.get("duyulan_whisper") and rng.random() < 0.40:
+            duyulan = rng.choice(terim_bilgi["duyulan_whisper"])
+        elif terim_bilgi.get("duyulan"):
+            duyulan = rng.choice(terim_bilgi["duyulan"])
 
     # Ara sıra duyulanı baş harfi büyük göster (gerçek kullanıcı notları gibi)
     duyulan_goster = duyulan
-    if duyulan_goster and rng.random() < 0.4:
-        duyulan_goster = " ".join(tr_capitalize(p) for p in duyulan_goster.split())
+    if duyulan_goster:
+        if not_harf_tercih == "kucuk":
+            duyulan_goster = tr_lower(duyulan_goster)
+        elif not_harf_tercih == "buyuk":
+            if rng.random() < 0.65:
+                duyulan_goster = " ".join(tr_capitalize(p) for p in duyulan_goster.split())
+            else:
+                duyulan_goster = tr_capitalize(duyulan_goster)
+        elif rng.random() < 0.4:
+            duyulan_goster = " ".join(tr_capitalize(p) for p in duyulan_goster.split())
 
     if duyulan_goster:
         if kalip_no == 1:
@@ -6307,9 +8333,12 @@ def _tekil_not_satiri(
                 if d and tr_lower(d) != tr_lower(terim) and tr_lower(d) not in gorulen_b:
                     gorulen_b.add(tr_lower(d))
                     aday_bicimler.append(d)
+            havuz_kaynak = list(terim_bilgi.get("duyulan", []))
+            if v15:
+                havuz_kaynak.extend(terim_bilgi.get("duyulan_whisper", []))
             havuz_d = [
                 d
-                for d in terim_bilgi.get("duyulan", [])
+                for d in havuz_kaynak
                 if d and tr_lower(d) != tr_lower(terim) and tr_lower(d) not in gorulen_b
             ]
             rng.shuffle(havuz_d)
@@ -6358,9 +8387,13 @@ def _not_metni_olustur(
     rng: random.Random,
     *,
     v13: bool = False,
+    v15: bool = False,
+    v16: bool = False,
     uzun_paragraf: bool = False,
     coklu_duyulma_haritasi: dict[str, list[str]] | None = None,
     not_stili_zorla: str | None = None,
+    ic_ice_adlar: set[str] | None = None,
+    not_harf_haritasi: dict[str, str] | None = None,
 ) -> str:
     """En az 8 farklı biçim arasında çeşitlendirerek serbest kullanıcı notu oluşturur."""
     if not not_ogeleri:
@@ -6384,6 +8417,45 @@ def _not_metni_olustur(
         )
     elif not_stili_zorla:
         stil = not_stili_zorla
+    elif v16 and ic_ice_adlar:
+        # v1.6 iç içe notlarda %95 açık eşleme biçimleri (kısa/uzun önek eşlemesi net görünür; coklu_dersem dışı)
+        if rng.random() < 0.95:
+            stil = rng.choice(
+                [
+                    "tırnakli_dersem",
+                    "ok_isareti",
+                    "dedigim_sey",
+                    "duyarsan_dir",
+                    "esittir_liste",
+                    "mikrofon_sikayet",
+                    "karisik_serbest",
+                    "diye_cikarsa",
+                    "sade_dersem",
+                    "sade_dersem",
+                ]
+            )
+        else:
+            stil = "madde_yalniz_terim" if uzun_paragraf else rng.choice(["tek_satir_sozluk", "madde_yalniz_terim"])
+    elif v15 and ic_ice_adlar:
+        # İç içe notlarda çoğunlukla açık eşleme biçimleri (kısa/uzun önek eşlemesi net görünür)
+        if rng.random() < 0.88:
+            stil = rng.choice(
+                [
+                    "tırnakli_dersem",
+                    "ok_isareti",
+                    "dedigim_sey",
+                    "duyarsan_dir",
+                    "esittir_liste",
+                    "mikrofon_sikayet",
+                    "karisik_serbest",
+                    "diye_cikarsa",
+                    "coklu_dersem",
+                    "sade_dersem",
+                    "sade_dersem",
+                ]
+            )
+        else:
+            stil = "madde_yalniz_terim" if uzun_paragraf else rng.choice(["tek_satir_sozluk", "madde_yalniz_terim"])
     elif uzun_paragraf:
         # Uzun paragraflarda her terim ayrı satırda (3–6 satır)
         stil = rng.choice(
@@ -6456,18 +8528,24 @@ def _not_metni_olustur(
     satirlar: list[str] = []
     for t, duyulan_ipucu in not_ogeleri:
         ipuclari = (coklu_duyulma_haritasi or {}).get(t["terim"]) if v13 else None
+        aile_zorunlu_ipucu = bool(v15 and ic_ice_adlar and t["terim"] in ic_ice_adlar)
+        harf_t = (not_harf_haritasi or {}).get(t["terim"]) if v16 else None
         if v13 and stil in ("diye_cikarsa", "coklu_dersem", "sade_dersem"):
             gosterilecek_duyulan = duyulan_ipucu
             k_no = kalip_harita[stil]
-            if not_stili_zorla is None and stil != "coklu_dersem" and ipuclari and len(ipuclari) >= 2 and rng.random() < 0.35:
+            if v16 and aile_zorunlu_ipucu and k_no == 10:
+                k_no = 11
+            elif not_stili_zorla is None and stil != "coklu_dersem" and not (v16 and aile_zorunlu_ipucu) and ipuclari and len(ipuclari) >= 2 and rng.random() < 0.35:
                 k_no = 10
         else:
-            # Ara sıra duyulan biçimini gizleyip yalnız doğru terimi yaz
-            gosterilecek_duyulan = duyulan_ipucu if rng.random() < 0.72 else None
+            # Ara sıra duyulan biçimini gizleyip yalnız doğru terimi yaz (iç içe not aile üyelerinde ipucu hep görünür)
+            gosterilecek_duyulan = duyulan_ipucu if (aile_zorunlu_ipucu or rng.random() < 0.72) else None
             if stil == "karisik_serbest":
                 if v13:
-                    if ipuclari and len(ipuclari) >= 2 and rng.random() < 0.65:
+                    if ipuclari and len(ipuclari) >= 2 and not (v16 and aile_zorunlu_ipucu) and rng.random() < 0.65:
                         k_no = 10
+                    elif aile_zorunlu_ipucu:
+                        k_no = rng.choice([1, 2, 3, 4, 5, 6, 7, 9, 11] if v16 else [1, 2, 3, 4, 5, 6, 7, 9, 10, 11])
                     else:
                         k_no = rng.choice([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
                 else:
@@ -6476,7 +8554,17 @@ def _not_metni_olustur(
                 k_no = kalip_harita[stil]
                 if gosterilecek_duyulan is None and rng.random() < 0.35:
                     k_no = 8
-        satirlar.append(_tekil_not_satiri(t, gosterilecek_duyulan, k_no, rng, duyulan_ipuclari=ipuclari))
+        satirlar.append(
+            _tekil_not_satiri(
+                t,
+                gosterilecek_duyulan,
+                k_no,
+                rng,
+                duyulan_ipuclari=ipuclari,
+                v15=v15,
+                not_harf_tercih=harf_t,
+            )
+        )
     return "\n".join(satirlar)
 
 
@@ -6488,14 +8576,37 @@ def _sistem_mesaji_detay(
     duyulma_haritasi: dict[str, str] | None = None,
     mod_zorla: str | None = None,
     v13: bool = False,
+    v15: bool = False,
+    v16: bool = False,
     uzun_paragraf: bool = False,
     coklu_duyulma_haritasi: dict[str, list[str]] | None = None,
     temiz_metin: str | None = None,
     not_stili_zorla: str | None = None,
+    aile_plani: dict[str, Any] | None = None,
+    duyulma_kaynak_haritasi: dict[str, str] | None = None,
 ) -> tuple[str | None, dict[str, Any]]:
     """Sistem mesajını ve not meta bilgisini üretir."""
     if mod_zorla is not None:
         mod = mod_zorla
+    elif v15:
+        r = rng.random()
+        if aile_plani is not None:
+            if r < 0.94:
+                mod = "yonerge_ve_not"
+            elif r < 0.97:
+                mod = "yalniz_yonerge"
+            else:
+                mod = "yok"
+        elif uzun_paragraf:
+            if duyulma_haritasi:
+                mod = "yonerge_ve_not" if r < 0.88 else ("yalniz_yonerge" if r < 0.94 else "yok")
+            else:
+                mod = "yonerge_ve_not" if r < 0.76 else ("yalniz_yonerge" if r < 0.89 else "yok")
+        else:
+            if duyulma_haritasi:
+                mod = "yonerge_ve_not" if r < 0.72 else ("yalniz_yonerge" if r < 0.88 else "yok")
+            else:
+                mod = "yonerge_ve_not" if r < 0.46 else ("yalniz_yonerge" if r < 0.77 else "yok")
     elif v13 and uzun_paragraf:
         r = rng.random()
         if r < 0.80:
@@ -6541,23 +8652,84 @@ def _sistem_mesaji_detay(
 
     not_ogeleri: list[tuple[dict[str, Any], str | None]] = []
     nottaki_adlar: list[str] = []
+    celdirici_adlar: list[str] = []
+    ic_ice_adlar: set[str] = set()
+    not_harf_haritasi: dict[str, str] = {}
+
+    if v16 and aile_plani is not None:
+        temiz_kucuk_kontrol = tr_lower(temiz_metin) if temiz_metin else ""
+        duyulan_plani = aile_plani.get("duyulan_plani")
+        if not duyulan_plani:
+            w_kaynak = bool(aile_plani.get("whisper_kaynak", rng.random() < 0.42))
+            duyulan_plani = _aile_duyulan_plani_olustur(aile_plani, w_kaynak, rng)
+            aile_plani["duyulan_plani"] = duyulan_plani
+            aile_plani["whisper_kaynak"] = w_kaynak
+        harf_rejimi = aile_plani.get("harf_rejimi")
+        if harf_rejimi == "not_kucuk_ham_buyuk":
+            aile_not_harf = "kucuk"
+        elif harf_rejimi == "not_buyuk_ham_kucuk":
+            aile_not_harf = "buyuk"
+        else:
+            aile_not_harf = "buyuk" if aile_plani.get("whisper_kaynak") else "kucuk"
+        for u in aile_plani["not_uyeleri"]:
+            ad = u["terim"]
+            ic_ice_adlar.add(ad)
+            ipucu: str | None = duyulan_plani.get(ad)
+            if not ipucu and duyulma_haritasi and ad in duyulma_haritasi:
+                ipucu = duyulma_haritasi[ad]
+            not_ogeleri.append((u, ipucu))
+            nottaki_adlar.append(ad)
+            not_harf_haritasi[ad] = aile_not_harf
+            if ad not in gorulen_adlar and (not temiz_kucuk_kontrol or not _kelime_temizde_var_mi(ad, temiz_kucuk_kontrol)):
+                celdirici_adlar.append(ad)
+    elif v15 and aile_plani is not None:
+        temiz_kucuk_kontrol = tr_lower(temiz_metin) if temiz_metin else ""
+        # Aile üyelerinin ortak kaynak türünü (whisper vs normal) belirle
+        aile_kaynak = "normal"
+        if duyulma_kaynak_haritasi:
+            for u in aile_plani["not_uyeleri"]:
+                if u["terim"] in duyulma_kaynak_haritasi:
+                    aile_kaynak = duyulma_kaynak_haritasi[u["terim"]]
+                    break
+        for u in aile_plani["not_uyeleri"]:
+            ad = u["terim"]
+            ic_ice_adlar.add(ad)
+            if duyulma_haritasi and ad in duyulma_haritasi:
+                ipucu: str | None = duyulma_haritasi[ad]
+            elif aile_kaynak == "whisper" and u.get("duyulan_whisper"):
+                ipucu = rng.choice(u["duyulan_whisper"])
+            elif u.get("duyulan"):
+                ipucu = rng.choice(u["duyulan"])
+            else:
+                ipucu = None
+            not_ogeleri.append((u, ipucu))
+            nottaki_adlar.append(ad)
+            if ad not in gorulen_adlar and (not temiz_kucuk_kontrol or not _kelime_temizde_var_mi(ad, temiz_kucuk_kontrol)):
+                celdirici_adlar.append(ad)
 
     for t in kullanilan_benzersiz:
+        ad = t["terim"]
+        if ad in ic_ice_adlar:
+            continue
         if v13 and uzun_paragraf and len(not_ogeleri) >= 5:
             break
-        ad = t["terim"]
         if duyulma_haritasi is not None:
             duyulan_var = ad in duyulma_haritasi
-            # Duyulma işlemi uygulanan terimlerin çoğu (%85; v1.3 uzunda %88) notta yer alır;
+            # Duyulma işlemi uygulanan terimlerin çoğu (v1.3: %85/%88, v1.5: %92/%94) notta yer alır;
             # geri kalanı not dışında kalır ki not-yok kuralı not varken de çalışsın
-            if v13 and uzun_paragraf:
+            if v15:
+                olasilik = (0.94 if duyulan_var else 0.62) if uzun_paragraf else (0.92 if duyulan_var else 0.60)
+            elif v13 and uzun_paragraf:
                 olasilik = 0.88 if duyulan_var else 0.60
             else:
                 olasilik = 0.85 if duyulan_var else 0.55
             if rng.random() < olasilik:
                 ipucu = duyulma_haritasi.get(ad)
-                if ipucu and t.get("duyulan") and rng.random() < 0.2:
-                    ipucu = rng.choice(t["duyulan"])
+                if ipucu and t.get("duyulan") and rng.random() < (0.15 if v15 else 0.2):
+                    if v15 and t.get("duyulan_whisper") and (duyulma_kaynak_haritasi or {}).get(ad) == "whisper":
+                        ipucu = rng.choice(t["duyulan_whisper"])
+                    else:
+                        ipucu = rng.choice(t["duyulan"])
                 not_ogeleri.append((t, ipucu))
                 nottaki_adlar.append(ad)
         else:
@@ -6566,34 +8738,45 @@ def _sistem_mesaji_detay(
                 not_ogeleri.append((t, ipucu))
                 nottaki_adlar.append(ad)
 
+    secili_adlar_set = gorulen_adlar | set(nottaki_adlar)
     if v13:
         temiz_kucuk = tr_lower(temiz_metin) if temiz_metin else ""
+        aktif_aile = aile_plani["aile"] if (v15 and aile_plani) else None
         celdirici_adaylari = [
             h
             for h in tum_havuz
-            if h["terim"] not in gorulen_adlar
+            if h["terim"] not in secili_adlar_set
+            and (not aktif_aile or h.get("aile") != aktif_aile)
             and (not temiz_kucuk or not _kelime_temizde_var_mi(h["terim"], temiz_kucuk))
         ]
     else:
-        celdirici_adaylari = [h for h in tum_havuz if h["terim"] not in gorulen_adlar]
+        celdirici_adaylari = [h for h in tum_havuz if h["terim"] not in secili_adlar_set]
 
-    celdirici_adlar: list[str] = []
     if celdirici_adaylari:
         if v13 and uzun_paragraf:
             # Uzun paragrafta toplam 3–6 satır ve 1–4 dikkat dağıtıcı terim
             m = len(not_ogeleri)
-            max_c = min(4, max(0, 6 - m), len(celdirici_adaylari))
-            min_c = min(max(1, 3 - m), max_c)
+            mevcut_c = len(celdirici_adlar)
+            max_c = min(max(0, 4 - mevcut_c), max(0, 6 - m), len(celdirici_adaylari))
+            min_c = min(max(1 - mevcut_c, 3 - m, 0), max_c)
             c_adet = rng.randint(min_c, max_c) if max_c > 0 else 0
         else:
             # 0–3 çeldirici terim ekle (eğer henüz hiç terim seçilmediyse en az 1 çeldirici)
             min_c = 1 if not not_ogeleri else 0
-            max_c = min(3, len(celdirici_adaylari))
-            c_adet = rng.randint(min_c, max_c)
+            max_c = min(3 if not (v15 and ic_ice_adlar) else 2, len(celdirici_adaylari))
+            c_adet = rng.randint(min_c, max_c) if max_c >= min_c else 0
         secilen_celdiriciler = rng.sample(celdirici_adaylari, k=c_adet) if c_adet > 0 else []
         for c in secilen_celdiriciler:
             ipucu_olasilik = 0.75 if (v13 and uzun_paragraf) else 0.6
-            ipucu = rng.choice(c["duyulan"]) if c.get("duyulan") and rng.random() < ipucu_olasilik else None
+            if rng.random() < ipucu_olasilik:
+                if v15 and c.get("duyulan_whisper") and rng.random() < 0.40:
+                    ipucu = rng.choice(c["duyulan_whisper"])
+                elif c.get("duyulan"):
+                    ipucu = rng.choice(c["duyulan"])
+                else:
+                    ipucu = None
+            else:
+                ipucu = None
             not_ogeleri.append((c, ipucu))
             nottaki_adlar.append(c["terim"])
             celdirici_adlar.append(c["terim"])
@@ -6607,13 +8790,26 @@ def _sistem_mesaji_detay(
         }
 
     rng.shuffle(not_ogeleri)
+    if v16 and aile_plani is not None and ic_ice_adlar:
+        # Karışık sıra, kısa not en az %50 olasılıkla uzun nottan önce gelsin (~%58–%62)
+        kisa_ad = aile_plani["kisa"]["terim"]
+        uzun_adlar_set = {u["terim"] for u in aile_plani["not_uyeleri"] if u["terim"] != kisa_ad}
+        kisa_idx = next((idx for idx, (t, _) in enumerate(not_ogeleri) if t["terim"] == kisa_ad), None)
+        ilk_uzun_idx = next((idx for idx, (t, _) in enumerate(not_ogeleri) if t["terim"] in uzun_adlar_set), None)
+        if kisa_idx is not None and ilk_uzun_idx is not None and kisa_idx > ilk_uzun_idx and rng.random() < 0.35:
+            not_ogeleri[kisa_idx], not_ogeleri[ilk_uzun_idx] = not_ogeleri[ilk_uzun_idx], not_ogeleri[kisa_idx]
+
     not_metni = _not_metni_olustur(
         not_ogeleri,
         rng,
         v13=v13,
+        v15=v15,
+        v16=v16,
         uzun_paragraf=uzun_paragraf,
         coklu_duyulma_haritasi=coklu_duyulma_haritasi,
         not_stili_zorla=not_stili_zorla,
+        ic_ice_adlar=(ic_ice_adlar if (v15 and ic_ice_adlar) else None),
+        not_harf_haritasi=(not_harf_haritasi if (v16 and not_harf_haritasi) else None),
     )
     tam_mesaj = f"{SABIT_YONERGE}\n\nKullanıcının notları:\n{not_metni}"
     return tam_mesaj, {
@@ -6655,6 +8851,27 @@ def not_yok_kuralini_uygula(
     if not_bolumu_var and sistem_metni is not None:
         not_metni = sistem_metni.split("Kullanıcının notları:", 1)[1]
 
+    bilinen_terimler: set[str] = {
+        i["terim"] for i in islemler if i.get("tur") == "terim_duyulma" and i.get("terim")
+    }
+    if nottaki_terimler:
+        bilinen_terimler |= set(nottaki_terimler)
+
+    def _uzun_terim_araliklari(guncel_hedef: str, kisa_terim: str) -> list[tuple[int, int]]:
+        kisa_k = tr_lower(kisa_terim)
+        uzunlar = [
+            t2
+            for t2 in bilinen_terimler
+            if t2 != kisa_terim and len(t2) > len(kisa_terim) and kisa_k in tr_lower(t2)
+        ]
+        if not uzunlar:
+            return []
+        araliklar: list[tuple[int, int]] = []
+        for u in uzunlar:
+            for mu in re.finditer(rf"(?<!\w){re.escape(u)}(?:'[a-zçğıöşü]+)?(?!\w)", guncel_hedef, flags=re.IGNORECASE):
+                araliklar.append((mu.start(), mu.end()))
+        return araliklar
+
     for islem in islemler:
         if islem.get("tur") != "terim_duyulma":
             continue
@@ -6682,7 +8899,17 @@ def not_yok_kuralini_uygula(
             arama_bas = 0
             for g in gecisler:
                 temiz_bicim = g["temiz_bicim"]
-                eslesme = re.search(rf"(?<!\w){re.escape(temiz_bicim)}(?!\w)", hedef[arama_bas:])
+                uzun_araliklar = _uzun_terim_araliklari(hedef, terim)
+                eslesme = None
+                for m_aday in re.finditer(rf"(?<!\w){re.escape(temiz_bicim)}(?!\w)", hedef[arama_bas:]):
+                    a_bas = arama_bas + m_aday.start()
+                    a_bit = arama_bas + m_aday.end()
+                    if uzun_araliklar and _aralik_cakisir_mi(a_bas, a_bit, uzun_araliklar):
+                        continue
+                    if a_bit < len(hedef) and hedef[a_bit] == "-" and (a_bit + 1 < len(hedef) and hedef[a_bit + 1].isalnum()):
+                        continue
+                    eslesme = m_aday
+                    break
                 if not eslesme:
                     continue
                 abs_bas = arama_bas + eslesme.start()
@@ -6708,7 +8935,13 @@ def not_yok_kuralini_uygula(
 
         temiz_bicim = islem["temiz_bicim"]
         duyulan_bicim = islem["duyulan_bicim"]
-        eslesme = re.search(rf"(?<!\w){re.escape(temiz_bicim)}(?!\w)", hedef)
+        uzun_araliklar = _uzun_terim_araliklari(hedef, terim)
+        eslesme = None
+        for m_aday in re.finditer(rf"(?<!\w){re.escape(temiz_bicim)}(?!\w)", hedef):
+            if uzun_araliklar and _aralik_cakisir_mi(m_aday.start(), m_aday.end(), uzun_araliklar):
+                continue
+            eslesme = m_aday
+            break
         if not eslesme:
             continue
 
@@ -6744,24 +8977,102 @@ def ornek_uret(
     else:
         kaynak = paragraf
 
-    temiz, kullanilan_terimler = doldur(kaynak["metin"], havuz, rng)
+    surum = ayar.get("surum")
+    v16 = surum == "v1.6"
+    v15_only = surum == "v1.5"
+    v15 = surum in ("v1.5", "v1.6")
+    v14 = surum in ("v1.4", "v1.5", "v1.6")
+    v13 = surum in ("v1.3", "v1.4", "v1.5", "v1.6")
 
     temiz_orani = float(ayar.get("temiz_orani", 0.08))
     agir_orani = float(ayar.get("agir_orani", 0.15))
 
-    temiz_ornek = bool(ayar["temiz_birak"]) if "temiz_birak" in ayar else (rng.random() < temiz_orani)
-    agir_ornek = False
-    if not temiz_ornek:
-        if "agir" in ayar:
-            agir_ornek = bool(ayar["agir"])
-        else:
-            # Genel örneklerin %15'i ağır olacak şekilde kalan paydan oranla
-            agir_esik = agir_orani / max(1e-6, 1.0 - temiz_orani)
-            agir_ornek = rng.random() < agir_esik
+    aile_plani: dict[str, Any] | None = None
+    if v16:
+        temiz_ornek = bool(ayar["temiz_birak"]) if "temiz_birak" in ayar else (rng.random() < temiz_orani)
+        agir_ornek = False
+        if not temiz_ornek:
+            if "agir" in ayar:
+                agir_ornek = bool(ayar["agir"])
+            else:
+                agir_esik = agir_orani / max(1e-6, 1.0 - temiz_orani)
+                agir_ornek = rng.random() < agir_esik
 
-    surum = ayar.get("surum")
-    v14 = surum == "v1.4"
-    v13 = surum in ("v1.3", "v1.4")
+        yuvalar_m = list(YUVA_RE.finditer(kaynak["metin"]))
+        if "ic_ice_not" in ayar and ayar["ic_ice_not"] is not None:
+            ic_ice_uygula = bool(ayar["ic_ice_not"]) and (not temiz_ornek)
+        elif temiz_ornek or not yuvalar_m:
+            ic_ice_uygula = False
+        else:
+            # Çok yuvalı ve yalın yuva içeren paragraflarda yüksek öncelik, tek ekli yuvalıda düşük
+            yalin_yuva_var = any(m_y.group(3) is None for m_y in yuvalar_m)
+            if len(yuvalar_m) >= 2:
+                # İki farklı varlık aynı aile çiftine uyuyor mu kontrol et (sıfır ek cümle fırsatı)
+                v_list: list[tuple[str, str]] = []
+                for idx_m, m_y in enumerate(yuvalar_m):
+                    k_v = (m_y.group(1), m_y.group(2)) if m_y.group(2) is not None else (m_y.group(1), f"__u{idx_m}")
+                    if k_v not in v_list:
+                        v_list.append(k_v)
+                cift_uygun = False
+                if len(v_list) >= 2:
+                    v_turler: dict[str, int] = {}
+                    for vt, _ in v_list:
+                        v_turler[vt] = v_turler.get(vt, 0) + 1
+                    for _, uyeler in _aile_gruplari(havuz).items():
+                        kt = uyeler[0].get("tur")
+                        for u in uyeler[1:]:
+                            ut = u.get("tur")
+                            if (kt == ut and v_turler.get(kt, 0) >= 2) or (
+                                kt != ut and v_turler.get(kt, 0) >= 1 and v_turler.get(ut, 0) >= 1
+                            ):
+                                cift_uygun = True
+                                break
+                        if cift_uygun:
+                            break
+                if cift_uygun:
+                    ic_ice_olasilik = float(ayar.get("ic_ice_not_olasiligi_cift", 0.60 if yalin_yuva_var else 0.50))
+                else:
+                    ic_ice_olasilik = float(ayar.get("ic_ice_not_olasiligi_coklu", 0.48 if yalin_yuva_var else 0.26))
+            else:
+                ic_ice_olasilik = float(ayar.get("ic_ice_not_olasiligi_tekil", 0.18 if yalin_yuva_var else 0.04))
+            ic_ice_uygula = rng.random() < ic_ice_olasilik
+        temiz, kullanilan_terimler, aile_plani = _doldur_v16(
+            kaynak["metin"], havuz, rng, ic_ice_not=ic_ice_uygula
+        )
+    elif v15_only:
+        temiz_ornek = bool(ayar["temiz_birak"]) if "temiz_birak" in ayar else (rng.random() < temiz_orani)
+        agir_ornek = False
+        if not temiz_ornek:
+            if "agir" in ayar:
+                agir_ornek = bool(ayar["agir"])
+            else:
+                agir_esik = agir_orani / max(1e-6, 1.0 - temiz_orani)
+                agir_ornek = rng.random() < agir_esik
+
+        if "ic_ice_not" in ayar and ayar["ic_ice_not"] is not None:
+            ic_ice_uygula = bool(ayar["ic_ice_not"]) and (not temiz_ornek)
+        else:
+            ic_ice_olasilik = float(ayar.get("ic_ice_not_olasiligi", 0.24))
+            ic_ice_uygula = (
+                (not temiz_ornek)
+                and bool(YUVA_RE.search(kaynak["metin"]))
+                and (rng.random() < ic_ice_olasilik)
+            )
+        temiz, kullanilan_terimler, aile_plani = _doldur_v15(
+            kaynak["metin"], havuz, rng, ic_ice_not=ic_ice_uygula
+        )
+    else:
+        temiz, kullanilan_terimler = doldur(kaynak["metin"], havuz, rng)
+
+        temiz_ornek = bool(ayar["temiz_birak"]) if "temiz_birak" in ayar else (rng.random() < temiz_orani)
+        agir_ornek = False
+        if not temiz_ornek:
+            if "agir" in ayar:
+                agir_ornek = bool(ayar["agir"])
+            else:
+                # Genel örneklerin %15'i ağır olacak şekilde kalan paydan oranla
+                agir_esik = agir_orani / max(1e-6, 1.0 - temiz_orani)
+                agir_ornek = rng.random() < agir_esik
 
     kirlet_ayar = dict(ayar)
     kirlet_ayar["temiz_birak"] = temiz_ornek
@@ -6770,6 +9081,8 @@ def ornek_uret(
     if v14:
         kirlet_ayar["_kaynak_id"] = kaynak.get("id")
         kirlet_ayar["_kaynak_tur"] = kaynak.get("tur")
+    if v15 and aile_plani is not None:
+        kirlet_ayar["_aile_plani"] = aile_plani
 
     koruma_islemleri: list[dict[str, Any]] = []
     if v14 and not temiz_ornek:
@@ -6803,7 +9116,34 @@ def ornek_uret(
         if i.get("tur") == "terim_duyulma"
     }
 
-    if v13:
+    if v15:
+        coklu_duyulma_haritasi = {
+            i["terim"]: list(i.get("duyulanlar") or [i["duyulan"]])
+            for i in islemler
+            if i.get("tur") == "terim_duyulma"
+        }
+        duyulma_kaynak_haritasi = {
+            i["terim"]: str(i.get("duyulma_kaynagi", "normal"))
+            for i in islemler
+            if i.get("tur") == "terim_duyulma"
+        }
+        sys_msg, sys_meta = _sistem_mesaji_detay(
+            kullanilan_terimler,
+            havuz,
+            rng,
+            duyulma_haritasi=duyulma_haritasi,
+            mod_zorla=ayar.get("sistem_modu"),
+            v13=True,
+            v15=True,
+            v16=v16,
+            uzun_paragraf=uzun_paragraf,
+            coklu_duyulma_haritasi=coklu_duyulma_haritasi,
+            temiz_metin=temiz,
+            not_stili_zorla=ayar.get("not_stili"),
+            aile_plani=aile_plani,
+            duyulma_kaynak_haritasi=duyulma_kaynak_haritasi,
+        )
+    elif v13:
         coklu_duyulma_haritasi = {
             i["terim"]: list(i.get("duyulanlar") or [i["duyulan"]])
             for i in islemler
@@ -6865,20 +9205,66 @@ def ornek_uret(
             for t in kullanilan_terimler
         ]
 
+    meta_sonuc: dict[str, Any] = {
+        "kaynak_id": kaynak.get("id"),
+        "tur": kaynak.get("tur"),
+        "konu": kaynak.get("konu"),
+        "islemler": islemler,
+        "terimler": terimler_meta,
+        "not_var": sys_meta["not_var"],
+        "sistem_modu": sys_meta["sistem_modu"],
+        "nottaki_terimler": sys_meta["nottaki_terimler"],
+        "celdirici_terimler": sys_meta["celdirici_terimler"],
+        "temiz_ornek": temiz_ornek,
+        "agir": agir_ornek,
+        "temiz_referans": temiz,
+    }
+    if v15:
+        nottaki_set = set(sys_meta["nottaki_terimler"])
+        ic_ice_aktif = bool(
+            sys_meta["not_var"]
+            and aile_plani is not None
+            and sum(1 for u in aile_plani["not_uyeleri"] if u["terim"] in nottaki_set) >= 2
+        )
+        meta_sonuc["ic_ice_not"] = ic_ice_aktif
+        meta_sonuc["ic_ice_aile"] = aile_plani["aile"] if ic_ice_aktif and aile_plani is not None else None
+        if v16:
+            meta_sonuc["ic_ice_not_ek_cumle"] = bool(
+                ic_ice_aktif and aile_plani is not None and aile_plani.get("ek_cumle_eklendi")
+            )
+            onek_eslesti = False
+            if ic_ice_aktif and aile_plani is not None:
+                plan = aile_plani.get("duyulan_plani") or {}
+                kisa_ad = aile_plani["kisa"]["terim"]
+                uzun_adlar = [u["terim"] for u in aile_plani["not_uyeleri"] if u["terim"] != kisa_ad]
+                d_kisa = plan.get(kisa_ad)
+                if d_kisa and uzun_adlar:
+                    onek_k = tr_lower(d_kisa.strip()) + " "
+                    plan_uyumlu = all(
+                        bool(plan.get(u_ad)) and tr_lower(plan[u_ad]).startswith(onek_k)
+                        for u_ad in uzun_adlar
+                    )
+                    ham_uyumlu = True
+                    if kisa_ad in duyulma_haritasi:
+                        ham_kisa_onek = tr_lower(duyulma_haritasi[kisa_ad].strip()) + " "
+                        for u_ad in uzun_adlar:
+                            if u_ad in duyulma_haritasi and not tr_lower(duyulma_haritasi[u_ad]).startswith(ham_kisa_onek):
+                                ham_uyumlu = False
+                                break
+                    not_uyumlu = True
+                    if sys_msg and "Kullanıcının notları:\n" in sys_msg:
+                        not_bolumu_k = tr_lower(sys_msg.split("Kullanıcının notları:\n", 1)[1])
+                        if tr_lower(d_kisa) not in not_bolumu_k or not all(
+                            tr_lower(plan[u_ad]) in not_bolumu_k for u_ad in uzun_adlar
+                        ):
+                            not_uyumlu = False
+                    onek_eslesti = plan_uyumlu and ham_uyumlu and not_uyumlu
+            meta_sonuc["ic_ice_not_onek_eslesti"] = onek_eslesti
+            meta_sonuc["ic_ice_not_harf_rejimi"] = (
+                aile_plani.get("harf_rejimi") if ic_ice_aktif and aile_plani is not None else None
+            )
+
     return {
         "messages": messages,
-        "meta": {
-            "kaynak_id": kaynak.get("id"),
-            "tur": kaynak.get("tur"),
-            "konu": kaynak.get("konu"),
-            "islemler": islemler,
-            "terimler": terimler_meta,
-            "not_var": sys_meta["not_var"],
-            "sistem_modu": sys_meta["sistem_modu"],
-            "nottaki_terimler": sys_meta["nottaki_terimler"],
-            "celdirici_terimler": sys_meta["celdirici_terimler"],
-            "temiz_ornek": temiz_ornek,
-            "agir": agir_ornek,
-            "temiz_referans": temiz,
-        },
+        "meta": meta_sonuc,
     }
